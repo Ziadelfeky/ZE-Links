@@ -177,6 +177,10 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
 .pkg.pkg-single{border-top:1px solid var(--rule);border-bottom:none;margin-top:6px;padding-top:10px;}
 .pkg em{font-style:normal;color:var(--soft);font-size:11.5px;margin-left:6px;}
 .pkg-price{color:var(--ink);font-weight:500;white-space:nowrap;}
+.tier-also{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:10px 2px -2px;}
+.tier.minor{padding:12px 16px;}
+.tier.minor .tier-name{font-size:15px;}
+.tier.minor .tier-price b{font-size:17px;}
 .tier-foot{font-size:12px;color:var(--gold-dark);margin-top:8px;font-style:italic;line-height:1.6;}
 .clothing-radio-dot{background:#15120e !important;}
 /* Coach hub */
@@ -315,10 +319,10 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">03</span><span class="sec-title">Membership</span></div>
     <div class="field">
       <label class="lbl">Membership type <span class="req">*</span></label>
-      <p class="tier-intro">Three ways to train with Kraft. The fee depends on two things: whether you train alone or share the session, and whether Coach Ziad or his associate coach is with you on the floor.</p>
+      <p class="tier-intro">Every option is private training on your own program, designed by Coach Ziad. The fee depends on who coaches your sessions.</p>
       <div class="tiers" id="p-membership" role="radiogroup" aria-label="Membership type"></div>
       <span class="err-msg" id="e-membership"></span>
-      <p class="tier-note">Prices are for the whole monthly package, not per session. Each package is valid for 30 days, and unused sessions don't carry over to the next one. Not sure which fits? Pick the closest — Coach Ziad will confirm the right level with you.</p>
+      <p class="tier-note">Prices are for the whole monthly package, not per session. Each package is valid for 30 days, and unused sessions don't carry over to the next one. Not sure which fits? Pick the closest, and Coach Ziad will confirm the right level with you.</p>
     </div>
 
     <div class="row">
@@ -598,34 +602,35 @@ var TIERS = [
     value: 'VIP 1-on-1 (by request)',
     name: 'VIP 1-on-1',
     tag: 'By request',
-    format: '1-on-1 · with Coach Ziad',
-    who: 'Only you in the slot — Ziad\'s full attention',
+    format: 'Coached by Ziad \u00b7 1-on-1',
+    who: 'Only you in the session. Ziad\'s full attention.',
     from: '4,800',
-    desc: 'The most exclusive coaching experience at Kraft. No shared time, no interruptions — 60 minutes of direct access to Coach Ziad every session, a fully individualized program, and direct WhatsApp access. Traveling or away for a while? Your program moves to the training app so you keep training online without losing progress — a benefit exclusive to VIP.',
-    pkgs: [['VIP 8', '2× / week', '4,800 LE'], ['VIP 12', '3× / week', '6,900 LE'], ['VIP 16', '4× / week', '8,800 LE']],
+    desc: 'The most exclusive coaching at Kraft, and the only 1-on-1 option. No shared time and no interruptions: 60 minutes with Coach Ziad every session, a fully individualized program, and direct WhatsApp access. Traveling or away for a while? Your program moves to the training app, so you keep training online without losing progress. This is exclusive to VIP.',
+    pkgs: [['VIP 8', '2\u00d7 / week', '4,800 LE'], ['VIP 12', '3\u00d7 / week', '6,900 LE'], ['VIP 16', '4\u00d7 / week', '8,800 LE']],
     foot: 'Reserved for a very limited number of clients.'
   },
   {
     value: 'Private Training',
     name: 'Semi-Private Training',
-    tag: '',
-    format: 'Up to 3–4 clients · with Coach Ziad',
-    who: 'Shared session, your own program — not a class',
+    tag: 'Coach\'s pick',
+    format: 'Coached by Ziad \u00b7 your own program',
+    who: 'Private training, never a class.',
     from: '2,400',
-    desc: 'Up to 3–4 clients train in the same session, but each follows their own individualized program built around their own goals — nobody follows a group workout. Coach Ziad coaches every client directly throughout the session.',
-    pkgs: [['8 sessions', '2× / week', '2,400 LE'], ['12 sessions', '3× / week', '3,600 LE'], ['16 sessions', '4× / week', '4,500 LE'], ['20 sessions', '5× / week', '5,400 LE']],
+    desc: 'Private training built around your own goals. You follow your own individualized program, never a group workout, and Coach Ziad coaches you directly throughout every session.',
+    pkgs: [['8 sessions', '2\u00d7 / week', '2,400 LE'], ['12 sessions', '3\u00d7 / week', '3,600 LE'], ['16 sessions', '4\u00d7 / week', '4,500 LE'], ['20 sessions', '5\u00d7 / week', '5,400 LE']],
     single: ['Single session', 'trial or extra session', '400 LE'],
-    foot: 'Sessions are scheduled in advance — a commitment to your progress, not a drop-in service.'
+    foot: 'Sessions are scheduled in advance. A commitment to your progress, not a drop-in service.'
   },
   {
     value: 'Associate Coaching',
     name: 'Associate Coaching',
     tag: '',
-    format: '1-on-1 · with Kraft\'s associate coach',
+    minor: true,
+    format: 'Coached by Kraft\'s associate coach \u00b7 your own program',
     who: 'Program designed and supervised by Coach Ziad',
     from: '1,800',
-    desc: 'One-on-one coaching at a more accessible rate. Coach Ziad designs your program, and every session is coached 1-on-1 by Kraft\'s associate coach under Ziad\'s supervision — the same assessment-led system, with a dedicated coach beside you.',
-    pkgs: [['8 sessions', '2× / week', '1,800 LE'], ['12 sessions', '3× / week', '2,700 LE'], ['16 sessions', '4× / week', '3,400 LE'], ['20 sessions', '5× / week', '4,000 LE']],
+    desc: 'Semi-private training at a lower rate. Coach Ziad designs your program, and Kraft\'s associate coach runs your sessions under Ziad\'s supervision. Your own program, never a class.',
+    pkgs: [['8 sessions', '2\u00d7 / week', '1,800 LE'], ['12 sessions', '3\u00d7 / week', '2,700 LE'], ['16 sessions', '4\u00d7 / week', '3,400 LE'], ['20 sessions', '5\u00d7 / week', '4,000 LE']],
     foot: 'You can move up to Semi-Private or VIP at any renewal.'
   }
 ];
@@ -637,7 +642,8 @@ function initTiers() {
   el.innerHTML = '';
   TIERS.forEach(function(t) {
     var card = document.createElement('div');
-    card.className = 'tier';
+    card.className = t.minor ? 'tier minor' : 'tier';
+    if (t.minor) { var also = document.createElement('div'); also.className = 'tier-also'; also.textContent = 'Also available'; el.appendChild(also); }
     card.tabIndex = 0;
     card.setAttribute('role', 'radio');
     card.setAttribute('aria-checked', 'false');
