@@ -273,30 +273,30 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">02</span><span class="sec-title">Basic Info</span></div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Full Name <span class="req">*</span></label>
-        <input type="text" id="f-name" placeholder="Your full name">
+        <label class="lbl" for="f-name">Full Name <span class="req">*</span></label>
+        <input type="text" id="f-name" aria-describedby="e-name" autocomplete="name" placeholder="Your full name">
         <span class="err-msg" id="e-name"></span>
       </div>
       <div class="field">
-        <label class="lbl">Date of Birth</label>
-        <input type="date" id="f-dob">
+        <label class="lbl" for="f-dob">Date of Birth</label>
+        <input type="date" id="f-dob" autocomplete="bday">
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">WhatsApp number <span class="req">*</span> <span class="hint">with country code</span></label>
-        <input type="tel" id="f-whatsapp" placeholder="+20 1XX XXX XXXX" autocomplete="tel">
+        <label class="lbl" for="f-whatsapp">WhatsApp number <span class="req">*</span> <span class="hint">with country code</span></label>
+        <input type="tel" id="f-whatsapp" aria-describedby="e-whatsapp" placeholder="+20 1XX XXX XXXX" autocomplete="tel">
         <span class="err-msg" id="e-whatsapp"></span>
       </div>
       <div class="field">
-        <label class="lbl">Instagram <span class="hint">optional</span></label>
+        <label class="lbl" for="f-instagram">Instagram <span class="hint">optional</span></label>
         <input type="text" id="f-instagram" placeholder="@yourhandle" autocomplete="off">
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Gender <span class="req">*</span></label>
-        <select id="f-gender" onchange="handleGender()">
+        <label class="lbl" for="f-gender">Gender <span class="req">*</span></label>
+        <select id="f-gender" aria-describedby="e-gender" onchange="handleGender()">
           <option value="">Select</option>
           <option>Male</option>
           <option>Female</option>
@@ -305,12 +305,12 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         <span class="err-msg" id="e-gender"></span>
       </div>
       <div class="field">
-        <label class="lbl">Occupation <span class="hint">affects energy and recovery</span></label>
-        <input type="text" id="f-occupation" placeholder="e.g. Student, engineer…">
+        <label class="lbl" for="f-occupation">Occupation <span class="hint">affects energy and recovery</span></label>
+        <input type="text" id="f-occupation" autocomplete="organization-title" placeholder="e.g. Student, engineer…">
       </div>
     </div>
     <div class="field">
-      <label class="lbl">Country / City</label>
+      <label class="lbl" for="f-location">Country / City</label>
       <input type="text" id="f-location" placeholder="e.g. Cairo, Egypt">
     </div>
   </div>
@@ -319,17 +319,17 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">03</span><span class="sec-title">Current Measurements</span></div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Height <span class="hint">— cm</span></label>
-        <input type="number" id="f-height" placeholder="e.g. 178">
+        <label class="lbl" for="f-height">Height <span class="hint">— cm</span></label>
+        <input type="number" id="f-height" inputmode="decimal" placeholder="e.g. 178">
       </div>
       <div class="field">
-        <label class="lbl">Weight <span class="hint">— kg</span></label>
-        <input type="number" id="f-weight" placeholder="e.g. 82">
+        <label class="lbl" for="f-weight">Weight <span class="hint">— kg</span></label>
+        <input type="number" id="f-weight" inputmode="decimal" placeholder="e.g. 82">
       </div>
     </div>
     <div class="field">
-      <label class="lbl">Waist <span class="hint">— cm, at navel (optional)</span></label>
-      <input type="number" id="f-waist" placeholder="e.g. 88">
+      <label class="lbl" for="f-waist">Waist <span class="hint">— cm, at navel (optional)</span></label>
+      <input type="number" id="f-waist" inputmode="decimal" placeholder="e.g. 88">
     </div>
     <div class="note">Measure first thing in the morning before eating. Stand relaxed, tape at navel — don't suck in.</div>
   </div>
@@ -347,7 +347,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <span class="err-msg" id="e-break"></span>
     </div>
     <div class="field">
-      <label class="lbl">Activity during break</label>
+      <label class="lbl" for="f-break-activity">Activity during break</label>
       <textarea id="f-break-activity" placeholder="e.g. Mostly sedentary, some walking…"></textarea>
     </div>
     <div class="field">
@@ -361,8 +361,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Days per week <span class="req">*</span></label>
-        <select id="f-days">
+        <label class="lbl" for="f-days">Days per week <span class="req">*</span></label>
+        <select id="f-days" aria-describedby="e-days">
           <option value="">Select</option>
           <option>2 days</option><option>3 days</option><option>4 days</option>
           <option>5 days</option><option>6 days</option>
@@ -370,8 +370,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         <span class="err-msg" id="e-days"></span>
       </div>
       <div class="field">
-        <label class="lbl">Session duration <span class="req">*</span></label>
-        <select id="f-duration">
+        <label class="lbl" for="f-duration">Session duration <span class="req">*</span></label>
+        <select id="f-duration" aria-describedby="e-duration">
           <option value="">Select</option>
           <option>30–40 min</option><option>45–60 min</option>
           <option>60–75 min</option><option>75–90 min</option>
@@ -393,7 +393,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <span class="err-msg" id="e-goal"></span>
     </div>
     <div class="field">
-      <label class="lbl">Describe your physique goal</label>
+      <label class="lbl" for="f-physique-goal">Describe your physique goal</label>
       <textarea id="f-physique-goal" placeholder="e.g. Lose 6–8 kg of fat, maintain muscle…"></textarea>
     </div>
     <div class="field">
@@ -401,7 +401,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-timeline"></div>
     </div>
     <div class="field">
-      <label class="lbl">Specific areas to work on</label>
+      <label class="lbl" for="f-focus">Specific areas to work on</label>
       <input type="text" id="f-focus" placeholder="e.g. Lower back, posture, core…">
     </div>
   </div>
@@ -409,12 +409,12 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">06</span><span class="sec-title">Health & Medical</span></div>
     <div class="field">
-      <label class="lbl">Pain, injuries, or conditions <span class="req">*</span></label>
-      <textarea id="f-pain" placeholder="e.g. Lower back pain, knee surgery 2022 — or write 'None'"></textarea>
+      <label class="lbl" for="f-pain">Pain, injuries, or conditions <span class="req">*</span></label>
+      <textarea id="f-pain" aria-describedby="e-pain" placeholder="e.g. Lower back pain, knee surgery 2022 — or write 'None'"></textarea>
       <span class="err-msg" id="e-pain"></span>
     </div>
     <div class="field">
-      <label class="lbl">Movements to avoid</label>
+      <label class="lbl" for="f-avoid">Movements to avoid</label>
       <input type="text" id="f-avoid" placeholder="e.g. No running, no overhead pressing…">
     </div>
     <div class="field">
@@ -422,7 +422,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-meds"></div>
     </div>
     <div class="field" id="f-cycle-wrap" style="display:none">
-      <label class="lbl">Menstrual cycle status</label>
+      <label class="lbl" for="f-cycle">Menstrual cycle status</label>
       <select id="f-cycle">
         <option value="">Select</option>
         <option>Regular</option><option>Irregular</option>
@@ -432,7 +432,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       </select>
     </div>
     <div class="field">
-      <label class="lbl">Additional health context</label>
+      <label class="lbl" for="f-health-notes">Additional health context</label>
       <textarea id="f-health-notes" placeholder="Medication details, conditions, anything relevant…"></textarea>
     </div>
   </div>
@@ -454,7 +454,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Daily water intake</label>
+        <label class="lbl" for="f-water">Daily water intake</label>
         <select id="f-water">
           <option value="">Select</option>
           <option>Less than 1L</option><option>1–1.5L</option>
@@ -462,7 +462,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         </select>
       </div>
       <div class="field">
-        <label class="lbl">Daily steps</label>
+        <label class="lbl" for="f-steps">Daily steps</label>
         <select id="f-steps">
           <option value="">Select</option>
           <option>Less than 3,000</option><option>3,000–6,000</option>
@@ -511,7 +511,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
     <div class="ph-privacy">Stored privately. Only I can see them, and they are never shared or posted without your written permission.</div>
     <div class="field" style="margin-top:16px">
-      <label class="lbl">How do you feel about your current physique?</label>
+      <label class="lbl" for="f-physique-self">How do you feel about your current physique?</label>
       <textarea id="f-physique-self" placeholder="e.g. Lost muscle during the break, belly more prominent…"></textarea>
     </div>
   </div>
@@ -527,7 +527,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-prev-coach"></div>
     </div>
     <div class="field">
-      <label class="lbl">What worked / didn't in the past?</label>
+      <label class="lbl" for="f-what-worked">What worked / didn't in the past?</label>
       <textarea id="f-what-worked" placeholder="e.g. I respond well to explanations. I struggle with strict meal plans…"></textarea>
     </div>
     <div class="field">
@@ -535,7 +535,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-checkin"></div>
     </div>
     <div class="field">
-      <label class="lbl">Anything else before we start?</label>
+      <label class="lbl" for="f-other">Anything else before we start?</label>
       <textarea id="f-other" placeholder="Upcoming travel, concerns, expectations…"></textarea>
     </div>
   </div>
@@ -547,7 +547,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-source"></div>
     </div>
     <div class="field">
-      <label class="lbl">Which reel or post, if you remember?</label>
+      <label class="lbl" for="f-source-detail">Which reel or post, if you remember?</label>
       <input type="text" id="f-source-detail" placeholder="e.g. the knee pain reel, the HYROX series…">
     </div>
   </div>
@@ -1486,7 +1486,7 @@ window.addEventListener('hashchange', function() {
     cur = i;
     steps.forEach(function (el, j) { el.classList.toggle('on', j === i); });
     document.getElementById('stepfill').style.width = Math.round((i + 1) * 100 / steps.length) + '%';
-    document.getElementById('stepcount').textContent = 'Step ' + (i + 1) + ' of ' + steps.length + (i === 0 ? ' · about 3 minutes' : '');
+    document.getElementById('stepcount').textContent = 'Step ' + (i + 1) + ' of ' + steps.length + (i === 0 ? ' · about 6 minutes' : '');
     if (shown) head.scrollIntoView({ block: 'start' }); shown = true;
     if (!reached[i]) { reached[i] = 1; if (window.zeTrack) zeTrack('form_step', String(i + 1)); }
   }
