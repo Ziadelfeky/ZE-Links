@@ -243,20 +243,20 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">01</span><span class="sec-title">Personal Info</span></div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Full Name <span class="req">*</span></label>
-        <input type="text" id="f-name" placeholder="Your full name">
+        <label class="lbl" for="f-name">Full Name <span class="req">*</span></label>
+        <input type="text" id="f-name" aria-describedby="e-name" autocomplete="name" placeholder="Your full name">
         <span class="err-msg" id="e-name"></span>
       </div>
       <div class="field">
-        <label class="lbl">Date of Birth <span class="req">*</span></label>
-        <input type="date" id="f-dob" onchange="checkAge()">
+        <label class="lbl" for="f-dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="f-dob" aria-describedby="e-dob" autocomplete="bday" onchange="checkAge()">
         <span class="err-msg" id="e-dob"></span>
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Gender <span class="req">*</span></label>
-        <select id="f-gender">
+        <label class="lbl" for="f-gender">Gender <span class="req">*</span></label>
+        <select id="f-gender" aria-describedby="e-gender">
           <option value="">Select</option>
           <option>Male</option><option>Female</option>
           <option>Prefer not to say</option>
@@ -264,8 +264,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         <span class="err-msg" id="e-gender"></span>
       </div>
       <div class="field">
-        <label class="lbl">Phone Number <span class="req">*</span></label>
-        <input type="tel" id="f-phone" placeholder="e.g. 010 0000 0000">
+        <label class="lbl" for="f-phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="f-phone" aria-describedby="e-phone" autocomplete="tel" placeholder="e.g. 010 0000 0000">
         <span class="err-msg" id="e-phone"></span>
       </div>
     </div>
@@ -273,8 +273,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div id="guardian-wrap" style="display:none;margin-top:6px;">
       <div class="info-box" style="margin-bottom:14px;">Clients under 18 need a parent or guardian's consent, and the parent or guardian must be present during the session.</div>
       <div class="field">
-        <label class="lbl">Parent or guardian's full name <span class="req">*</span></label>
-        <input type="text" id="f-guardian" placeholder="Full name">
+        <label class="lbl" for="f-guardian">Parent or guardian's full name <span class="req">*</span></label>
+        <input type="text" id="f-guardian" aria-describedby="e-guardian" placeholder="Full name">
       </div>
       <label class="consent-check" style="margin-top:0;">
         <input type="checkbox" id="guardian-check">
@@ -323,7 +323,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
 
     <div class="field">
-      <label class="lbl">Describe your main complaint or goal for this session</label>
+      <label class="lbl" for="f-complaint">Describe your main complaint or goal for this session</label>
       <textarea id="f-complaint" placeholder="e.g. Chronic tightness in upper back and neck from desk work, right hip restriction after football, general tension and fatigue…"></textarea>
     </div>
 
@@ -354,13 +354,13 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
 
     <div class="field">
-      <label class="lbl">Any current pain, injuries, surgeries, or medical conditions? <span class="req">*</span></label>
-      <textarea id="f-pain" placeholder="e.g. Herniated disc L4–L5, recent knee surgery, fibromyalgia, osteoporosis — or write 'None'"></textarea>
+      <label class="lbl" for="f-pain">Any current pain, injuries, surgeries, or medical conditions? <span class="req">*</span></label>
+      <textarea id="f-pain" aria-describedby="e-pain" placeholder="e.g. Herniated disc L4–L5, recent knee surgery, fibromyalgia, osteoporosis — or write 'None'"></textarea>
       <span class="err-msg" id="e-pain"></span>
     </div>
 
     <div class="field">
-      <label class="lbl">Any areas that must NOT be worked on?</label>
+      <label class="lbl" for="f-avoid">Any areas that must NOT be worked on?</label>
       <input type="text" id="f-avoid" placeholder="e.g. Avoid left shoulder — recent injury, no deep pressure on lower back…">
     </div>
 
@@ -370,7 +370,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
 
     <div class="field">
-      <label class="lbl">Any known oil or product allergies?</label>
+      <label class="lbl" for="f-allergies">Any known oil or product allergies?</label>
       <input type="text" id="f-allergies" placeholder="e.g. Allergic to nuts (nut-based oils), sensitive to fragrance — or None">
     </div>
 
@@ -484,7 +484,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">06</span><span class="sec-title">Final Notes</span></div>
     <div class="field">
-      <label class="lbl">Anything else your coach should know before the session?</label>
+      <label class="lbl" for="f-notes">Anything else your coach should know before the session?</label>
       <textarea id="f-notes" placeholder="Personal context, preferences, questions, concerns — anything relevant…"></textarea>
     </div>
     <div class="field">
@@ -1142,7 +1142,7 @@ window.addEventListener('hashchange', function() {
     Array.prototype.forEach.call(document.querySelectorAll('#p-goal .pill'), function (p) { if (p.textContent.trim() === want && !p.classList.contains('on')) p.click(); });
   });
   show(0);
-})({"time": "about 2 minutes", "painTaps": true, "painNo": "Nothing to report", "painPlaceholder": "What is it, where, and since when?", "steps": [{"t": "Your session", "s": "Choose your session and tell me what brings you in.", "secs": ["Session Details"]}, {"t": "About you", "s": "So I know who I am working with.", "secs": ["Personal Info"]}, {"t": "Your health", "s": "Be honest. It keeps the session safe.", "secs": ["Health & Medical"]}, {"t": "Session preference", "secs": ["Session Preference"]}, {"t": "Last step", "s": "Read and confirm, then send.", "secs": ["Disclaimer & Consent", "Final Notes"]}], "more": []});
+})({"time": "about 4 minutes", "painTaps": true, "painNo": "Nothing to report", "painPlaceholder": "What is it, where, and since when?", "steps": [{"t": "Your session", "s": "Choose your session and tell me what brings you in.", "secs": ["Session Details"]}, {"t": "About you", "s": "So I know who I am working with.", "secs": ["Personal Info"]}, {"t": "Your health", "s": "Be honest. It keeps the session safe.", "secs": ["Health & Medical"]}, {"t": "Session preference", "secs": ["Session Preference"]}, {"t": "Last step", "s": "Read and confirm, then send.", "secs": ["Disclaimer & Consent", "Final Notes"]}], "more": []});
 </script>
 
 <script src="https://ziadelfeky.com/t.js" defer></script>
