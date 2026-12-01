@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="robots" content="noindex, nofollow">
+<title>KRAFT — Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --bg:#0c0b0a; --panel:#161411; --panel2:#1c1915; --line:rgba(242,237,228,.10); --line2:rgba(242,237,228,.18);
+    --gold:#cfb27c; --gold-soft:rgba(207,178,124,.10); --gold-line:rgba(207,178,124,.35);
+    --text:#f2ede4; --muted:#b0a99c; --soft:#938c7f;
+    --ok:#9cc49a; --warn:#e3967f; --warn-soft:rgba(227,150,127,.10); --warn-line:rgba(227,150,127,.35);
+    --serif:'Lora',Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(1000px 480px at 50% -12%, rgba(207,178,124,.07), transparent 65%), var(--bg);color:var(--text);font-family:'Poppins',sans-serif;font-size:14px;font-weight:300;min-height:100dvh;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit}
+  .hidden{display:none !important}
+  .muted{color:var(--muted)} .soft{color:var(--soft)}
+  .label{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+  /* login */
+  .login{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  .login img{height:30px;margin-bottom:10px}
+  .login .label{margin-bottom:30px}
+  .card{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:22px}
+  .login .card{width:100%;max-width:350px}
+  input,select{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:.95rem;outline:none;margin-bottom:10px}
+  input:focus,select:focus{border-color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px;border:none;border-radius:11px;background:var(--gold);color:#14110d;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none}
+  .btn:disabled{opacity:.5}
+  .btn-sm{width:auto;padding:8px 13px;font-size:.78rem;border-radius:9px}
+  .btn-ghost{background:transparent;border:1px solid var(--line2);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-wa{background:transparent;border:1px solid var(--gold-line);color:var(--gold)}
+  .err{color:var(--warn);font-size:.85rem;min-height:1.2em;margin-top:8px}
+
+  /* layout */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,11,10,.92);backdrop-filter:blur(8px);z-index:5}
+  .top .brand{display:flex;align-items:center;gap:12px}
+  .top img{height:18px}
+  .top .date{font-size:.78rem;color:var(--muted)}
+  main{max-width:980px;margin:0 auto;padding:22px 16px 80px;display:flex;flex-direction:column;gap:34px}
+  .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  h2{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:-.01em}
+  h2 .count{font-family:'Poppins',sans-serif;font-size:.78rem;color:var(--gold);border:1px solid var(--gold-line);border-radius:20px;padding:1px 9px;margin-left:8px;vertical-align:3px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 2.4fr;gap:12px}
+  .today{background:var(--panel);border:1px solid var(--gold-line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center}
+  .today b{font-family:var(--serif);font-weight:500;font-size:4rem;line-height:1;color:var(--gold);margin:10px 0 4px}
+  .today span.s{font-size:.82rem;color:var(--muted)}
+  .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .mini{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+  .mini b{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1}
+  .mini span{font-size:.74rem;color:var(--muted);margin-top:6px;line-height:1.4}
+  .mini.warn b{color:var(--warn)}
+
+  /* bars */
+  .bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:170px;padding:14px 12px 10px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+  .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;cursor:pointer;background:none;border:none;color:inherit;padding:0}
+  .bar .n{font-size:.72rem;color:var(--muted)}
+  .bar .col{width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--gold-soft);border:1px solid var(--gold-line);min-height:3px;transition:background .2s}
+  .bar:hover .col{background:rgba(207,178,124,.25)}
+  .bar.on .col{background:var(--gold);border-color:var(--gold)}
+  .bar.on .n{color:var(--gold);font-weight:600}
+  .bar .d{font-size:.62rem;color:var(--soft);line-height:1.25;text-align:center}
+  .bar.closed .col{background:transparent;border-style:dashed;border-color:var(--line2)}
+  .bars-note{font-size:.72rem;color:var(--soft);margin-top:8px}
+
+  /* tabs + lists */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tab{padding:8px 14px;border-radius:20px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer}
+  .tab b{font-weight:600;margin-left:4px;color:var(--text)}
+  .tab.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .tab.on b{color:var(--gold)}
+  .list{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+  .item:first-child{border-top:none}
+  .who{min-width:0}
+  .name{font-family:var(--serif);font-size:1.08rem;font-weight:500;line-height:1.3}
+  .meta{font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.5}
+  .meta .id{color:var(--gold);letter-spacing:.08em}
+  .side{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .left{text-align:right}
+  .left b{display:block;font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1;color:var(--gold)}
+  .left b.zero{color:var(--warn)}
+  .left span{font-size:.68rem;color:var(--muted)}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .chip{font-size:.66rem;letter-spacing:.03em;padding:2px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--muted)}
+  .chip.warn{border-color:var(--warn-line);color:var(--warn);background:var(--warn-soft)}
+  .chip.gold{border-color:var(--gold-line);color:var(--gold);background:var(--gold-soft)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .member .mtop{display:flex;justify-content:space-between;align-items:center;gap:18px;flex:1;min-width:0}
+  .member .left span{white-space:nowrap}
+  .member .macts{flex-shrink:0}
+  .empty{padding:20px 18px;color:var(--muted);font-size:.86rem}
+  .time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px}
+  #search{max-width:260px;margin:0}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .foot{font-size:.72rem;color:var(--soft);text-align:center}
+
+  /* dialogs */
+  dialog{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:20px;padding:24px;max-width:420px;width:92%;margin:auto}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  dialog h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin-bottom:4px}
+  dialog .dsub{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .grid2 .full{grid-column:1/-1}
+  .grid2 label{min-width:0;display:block}
+  .grid2 input,.grid2 select{min-width:0;max-width:100%}
+  dialog{max-height:92dvh;overflow:auto}
+  .pays{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+  .pay{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted)}
+  .pay b{font-weight:500;color:var(--text)}
+  .pay button{background:none;border:none;color:var(--soft);cursor:pointer;font-size:.8rem;padding:0 4px}
+  .pay button:hover{color:var(--warn)}
+  .owed{color:var(--warn)} .paidok{color:var(--ok)}
+  .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .fl{font-size:.7rem;color:var(--muted);letter-spacing:.06em;margin:2px 0 5px;display:block}
+  .check{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);margin:2px 0 12px}
+  .check input{width:auto;margin:0;accent-color:var(--gold)}
+  .summary{font-size:.8rem;color:var(--gold);margin:-2px 0 12px;min-height:1.2em}
+  .done-id{font-family:var(--serif);font-size:2.6rem;color:var(--gold);text-align:center;letter-spacing:.1em;margin:8px 0}
+
+  @media (max-width:700px){
+    .hero{grid-template-columns:1fr}
+    .today{flex-direction:row;align-items:baseline;gap:12px}
+    .today b{font-size:3.2rem;margin:0}
+    .minis{grid-template-columns:repeat(2,1fr)}
+    .mini{padding:14px}
+    .mini b{font-size:1.6rem}
+    .bars{gap:3px;padding:12px 8px 8px}
+    .bar .d{font-size:.55rem}
+    .item{flex-direction:column;align-items:stretch}
+    .side{justify-content:space-between}
+    .left{text-align:left}
+    #search{max-width:none;flex:1}
+    .tools{flex:1 1 100% !important}
+    .member .mtop{align-items:flex-start}
+    .member .left{text-align:right}
+    .member .macts{display:grid;grid-template-columns:1fr 1fr 1fr auto;justify-content:stretch}
+    .member .macts .btn{padding-left:8px;padding-right:8px}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="viewLogin">
+  <img src="/kraft/logo-gold.png" alt="KRAFT">
+  <div class="label">Coach</div>
+  <div class="card">
+    <input type="email" id="email" placeholder="Email" autocomplete="username">
+    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" id="btnLogin">Sign in</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="viewDash" class="hidden">
+  <header class="top">
+    <div class="brand"><img src="/kraft/logo-gold.png" alt="KRAFT"><span class="label">Coach</span></div>
+    <div class="tools"><span class="date" id="topDate"></span><button class="btn btn-sm btn-ghost" id="btnLogout">Sign out</button></div>
+  </header>
+  <main>
+
+    <section class="hero">
+      <div class="today"><span class="label">Today</span><b id="nToday">0</b><span class="s">check-ins</span></div>
+      <div class="minis">
+        <div class="mini"><b id="nWeek">0</b><span>Check-ins<br>last 7 days</span></div>
+        <div class="mini"><b id="nActive">0</b><span>Members with<br>an active package</span></div>
+        <div class="mini"><b id="nMonth">0</b><span>EGP collected<br><span id="monthLbl">this month</span></span></div>
+        <div class="mini" id="debtBox"><b id="nDebt">0</b><span>Sessions owed<br>(no package)</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Last 14 days</h2><span class="soft" style="font-size:.76rem">Tap a day to see who came</span></div>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section id="attnSec">
+      <div class="sec-head"><h2>Needs attention<span class="count" id="nAttn">0</span></h2></div>
+      <div class="tabs">
+        <button class="tab on" data-tab="almost">Almost finishing<b id="tAlmost">0</b></button>
+        <button class="tab" data-tab="away">Away 7+ days<b id="tAway">0</b></button>
+        <button class="tab" data-tab="ended">Ended, not renewed<b id="tEnded">0</b></button>
+        <button class="tab" data-tab="unpaid">Not paid<b id="tUnpaid">0</b></button>
+      </div>
+      <div class="list" id="attnList"></div>
+    </section>
+
+    <section id="pendingWrap" class="hidden">
+      <div class="sec-head"><h2>Pending approvals<span class="count" id="nPending">0</span></h2></div>
+      <div class="list" id="pendingList"></div>
+    </section>
+
+    <section id="daySec">
+      <div class="sec-head">
+        <h2 id="dayTitle">Today</h2>
+        <input type="date" id="attDate" style="max-width:170px;margin:0">
+      </div>
+      <div class="list" id="dayList"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Members<span class="count" id="nMembers">0</span></h2>
+        <div class="tools" style="flex:1;justify-content:flex-end">
+          <input id="search" placeholder="Search name, phone or ID">
+          <button class="btn btn-sm" id="btnAddClient">+ Member</button>
+        </div>
+      </div>
+      <div class="list" id="clientList"></div>
+    </section>
+
+    <p class="foot">Packages last 30 days (Flex 60). Unused sessions don’t carry over. Daily summary on Telegram every morning.</p>
+  </main>
+</div>
+
+<!-- NEW MEMBER -->
+<dialog id="dlgClient">
+  <div id="clientForm">
+    <h3>New member</h3>
+    <p class="dsub">A 4-digit member ID is created automatically.</p>
+    <input id="cName" placeholder="Full name">
+    <input id="cPhone" type="tel" inputmode="numeric" placeholder="Phone (01XXXXXXXXX)" maxlength="11">
+    <select id="cType"><option value="kraft">Trains at Kraft (QR check-in)</option><option value="home">Home training</option></select>
+    <button class="btn" id="btnSaveClient">Save member</button>
+    <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgClient.close()">Cancel</button>
+    <p class="err" id="clientErr"></p>
+  </div>
+  <div id="clientDone" class="hidden" style="text-align:center">
+    <h3 id="cDoneName"></h3>
+    <p class="dsub">Member ID</p>
+    <div class="done-id" id="cDoneId"></div>
+    <p class="dsub">They can check in with this ID or their phone.</p>
+    <button class="btn" id="btnClientToPkg">Add their package</button>
+    <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgClient.close()">Done</button>
+  </div>
+</dialog>
+
+<!-- NEW PACKAGE + PAYMENT -->
+<dialog id="dlgPkg">
+  <h3 id="pkgTitle">New package</h3>
+  <p class="dsub" id="pkgSub">Prices fill in from your rate cards. You can still edit them.</p>
+  <div class="grid2">
+    <label class="full"><span class="fl">Level</span>
+      <select id="pTier">
+        <option>Semi-Private</option><option>VIP 1-on-1</option><option>Associate Coaching</option><option>Home Training</option><option>Custom</option>
+      </select></label>
+    <label class="full" id="pPresetWrap"><span class="fl">Package</span><select id="pPreset"></select></label>
+    <label class="full check hidden" id="pDuoWrap"><input type="checkbox" id="pDuo"> Duo, 10% off each</label>
+    <label><span class="fl">Sessions</span><input id="pSessions" type="number" min="1" inputmode="numeric"></label>
+    <label><span class="fl">Price (EGP)</span><input id="pPrice" type="number" min="0" inputmode="numeric"></label>
+    <label class="full"><span class="fl">Ends on</span><input id="pExpiry" type="date"></label>
+    <label class="full"><span class="fl">Payment</span>
+      <select id="pMethod"><option value="cash">Paid in full · Cash</option><option value="instapay">Paid in full · InstaPay</option><option value="part">Part paid now (split)</option><option value="unpaid">Not paid yet</option></select></label>
+    <label id="pPartWrap" class="hidden"><span class="fl">Paid now (EGP)</span><input id="pPartAmt" type="number" min="0" inputmode="numeric"></label>
+    <label id="pPartMWrap" class="hidden"><span class="fl">Paid by</span><select id="pPartMethod"><option value="cash">Cash</option><option value="instapay">InstaPay</option></select></label>
+  </div>
+  <p class="summary" id="pSummary"></p>
+  <button class="btn" id="btnSavePkg">Save package</button>
+  <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgPkg.close()">Cancel</button>
+  <p class="err" id="pkgErr"></p>
+</dialog>
+
+<!-- ADD PAYMENT -->
+<dialog id="dlgPay">
+  <h3 id="payTitle">Add payment</h3>
+  <p class="dsub" id="paySub"></p>
+  <div class="grid2">
+    <label><span class="fl">Amount (EGP)</span><input id="payAmt" type="number" min="1" inputmode="numeric"></label>
+    <label><span class="fl">Paid by</span><select id="payMethod"><option value="cash">Cash</option><option value="instapay">InstaPay</option></select></label>
+    <label class="full"><span class="fl">Date</span><input id="payDate" type="date"></label>
+  </div>
+  <button class="btn" id="btnSavePay">Save payment</button>
+  <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgPay.close()">Cancel</button>
+  <p class="err" id="payErr"></p>
+</dialog>
+
+<!-- EDIT PACKAGE -->
+<dialog id="dlgEditPkg">
+  <h3>Edit package</h3>
+  <p class="dsub" id="epSub"></p>
+  <div class="grid2">
+    <label class="full"><span class="fl">Package name</span><input id="epName"></label>
+    <label><span class="fl">Sessions</span><input id="epSessions" type="number" min="1" inputmode="numeric"></label>
+    <label><span class="fl">Price (EGP)</span><input id="epPrice" type="number" min="0" inputmode="numeric"></label>
+    <label><span class="fl">Started</span><input id="epStart" type="date"></label>
+    <label><span class="fl">Ends on</span><input id="epEnd" type="date"></label>
+  </div>
+  <button class="btn" id="btnSaveEp">Save package</button>
+  <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgEditPkg.close()">Cancel</button>
+  <p class="err" id="epErr"></p>
+</dialog>
+
+<!-- MANAGE PACKAGES -->
+<dialog id="dlgManage">
+  <h3 id="manageTitle">Packages</h3>
+  <p class="dsub" id="manageSub"></p>
+  <div id="manageList" style="max-height:52vh;overflow:auto"></div>
+  <button class="btn btn-ghost" style="margin-top:12px" onclick="dlgManage.close()">Close</button>
+</dialog>
+
+<script>
+/* ====== CONFIG ====== */
+const SUPABASE_URL = "https://gndbfxwjcumkftbultkt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_e2x7PPQQ4iO71ZoyyZk_6A_b_FLKIdu";
+/* ==================== */
+
+const AWAY_DAYS = 7, ALMOST_LEFT = 2, ALMOST_DAYS = 5, ENDED_WINDOW = 14, VALID_DAYS = 30;
+const PRESETS = {
+  'Semi-Private':       [['Semi-Private 8',8,2400],['Semi-Private 12',12,3600],['Semi-Private 16',16,4500],['Semi-Private 20',20,5400],['Semi-Private Flex 12',12,4400,60],['Semi-Private Flex 20',20,6800,60],['Semi-Private · Single session',1,400]],
+  'VIP 1-on-1':         [['VIP 8',8,4800],['VIP 12',12,6900],['VIP 16',16,8800]],
+  'Associate Coaching': [['Associate 8',8,1800],['Associate 12',12,2700],['Associate 16',16,3400],['Associate 20',20,4000]],
+  'Home Training':      [],
+  'Custom':             []
+};
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const show = (el,on=true)=>el.classList.toggle('hidden',!on);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T_PKG = 'kraft_packages', T_PAY = 'kraft_payments';
+let clients = [], packages = [], attendance = [], payments = [], pkgClientId = null, attnTab = 'almost', newClientId = null, manageId = null;
+
+/* ---------- dates in Cairo time ---------- */
+const ymd = d => new Date(d).toLocaleDateString('en-CA', { timeZone:'Africa/Cairo' });   // YYYY-MM-DD
+const todayStr = () => ymd(new Date());
+const addDays = (s, n) => { const d = new Date(s+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const diffDays = (a, b) => Math.round((new Date(a+'T12:00:00Z') - new Date(b+'T12:00:00Z')) / 864e5); // a - b
+const nice = (s, opts={day:'numeric',month:'short'}) => new Date(s+'T12:00:00Z').toLocaleDateString('en-GB', {...opts, timeZone:'UTC'});
+const niceAr = s => new Date(s+'T12:00:00Z').toLocaleDateString('ar-EG', {day:'numeric',month:'long',timeZone:'UTC'});
+const payDay = y => /^\d{4}-\d{2}-\d{2}$/.test(String(y.paid_at)) ? String(y.paid_at) : ymd(y.paid_at);
+const payStamp = d => d;   // kraft_payments.paid_at is a date
+const egp = n => Number(n||0).toLocaleString('en');
+const timeFmt = d => new Date(d).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});
+
+/* ---------- auth ---------- */
+async function init(){
+  const { data:{ session } } = await db.auth.getSession();
+  if (session) enter();
+}
+$('btnLogin').onclick = async ()=>{
+  $('loginErr').textContent='';
+  const { error } = await db.auth.signInWithPassword({ email:$('email').value, password:$('password').value });
+  if (error) { $('loginErr').textContent = 'Sign-in failed. Check email and password.'; return; }
+  enter();
+};
+$('password').addEventListener('keydown', e=>{ if (e.key==='Enter') $('btnLogin').click(); });
+$('btnLogout').onclick = async ()=>{ await db.auth.signOut(); location.reload(); };
+
+function enter(){
+  show($('viewLogin'), false); show($('viewDash'), true);
+  $('attDate').value = todayStr();
+  $('topDate').textContent = nice(todayStr(), {weekday:'long', day:'numeric', month:'long'});
+  loadAll();
+  setInterval(loadAll, 30000);
+}
+
+/* ---------- data ---------- */
+async function loadAll(){
+  const [c,p,a,pay] = await Promise.all([
+    db.from('kraft_clients').select('*').order('full_name'),
+    db.from('kraft_packages').select('*'),
+    db.from('kraft_attendance').select('*').order('checked_in_at',{ascending:false}).limit(3000),
+    db.from(T_PAY).select('*'),
+  ]);
+  clients = c.data||[]; packages = p.data||[]; attendance = a.data||[]; payments = (pay && pay.data)||[];
+  render();
+}
+
+const endOf = p => p.expiry_date || (p.start_date ? addDays(String(p.start_date).slice(0,10), VALID_DAYS) : null);
+const usedOf = id => attendance.filter(a=>a.package_id===id).length;
+const paidOf = id => payments.filter(x=>x.package_id===id).reduce((s,x)=>s+Number(x.amount_egp||0),0);
+const isActiveClient = c => c.status==='active' || (!c.status && c.active!==false);
+const pkgName = p => p.package_name || (p.sessions_total + ' sessions');
+
+/* Everything the dashboard needs to know about one member */
+function infoFor(c){
+  const today = todayStr();
+  const pk = packages.filter(p=>p.client_id===c.id).map(p=>{
+    const used = usedOf(p.id), end = endOf(p), paid = paidOf(p.id);
+    const lastUse = attendance.find(a=>a.package_id===p.id);
+    return { p, used, paid, owed: Math.max(0, Number(p.price_egp||0) - paid), rem: Math.max(0, p.sessions_total - used), end, inDate: !end || end >= today, lastUse: lastUse ? ymd(lastUse.checked_in_at) : null };
+  }).sort((a,b)=> new Date(b.p.created_at) - new Date(a.p.created_at));
+  const active = pk.filter(x=>x.inDate && x.rem>0);
+  const last = attendance.find(a=>a.client_id===c.id);
+  const lastVisit = last ? ymd(last.checked_in_at) : null;
+  const left = active.length ? active.reduce((s,x)=>s+x.rem,0) : null;
+  const ends = active.length ? active.map(x=>x.end).filter(Boolean).sort()[0] || null : null;
+  const started = active.length ? active.map(x=>String(x.p.start_date||'').slice(0,10)).filter(Boolean).sort()[0] || null : null;
+  const latest = pk[0] || null;
+  const lastEnd = latest ? (latest.end && latest.end < today ? latest.end : (latest.lastUse || latest.end)) : null;
+  const debt = attendance.filter(a=>a.client_id===c.id && a.is_debt).length;
+  const unpaid = pk.filter(x=>x.owed>0 && (x.inDate || !x.end || diffDays(today, x.end) <= 60));
+  const ref = [lastVisit, started].filter(Boolean).sort().pop() || null;   // later of last visit and package start
+  return {
+    pk, active, left, ends, started, lastVisit, latest, lastEnd, debt, unpaid,
+    owed: unpaid.reduce((s,x)=>s+x.owed,0),
+    current: active[0] || null,
+    daysAway: ref ? diffDays(today, ref) : null,
+    almost: left!==null && (left<=ALMOST_LEFT || (ends && diffDays(ends, today)<=ALMOST_DAYS)),
+    away:   left!==null && ref && diffDays(today, ref) >= AWAY_DAYS,
+    ended:  left===null && lastEnd && diffDays(today, lastEnd) <= ENDED_WINDOW && diffDays(today, lastEnd) >= 0,
+  };
+}
+
+/* ---------- WhatsApp ---------- */
+function waLink(c, kind, info){
+  const first = (c.full_name||'').split(' ')[0];
+  const n = info.left;
+  const leftAr = n===1 ? 'حصة واحدة' : n===2 ? 'حصتين' : n+' حصص';
+  const msg = kind==='almost'
+    ? `أهلاً ${first}، باقتك في KRAFT فاضل فيها ${leftAr}${info.ends ? ' وبتنتهي يوم '+niceAr(info.ends) : ''}. تحب أجهزلك التجديد؟`
+    : kind==='away'
+    ? `أهلاً ${first}، وحشتنا في KRAFT. آخر تمرين ليك كان من ${info.daysAway} يوم، كله تمام؟ مستنيينك.`
+    : kind==='unpaid'
+    ? `أهلاً ${first}، فاضل ${egp(info.owed)} جنيه من باقتك في KRAFT. تقدر تحوّلهم InstaPay على 01501545118 أو كاش في الجيم. شكراً!`
+    : `أهلاً ${first}، باقتك في KRAFT انتهت يوم ${niceAr(info.lastEnd)}. تحب أجهزلك باقة جديدة؟`;
+  const phone = String(c.phone||'').replace(/\D/g,'');
+  return 'https://wa.me/20' + phone.replace(/^0/,'') + '?text=' + encodeURIComponent(msg);
+}
+
+/* ---------- render ---------- */
+function render(){
+  const today = todayStr();
+  const dayOf = a => ymd(a.checked_in_at);
+  const byDay = {};
+  attendance.forEach(a=>{ const d = dayOf(a); byDay[d] = (byDay[d]||0)+1; });
+
+  // hero
+  $('nToday').textContent = byDay[today] || 0;
+  let week = 0; for (let i=0;i<7;i++) week += byDay[addDays(today,-i)] || 0;
+  $('nWeek').textContent = week;
+  const debtN = attendance.filter(a=>a.is_debt).length;
+  $('nDebt').textContent = debtN; $('debtBox').classList.toggle('warn', debtN>0);
+  const month = today.slice(0,7);
+  $('nMonth').textContent = egp(payments.filter(x=>payDay(x).slice(0,7)===month).reduce((s,x)=>s+Number(x.amount_egp||0),0));
+  $('monthLbl').textContent = 'in ' + nice(today, {month:'long'});
+
+  // bars
+  const days = []; for (let i=13;i>=0;i--) days.push(addDays(today,-i));
+  const max = Math.max(1, ...days.map(d=>byDay[d]||0));
+  const sel = $('attDate').value;
+  $('bars').innerHTML = days.map(d=>{
+    const n = byDay[d]||0, fri = new Date(d+'T12:00:00Z').getUTCDay()===5;
+    const h = Math.max(3, Math.round((n/max)*110));
+    return `<button class="bar ${d===sel?'on':''} ${fri?'closed':''}" data-day="${d}" title="${nice(d,{weekday:'long',day:'numeric',month:'long'})}: ${n}">
+      <span class="n">${n||''}</span><span class="col" style="height:${h}px"></span>
+      <span class="d">${nice(d,{weekday:'short'}).slice(0,2)}<br>${nice(d,{day:'numeric'})}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.bar').forEach(b=> b.onclick = ()=>{ $('attDate').value = b.dataset.day; render(); $('daySec').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+  // members + attention
+  const q = ($('search').value||'').toLowerCase().trim();
+  const active = clients.filter(isActiveClient);
+  const infos = new Map(active.map(c=>[c.id, infoFor(c)]));
+  $('nActive').textContent = active.filter(c=>infos.get(c.id).left!==null).length;
+
+  const groups = {
+    almost: active.filter(c=>infos.get(c.id).almost).sort((a,b)=> (infos.get(a.id).left - infos.get(b.id).left)),
+    away:   active.filter(c=>infos.get(c.id).away).sort((a,b)=> infos.get(b.id).daysAway - infos.get(a.id).daysAway),
+    ended:  active.filter(c=>infos.get(c.id).ended).sort((a,b)=> (infos.get(b.id).lastEnd||'').localeCompare(infos.get(a.id).lastEnd||'')),
+    unpaid: active.filter(c=>infos.get(c.id).owed>0).sort((a,b)=> infos.get(b.id).owed - infos.get(a.id).owed),
+  };
+  $('tAlmost').textContent = groups.almost.length; $('tAway').textContent = groups.away.length; $('tEnded').textContent = groups.ended.length; $('tUnpaid').textContent = groups.unpaid.length;
+  $('nAttn').textContent = new Set([...groups.almost, ...groups.away, ...groups.ended, ...groups.unpaid].map(c=>c.id)).size;
+  document.querySelectorAll('.tab').forEach(t=> t.classList.toggle('on', t.dataset.tab===attnTab));
+  const g = groups[attnTab];
+  $('attnList').innerHTML = g.length ? g.map(c=>{
+    const i = infos.get(c.id);
+    const detail = attnTab==='almost'
+      ? `${i.left} left${i.ends ? ' · ends '+nice(i.ends) : ''}${i.current ? ' · '+esc(pkgName(i.current.p)) : ''}`
+      : attnTab==='away'
+      ? ((i.lastVisit && (!i.started || i.lastVisit >= i.started)) ? `${i.daysAway} days since last visit · ${nice(i.lastVisit)}` : `No visit since the package started ${i.daysAway} days ago`)
+      : attnTab==='unpaid'
+      ? `${egp(i.owed)} EGP owed · ${i.unpaid.map(x=>esc(pkgName(x.p))).join(', ')}`
+      : `${i.latest ? esc(pkgName(i.latest.p))+' · ' : ''}ended ${nice(i.lastEnd)}`;
+    return `<div class="item"><div class="who"><div class="name">${esc(c.full_name)}</div>
+      <div class="meta">${c.member_no?'<span class="id">#'+c.member_no+'</span> · ':''}${detail}</div></div>
+      <div class="actions">
+        <a class="btn btn-sm btn-wa" href="${waLink(c, attnTab, i)}" target="_blank" rel="noopener">WhatsApp</a>
+        ${attnTab==='unpaid' ? `<button class="btn btn-sm btn-ghost" onclick="openManage('${c.id}')">Add payment</button>` : `<button class="btn btn-sm btn-ghost" onclick="openPkg('${c.id}')">+ Package</button>`}
+      </div></div>`;
+  }).join('') : `<div class="empty">${attnTab==='almost'?'Nobody is close to finishing.':attnTab==='away'?'Everyone with a package has trained in the last 7 days.':attnTab==='unpaid'?'Every package is paid.':'No packages ended without a renewal in the last 14 days.'}</div>`;
+
+  // pending approvals
+  const pending = clients.filter(c=>c.status==='pending');
+  show($('pendingWrap'), pending.length>0); $('nPending').textContent = pending.length;
+  $('pendingList').innerHTML = pending.map(c=>`<div class="item"><div class="who"><div class="name">${esc(c.full_name)}</div>
+      <div class="meta">${esc(c.phone)} · registered ${nice(ymd(c.created_at))}</div></div>
+      <div class="actions"><button class="btn btn-sm" onclick="approveClient('${c.id}')">Approve</button>
+      <button class="btn btn-sm btn-ghost" onclick="rejectClient('${c.id}')">Reject</button></div></div>`).join('');
+
+  // selected day
+  $('dayTitle').textContent = sel===today ? 'Today' : nice(sel, {weekday:'long', day:'numeric', month:'short'});
+  const dayRows = attendance.filter(a=>dayOf(a)===sel).sort((a,b)=> new Date(a.checked_in_at)-new Date(b.checked_in_at));
+  $('dayTitle').insertAdjacentHTML('beforeend', `<span class="count">${dayRows.length}</span>`);
+  $('dayList').innerHTML = dayRows.length ? dayRows.map(a=>{
+    const c = clients.find(x=>x.id===a.client_id); const p = packages.find(x=>x.id===a.package_id);
+    return `<div class="item"><div class="side" style="gap:16px"><span class="time">${timeFmt(a.checked_in_at)}</span>
+      <div class="who"><div class="name">${c?esc(c.full_name):'—'}</div>
+      <div class="meta">${c&&c.member_no?'<span class="id">#'+c.member_no+'</span> · ':''}${p?esc(pkgName(p)):'No package'} · ${a.method==='qr'?'Self check-in':'Logged by coach'}</div>
+      ${a.is_debt?'<div class="chips"><span class="chip warn">owed session</span></div>':''}</div></div>
+      <div class="actions"><button class="btn btn-sm btn-ghost" title="Remove this check-in" onclick="deleteAttendance('${a.id}')">Remove</button></div></div>`;
+  }).join('') : '<div class="empty">No check-ins on this day.</div>';
+
+  // members
+  const list = active.filter(c=> !q || (c.full_name||'').toLowerCase().includes(q) || String(c.phone||'').includes(q) || String(c.member_no||'').includes(q));
+  $('nMembers').textContent = active.length;
+  $('clientList').innerHTML = list.length ? list.map(c=>{
+    const i = infos.get(c.id);
+    const chips = [
+      i.debt ? `<span class="chip warn">${i.debt} owed</span>` : '',
+      i.owed ? `<span class="chip warn">${egp(i.owed)} EGP not paid</span>` : '',
+      i.almost ? `<span class="chip gold">almost finishing</span>` : '',
+      i.away ? `<span class="chip">${i.daysAway}d away</span>` : '',
+      i.ended ? `<span class="chip">ended ${nice(i.lastEnd)}</span>` : '',
+      c.client_type==='home' ? '<span class="chip">home</span>' : '',
+    ].join('');
+    const pkgLine = i.current ? `${esc(pkgName(i.current.p))}${i.ends?' · ends '+nice(i.ends):''}` : 'No active package';
+    const n = i.left===null?0:i.left;
+    return `<div class="item member">
+      <div class="mtop">
+        <div class="who"><div class="name">${esc(c.full_name)}</div>
+          <div class="meta">${c.member_no?'<span class="id">#'+c.member_no+'</span> · ':''}${esc(c.phone)}</div>
+          <div class="meta">${pkgLine} · last visit ${i.lastVisit ? nice(i.lastVisit) : 'never'}</div>
+          ${chips?'<div class="chips">'+chips+'</div>':''}</div>
+        <div class="left"><b class="${n===0?'zero':''}">${n}</b><span>${n===1?'session':'sessions'} left</span></div>
+      </div>
+      <div class="actions macts">
+        <button class="btn btn-sm" onclick="openPkg('${c.id}')">+ Package</button>
+        <button class="btn btn-sm btn-ghost" onclick="logSession('${c.id}')">Log session</button>
+        <button class="btn btn-sm btn-ghost" onclick="openManage('${c.id}')">Packages</button>
+        <button class="btn btn-sm btn-ghost" title="Remove member" aria-label="Remove member" onclick="removeClient('${c.id}')">✕</button>
+      </div></div>`;
+  }).join('') : '<div class="empty">No members match.</div>';
+}
+$('search').oninput = render;
+$('attDate').onchange = render;
+document.querySelectorAll('.tab').forEach(t=> t.onclick = ()=>{ attnTab = t.dataset.tab; render(); });
+
+/* ---------- new member ---------- */
+$('btnAddClient').onclick = ()=>{ $('clientErr').textContent=''; show($('clientForm'),true); show($('clientDone'),false); dlgClient.showModal(); };
+$('btnSaveClient').onclick = async ()=>{
+  const name = $('cName').value.trim();
+  const phone = $('cPhone').value.replace(/\D/g,'');
+  if (!name || !/^01\d{9}$/.test(phone)) { $('clientErr').textContent='Full name and a valid 11-digit phone are required.'; return; }
+  const { data, error } = await db.from('kraft_clients').insert({ full_name:name, phone, client_type:$('cType').value, status:'active' }).select().single();
+  if (error){ $('clientErr').textContent = error.code==='23505' ? 'This phone is already registered.' : 'Could not save: ' + error.message; return; }
+  $('cName').value=''; $('cPhone').value='';
+  newClientId = data.id;
+  $('cDoneName').textContent = data.full_name;
+  $('cDoneId').textContent = data.member_no || '—';
+  show($('clientForm'),false); show($('clientDone'),true);
+  loadAll();
+};
+$('btnClientToPkg').onclick = ()=>{ dlgClient.close(); openPkg(newClientId); };
+
+/* ---------- new package + payment ---------- */
+function fillPresets(){
+  const tier = $('pTier').value, list = PRESETS[tier];
+  show($('pPresetWrap'), list.length>0);
+  show($('pDuoWrap'), tier==='Semi-Private');
+  $('pPreset').innerHTML = list.map((x,i)=>`<option value="${i}">${x[1]===1?'Single session':(x[3]?'Flex · ':'')+x[1]+' sessions'} · ${x[2].toLocaleString('en')} EGP${x[3]?' · '+x[3]+' days':''}</option>`).join('');
+  if (list.length) applyPreset(); else { $('pSessions').value=''; $('pPrice').value=''; $('pExpiry').value = addDays(todayStr(), VALID_DAYS); summary(); }
+}
+function applyPreset(){
+  const x = PRESETS[$('pTier').value][+$('pPreset').value];
+  if (!x) return;
+  $('pSessions').value = x[1];
+  $('pPrice').value = $('pDuo').checked ? Math.round(x[2]*0.9) : x[2];
+  $('pExpiry').value = addDays(todayStr(), x[3] || VALID_DAYS);
+  summary();
+}
+function currentName(){
+  const tier = $('pTier').value, list = PRESETS[tier];
+  const s = parseInt($('pSessions').value)||0;
+  let name = list.length ? list[+$('pPreset').value][0] : (tier==='Custom' ? s+' sessions' : tier+' '+s);
+  if (tier==='Semi-Private' && $('pDuo').checked) name += ' · Duo';
+  return name;
+}
+function summary(){
+  const s = parseInt($('pSessions').value)||0, pr = parseFloat($('pPrice').value)||0;
+  const part = $('pMethod').value==='part', paidNow = Math.min(pr, parseFloat($('pPartAmt').value)||0);
+  $('pSummary').textContent = s ? `${currentName()} · ${s} session${s>1?'s':''} · ${pr.toLocaleString('en')} EGP · ends ${$('pExpiry').value?nice($('pExpiry').value):'—'}${part ? ' · '+egp(pr-paidNow)+' EGP left to pay' : ''}` : '';
+}
+$('pTier').onchange = fillPresets; $('pPreset').onchange = applyPreset; $('pDuo').onchange = applyPreset;
+$('pMethod').onchange = ()=>{ const part = $('pMethod').value==='part'; show($('pPartWrap'), part); show($('pPartMWrap'), part); if (part && !$('pPartAmt').value) $('pPartAmt').value = Math.round((parseFloat($('pPrice').value)||0)/2); summary(); };
+$('pPartAmt').oninput = summary;
+['pSessions','pPrice','pExpiry'].forEach(id=> $(id).oninput = summary);
+
+function openPkg(clientId){
+  pkgClientId = clientId;
+  const c = clients.find(x=>x.id===clientId);
+  $('pkgTitle').textContent = 'New package' + (c ? ' · ' + (c.full_name||'').split(' ')[0] : '');
+  $('pkgErr').textContent=''; $('pDuo').checked = false; $('pMethod').value='cash'; $('pPartAmt').value=''; show($('pPartWrap'), false); show($('pPartMWrap'), false);
+  const latest = c ? infoFor(c).latest : null;
+  if (latest && latest.p.tier && PRESETS[latest.p.tier]) $('pTier').value = latest.p.tier;   // start from what they had
+  fillPresets();
+  if (latest && latest.p.package_name){
+    const i = (PRESETS[$('pTier').value]||[]).findIndex(x=> latest.p.package_name.indexOf(x[0])===0);
+    if (i>-1){ $('pPreset').value = i; $('pDuo').checked = /Duo/.test(latest.p.package_name); applyPreset(); }
+  }
+  dlgPkg.showModal();
+}
+$('btnSavePkg').onclick = async ()=>{
+  const sessions = parseInt($('pSessions').value), price = parseFloat($('pPrice').value)||0;
+  if (!sessions || sessions<1){ $('pkgErr').textContent='Enter the number of sessions.'; return; }
+  const base = { client_id: pkgClientId, sessions_total: sessions, price_egp: price, expiry_date: $('pExpiry').value || addDays(todayStr(), VALID_DAYS) };
+  let res = await db.from('kraft_packages').insert({ ...base, tier: $('pTier').value, package_name: currentName() }).select().single();
+  if (res.error && /tier|package_name|PGRST204/i.test((res.error.message||'')+(res.error.code||''))) {
+    res = await db.from('kraft_packages').insert(base).select().single();   // database update not installed yet
+  }
+  if (res.error){ $('pkgErr').textContent='Could not save the package.'; return; }
+  const pkg = res.data, method = $('pMethod').value;
+  const amount = method==='part' ? Math.min(price, parseFloat($('pPartAmt').value)||0) : method==='unpaid' ? 0 : price;
+  if (amount>0){
+    await db.from(T_PAY).insert({ client_id:pkgClientId, package_id:pkg.id, amount_egp:amount, method: method==='part' ? $('pPartMethod').value : method, paid_at: payStamp(todayStr()) });
+  }
+  const debtRows = attendance.filter(a=>a.client_id===pkgClientId && a.is_debt);
+  if (debtRows.length){
+    const n = Math.min(debtRows.length, sessions);
+    if (confirm('This member has ' + debtRows.length + ' owed session(s). Deduct ' + n + ' from the new package to settle them?')){
+      await db.from('kraft_attendance').update({ package_id: pkg.id, is_debt: false }).in('id', debtRows.slice(0, n).map(a=>a.id));
+    }
+  }
+  dlgPkg.close(); loadAll();
+};
+
+/* ---------- manual session (home clients / QR fallback) ---------- */
+async function logSession(clientId){
+  const c = clients.find(x=>x.id===clientId);
+  if (!confirm('Log a session for ' + (c?c.full_name:'this member') + '? This deducts 1 from their package.')) return;
+  const open = c ? infoFor(c).active.slice().sort((a,b)=> (a.end||'9999').localeCompare(b.end||'9999'))[0] : null;   // use the package that ends first
+  await db.from('kraft_attendance').insert({ client_id: clientId, package_id: open?open.p.id:null, method:'coach', is_debt: !open });
+  loadAll();
+}
+
+async function approveClient(id){
+  await db.from('kraft_clients').update({ status:'active' }).eq('id', id);
+  await loadAll();
+  openPkg(id);
+}
+async function rejectClient(id){
+  const c = clients.find(x=>x.id===id);
+  if (!confirm('Reject and delete the registration of ' + (c?c.full_name:'this person') + '?')) return;
+  await db.from('kraft_clients').delete().eq('id', id);
+  loadAll();
+}
+async function removeClient(id){
+  const c = clients.find(x=>x.id===id), n = c?c.full_name:'this member';
+  if (!confirm('Remove ' + n + ' completely? This deletes their packages, payments and attendance history. This cannot be undone.')) return;
+  if (!confirm('Final confirmation — delete ' + n + ' and all their history?')) return;
+  await db.from('kraft_clients').delete().eq('id', id);
+  loadAll();
+}
+function openManage(clientId){
+  const c = clients.find(x=>x.id===clientId);
+  manageId = clientId;
+  $('manageTitle').textContent = c ? c.full_name : 'Packages';
+  $('manageSub').textContent = c && c.member_no ? 'Member #' + c.member_no + ' · ' + c.phone : (c?c.phone:'');
+  const today = todayStr();
+  const pk = c ? infoFor(c).pk : [];
+  $('manageList').innerHTML = pk.length ? pk.map(pkgCard).join('') : '<p class="muted">No packages yet.</p>';
+  if (!dlgManage.open) dlgManage.showModal();
+}
+/* ---------- packages: payments (split or full) and editing ---------- */
+function pkgCard(x){
+  const price = Number(x.p.price_egp||0);
+  const state = !x.inDate ? 'ended' : x.rem===0 ? 'used up' : 'active';
+  const pays = payments.filter(y=>y.package_id===x.p.id).sort((a,b)=> String(a.paid_at).localeCompare(String(b.paid_at)));
+  const money = price>0
+    ? (x.owed>0 ? `Paid ${egp(x.paid)} of ${egp(price)} · <span class="owed">${egp(x.owed)} EGP left</span>` : `<span class="paidok">Paid in full · ${egp(price)} EGP</span>`)
+    : 'No price set';
+  return `<div class="item" style="padding:12px 2px;flex-direction:column;align-items:stretch;gap:2px">
+    <div class="who"><div class="name" style="font-size:1rem">${esc(pkgName(x.p))}</div>
+      <div class="meta">${x.used}/${x.p.sessions_total} used · ${state} · ${x.p.start_date?nice(String(x.p.start_date).slice(0,10)):''}${x.end?' → '+nice(x.end):''}</div>
+      <div class="meta">${money}</div>
+      ${pays.length?`<div class="pays">${pays.map(y=>`<div class="pay"><b>${egp(y.amount_egp)} EGP</b> · ${y.method==='instapay'?'InstaPay':'Cash'} · ${nice(payDay(y))}<button title="Remove this payment" onclick="removePayment('${y.id}')">✕</button></div>`).join('')}</div>`:''}</div>
+    <div class="row-btns">
+      ${x.owed>0?`<button class="btn btn-sm" onclick="openPay('${x.p.id}')">Add payment</button>`:''}
+      <button class="btn btn-sm btn-ghost" onclick="openEditPkg('${x.p.id}')">Edit package</button>
+      <button class="btn btn-sm btn-ghost" onclick="deletePackage('${x.p.id}', ${x.used})">Delete</button></div></div>`;
+}
+let payPkgId = null, epPkgId = null;
+function openPay(pkgId){
+  const p = packages.find(x=>x.id===pkgId); if (!p) return;
+  payPkgId = pkgId;
+  const owed = Math.max(0, Number(p.price_egp||0) - paidOf(pkgId));
+  $('payTitle').textContent = 'Add payment · ' + pkgName(p);
+  $('paySub').textContent = owed ? `${egp(owed)} EGP left to pay. Enter less for a split payment.` : 'This package is fully paid.';
+  $('payAmt').value = owed || ''; $('payMethod').value = 'cash'; $('payDate').value = todayStr(); $('payDate').max = todayStr(); $('payErr').textContent = '';
+  dlgPay.showModal();
+}
+$('btnSavePay').onclick = async ()=>{
+  const p = packages.find(x=>x.id===payPkgId); if (!p) return;
+  const amt = parseFloat($('payAmt').value)||0, d = $('payDate').value || todayStr();
+  if (amt<=0){ $('payErr').textContent = 'Enter the amount paid.'; return; }
+  const owed = Math.max(0, Number(p.price_egp||0) - paidOf(payPkgId));
+  if (amt>owed && !confirm(`That is more than the ${egp(owed)} EGP left on this package. Save anyway?`)) return;
+  $('btnSavePay').disabled = true;
+  const { error } = await db.from(T_PAY).insert({ client_id:p.client_id, package_id:p.id, amount_egp:amt, method:$('payMethod').value, paid_at: payStamp(d) });
+  $('btnSavePay').disabled = false;
+  if (error){ $('payErr').textContent = 'Could not save: ' + error.message; return; }
+  dlgPay.close(); await loadAll(); openManage(p.client_id);
+};
+async function removePayment(id){
+  const y = payments.find(x=>x.id===id); if (!y) return;
+  if (!confirm(`Remove the ${egp(y.amount_egp)} EGP payment from ${nice(payDay(y))}?`)) return;
+  await db.from(T_PAY).delete().eq('id', id);
+  await loadAll(); openManage(y.client_id);
+}
+function openEditPkg(pkgId){
+  const p = packages.find(x=>x.id===pkgId); if (!p) return;
+  epPkgId = pkgId;
+  const used = usedOf(pkgId);
+  $('epSub').textContent = used ? `${used} session${used>1?'s':''} already used on this package.` : 'No sessions used yet.';
+  $('epName').value = pkgName(p); $('epSessions').value = p.sessions_total; $('epPrice').value = Number(p.price_egp||0);
+  $('epStart').value = String(p.start_date||'').slice(0,10); $('epEnd').value = endOf(p) || ''; $('epErr').textContent = '';
+  dlgEditPkg.showModal();
+}
+$('btnSaveEp').onclick = async ()=>{
+  const p = packages.find(x=>x.id===epPkgId); if (!p) return;
+  const sessions = parseInt($('epSessions').value), price = parseFloat($('epPrice').value)||0, used = usedOf(epPkgId);
+  if (!sessions || sessions<1){ $('epErr').textContent = 'Enter the number of sessions.'; return; }
+  if (sessions < used){ $('epErr').textContent = `${used} sessions are already used. Sessions can’t be lower than that.`; return; }
+  if ($('epStart').value && $('epEnd').value && $('epEnd').value < $('epStart').value){ $('epErr').textContent = 'The end date is before the start date.'; return; }
+  const row = { package_name: $('epName').value.trim() || pkgName(p), sessions_total: sessions, price_egp: price, expiry_date: $('epEnd').value || null };
+  if ($('epStart').value) row.start_date = $('epStart').value;
+  $('btnSaveEp').disabled = true;
+  const { error } = await db.from(T_PKG).update(row).eq('id', epPkgId);
+  $('btnSaveEp').disabled = false;
+  if (error){ $('epErr').textContent = 'Could not save: ' + error.message; return; }
+  dlgEditPkg.close(); await loadAll(); openManage(p.client_id);
+};
+async function deletePackage(id, usedCount){
+  const p = packages.find(x=>x.id===id);
+  const warn = usedCount>0
+    ? 'This package has ' + usedCount + ' logged sessions. Deleting it keeps the session records but detaches them. Delete package?'
+    : 'Delete this package?';
+  if (!confirm(warn)) return;
+  await db.from(T_PKG).delete().eq('id', id);
+  await loadAll(); if (p) openManage(p.client_id); else dlgManage.close();
+}
+async function deleteAttendance(id){
+  const a = attendance.find(x=>x.id===id), c = a ? clients.find(x=>x.id===a.client_id) : null;
+  if (!confirm('Remove this check-in' + (c?(' for '+c.full_name):'') + '? The session returns to the package.')) return;
+  await db.from('kraft_attendance').delete().eq('id', id);
+  loadAll();
+}
+
+init();
+</script>
+
+<script>
+/* back to Coach home, only when opened as the home-screen app */
+(function () {
+  var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (!app) return;
+  if (location.pathname.indexOf('/coach/') !== 0 && location.hash !== '#coach' && location.pathname !== '/stats/') return;
+  var a = document.createElement('a');
+  a.href = '/coach/'; a.setAttribute('aria-label', 'Back to Coach home');
+  a.innerHTML = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  a.style.cssText = 'position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(24,22,19,.92);color:#c9a96e;border:1px solid rgba(201,169,110,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);';
+  document.body.appendChild(a);
+})();
+</script>
+</body>
+</html>
