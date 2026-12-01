@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /coach/
+Disallow: /checkin/
+Disallow: /monthly/
+Disallow: /kraft/checkin/
+Disallow: /kraft/feedback/
 
 Sitemap: https://ziadelfeky.com/sitemap.xml
