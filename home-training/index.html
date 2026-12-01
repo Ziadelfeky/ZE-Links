@@ -199,7 +199,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="hdr-eye">Home Private Training · Ziad Elfeky</div>
   <h1 id="hdr-title">Client Intake Form</h1>
   <div class="hdr-sub">Fix the root cause. Build the body. Perform for life.</div>
-  <div class="hdr-desc" id="hdr-desc">Premium coaching brought to you. Fill this in fully before we start — the more detail you give, the better your first session will be.</div>
+  <div class="hdr-desc" id="hdr-desc">Fill this in before we start. The more detail you give, the better your first session will be.</div>
 </div>
 
 <div class="nav" id="nav" style="display:none">
@@ -214,17 +214,6 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
 <div id="view-form">
 <div class="wrap">
 
-  <!-- PAYMENT BANNER -->
-  <div class="payment-banner">
-    <div class="payment-icon">
-      <svg width="16" height="16" fill="none" stroke="#111" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-    </div>
-    <div class="payment-text">
-      <div class="payment-title">Payment Policy</div>
-      <div class="payment-body">Your package is paid in full before the first session. Sessions are then booked in advance at agreed times.</div>
-    </div>
-  </div>
-
   <!-- 01 SERVICE -->
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">01</span><span class="sec-title">Service Type</span></div>
@@ -238,21 +227,21 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <!-- VIP CARD -->
     <div class="service-card" id="card-vip">
       <div class="service-card-title">VIP 1-on-1 — By Request Only</div>
-      <p>The most exclusive coaching experience — brought to your door. Just you and Coach Ziad, no shared time, no interruptions. You have 60 minutes of direct access to your coach every session. Fully individualized program and direct WhatsApp access. Travelling or away for a while? Your program moves to the training app so you keep training online, a benefit exclusive to VIP.</p>
+      <p>Private coaching at your door. Just you and Coach Ziad, no shared time, no interruptions. You have 60 minutes of direct access to your coach every session. Fully individualized program and direct WhatsApp access. Travelling or away for a while? Your program moves to the training app so you keep training online, a benefit exclusive to VIP.</p>
       <p class="tagline">For clients who are serious about results and want the full Kraft experience. Reserved for a very limited number of clients.</p>
     </div>
 
     <!-- DUO CARD -->
     <div class="service-card" id="card-duo">
       <div class="service-card-title">Duo Training — 2 People</div>
-      <p>Train together — but coached individually. Two people, one coach, one session. Ideal for partners, friends, or siblings who want to train at the same time without sacrificing the quality of their individual program.</p>
+      <p>Train together, coached individually. Two people, one coach, one session. Ideal for partners, friends, or siblings who want to train at the same time without sacrificing the quality of their individual program.</p>
       <p class="tagline">Sessions are scheduled in advance. Each person's program is built around their own goals.</p>
       <div class="field" style="margin-top:16px;">
         <label class="lbl">Will both people have separate goals and programs, or train together as one unit?</label>
         <div class="pills" id="p-duo-type"></div>
       </div>
       <div class="field" style="margin-top:4px;">
-        <label class="lbl">Second person's name <span class="hint">— if applicable</span></label>
+        <label class="lbl" for="f-duo-name">Second person's name <span class="hint">— if applicable</span></label>
         <input type="text" id="f-duo-name" placeholder="Full name of the second person">
       </div>
     </div>
@@ -264,20 +253,20 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">02</span><span class="sec-title">Personal Info</span></div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Full Name <span class="req">*</span></label>
-        <input type="text" id="f-name" placeholder="Your full name">
+        <label class="lbl" for="f-name">Full Name <span class="req">*</span></label>
+        <input type="text" id="f-name" aria-describedby="e-name" autocomplete="name" placeholder="Your full name">
         <span class="err-msg" id="e-name"></span>
       </div>
       <div class="field">
-        <label class="lbl">Date of Birth <span class="req">*</span></label>
-        <input type="date" id="f-dob">
+        <label class="lbl" for="f-dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="f-dob" aria-describedby="e-dob" autocomplete="bday">
         <span class="err-msg" id="e-dob"></span>
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Gender <span class="req">*</span></label>
-        <select id="f-gender" onchange="handleGender()">
+        <label class="lbl" for="f-gender">Gender <span class="req">*</span></label>
+        <select id="f-gender" aria-describedby="e-gender" onchange="handleGender()">
           <option value="">Select</option>
           <option>Male</option><option>Female</option>
           <option>Prefer not to say</option>
@@ -285,14 +274,14 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         <span class="err-msg" id="e-gender"></span>
       </div>
       <div class="field">
-        <label class="lbl">Phone Number <span class="req">*</span></label>
-        <input type="tel" id="f-phone" placeholder="e.g. 010 0000 0000">
+        <label class="lbl" for="f-phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="f-phone" aria-describedby="e-phone" autocomplete="tel" placeholder="e.g. 010 0000 0000">
         <span class="err-msg" id="e-phone"></span>
       </div>
     </div>
     <div class="field">
-      <label class="lbl">Occupation <span class="hint">— affects energy & schedule</span></label>
-      <input type="text" id="f-occupation" placeholder="e.g. Student, engineer, teacher…">
+      <label class="lbl" for="f-occupation">Occupation <span class="hint">— affects energy & schedule</span></label>
+      <input type="text" id="f-occupation" autocomplete="organization-title" placeholder="e.g. Student, engineer, teacher…">
     </div>
   </div>
 
@@ -300,24 +289,24 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">03</span><span class="sec-title">Location & Access</span></div>
     <div class="field">
-      <label class="lbl">Full Address <span class="req">*</span></label>
-      <textarea id="f-address" placeholder="Street, building number, area — as detailed as possible" style="min-height:70px;"></textarea>
+      <label class="lbl" for="f-address">Full Address <span class="req">*</span></label>
+      <textarea id="f-address" aria-describedby="e-address" autocomplete="street-address" placeholder="Street, building number, area — as detailed as possible" style="min-height:70px;"></textarea>
       <span class="err-msg" id="e-address"></span>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">District / Area <span class="req">*</span></label>
-        <input type="text" id="f-area" placeholder="e.g. Smouha, Gleem, Sidi Gaber…">
+        <label class="lbl" for="f-area">District / Area <span class="req">*</span></label>
+        <input type="text" id="f-area" aria-describedby="e-area" autocomplete="address-level2" placeholder="e.g. Smouha, Gleem, Sidi Gaber…">
         <span class="err-msg" id="e-area"></span>
       </div>
       <div class="field">
-        <label class="lbl">Floor / Apartment</label>
+        <label class="lbl" for="f-floor">Floor / Apartment</label>
         <input type="text" id="f-floor" placeholder="e.g. 3rd floor, Apt 12">
       </div>
     </div>
     <div class="field">
-      <label class="lbl">Access notes <span class="hint">— gate code, intercom, security, etc.</span></label>
-      <input type="text" id="f-access" placeholder="e.g. Ring bell for building 3, gate code is 1234…">
+      <label class="lbl" for="f-access">Access notes <span class="hint">— gate code, intercom, security, etc.</span></label>
+      <input type="text" id="f-access" placeholder="e.g. Ring the bell for building 3. Send gate codes on WhatsApp, not here.">
     </div>
     <div class="field">
       <label class="lbl">Parking available nearby?</label>
@@ -338,7 +327,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-equipment"></div>
     </div>
     <div class="field">
-      <label class="lbl">Training space description</label>
+      <label class="lbl" for="f-space">Training space description</label>
       <textarea id="f-space" placeholder="e.g. Large open living room with wooden floor, small bedroom with limited space, rooftop terrace, garden…"></textarea>
     </div>
   </div>
@@ -355,7 +344,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-time"></div>
     </div>
     <div class="field">
-      <label class="lbl">Sessions per week</label>
+      <label class="lbl" for="f-sessions-week">Sessions per week</label>
       <select id="f-sessions-week">
         <option value="">Select</option>
         <option>1 session</option><option>2 sessions</option>
@@ -378,7 +367,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-train-type"></div>
     </div>
     <div class="field">
-      <label class="lbl">Any sport background?</label>
+      <label class="lbl" for="f-sport">Any sport background?</label>
       <input type="text" id="f-sport" placeholder="e.g. Football, swimming, martial arts — or None">
     </div>
   </div>
@@ -392,7 +381,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <span class="err-msg" id="e-goal"></span>
     </div>
     <div class="field">
-      <label class="lbl">Describe your goal in your own words</label>
+      <label class="lbl" for="f-goal-detail">Describe your goal in your own words</label>
       <textarea id="f-goal-detail" placeholder="e.g. Lose 8 kg before summer, build strength for daily life, recover from injury and get back to sport…"></textarea>
     </div>
     <div class="field">
@@ -400,7 +389,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-timeline"></div>
     </div>
     <div class="field">
-      <label class="lbl">Specific areas to work on</label>
+      <label class="lbl" for="f-focus">Specific areas to work on</label>
       <input type="text" id="f-focus" placeholder="e.g. Core strength, posture, lower back, upper body…">
     </div>
   </div>
@@ -415,8 +404,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="note" style="margin-top:10px;">If any apply, we'll talk before your first session and I may ask for your doctor's clearance. This keeps your training safe at home.</div>
     </div>
     <div class="field">
-      <label class="lbl">Current or recent pain, injuries, or conditions <span class="req">*</span></label>
-      <textarea id="f-pain" placeholder="e.g. Lower back pain, knee surgery 2023, hypertension — or write 'None'"></textarea>
+      <label class="lbl" for="f-pain">Current or recent pain, injuries, or conditions <span class="req">*</span></label>
+      <textarea id="f-pain" aria-describedby="e-pain" placeholder="e.g. Lower back pain, knee surgery 2023, hypertension — or write 'None'"></textarea>
       <span class="err-msg" id="e-pain"></span>
     </div>
     <div class="field">
@@ -424,7 +413,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-conditions"></div>
     </div>
     <div class="field">
-      <label class="lbl">Movements or exercises to avoid</label>
+      <label class="lbl" for="f-avoid">Movements or exercises to avoid</label>
       <input type="text" id="f-avoid" placeholder="e.g. No running, no overhead pressing — or None">
     </div>
     <div class="field">
@@ -432,7 +421,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-meds"></div>
     </div>
     <div class="field" id="f-cycle-wrap" style="display:none">
-      <label class="lbl">Menstrual cycle status <span class="hint">— relevant for programming</span></label>
+      <label class="lbl" for="f-cycle">Menstrual cycle status <span class="hint">— relevant for programming</span></label>
       <select id="f-cycle">
         <option value="">Select</option>
         <option>Regular</option><option>Irregular</option>
@@ -442,7 +431,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       </select>
     </div>
     <div class="field">
-      <label class="lbl">Additional health context</label>
+      <label class="lbl" for="f-health-notes">Additional health context</label>
       <textarea id="f-health-notes" placeholder="Anything else your coach should know…"></textarea>
     </div>
   </div>
@@ -477,7 +466,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">10</span><span class="sec-title">Final Notes</span></div>
     <div class="field">
-      <label class="lbl">Previous coaching experience</label>
+      <label class="lbl" for="f-prev-exp">Previous coaching experience</label>
       <textarea id="f-prev-exp" placeholder="What worked, what didn't, what you want to do differently…"></textarea>
     </div>
     <div class="field">
@@ -485,7 +474,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-referral"></div>
     </div>
     <div class="field">
-      <label class="lbl">Anything else before we start?</label>
+      <label class="lbl" for="f-other">Anything else before we start?</label>
       <textarea id="f-other" placeholder="Questions, concerns, expectations, anything relevant…"></textarea>
     </div>
   </div>
@@ -510,7 +499,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="next-tag">What happens next</div>
       <div class="next-item"><span class="next-num">1.</span>Coach Ziad reviews your intake and contacts you</div>
       <div class="next-item"><span class="next-num">2.</span>Confirm your package and schedule, and pay before the first session</div>
-      <div class="next-item"><span class="next-num">3.</span>We come to you — ready to work</div>
+      <div class="next-item"><span class="next-num">3.</span>We come to you, ready to work</div>
     </div>
     <div style="background:var(--gold-faint);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;width:100%;margin-top:4px;">
       <div style="font-size:12px;color:var(--mid);line-height:1.65;"><strong style="color:var(--ink);">Pricing &amp; packages</strong> will be shared with you directly by Coach Ziad once your form is reviewed.</div>
@@ -1184,7 +1173,7 @@ window.addEventListener('hashchange', function() {
     Array.prototype.forEach.call(document.querySelectorAll('#p-goal .pill'), function (p) { if (p.textContent.trim() === want && !p.classList.contains('on')) p.click(); });
   });
   show(0);
-})({"time": "about 3 minutes", "painTaps": true, "painPlaceholder": "Where is it, since when, and what makes it worse?", "goalMap": {"fat": "Fat loss", "shape": "Recomposition", "muscle": "Muscle gain", "pain": "Rehab / pain management", "restart": "Fitness & endurance", "sport": "Sport performance"}, "steps": [{"t": "What are you booking?", "s": "Private coaching at your home in Alexandria.", "extra": [".payment-banner"], "secs": ["Service Type"]}, {"t": "What do you want to work on?", "s": "Pick what matters most right now.", "f": ["p-goal", "p-exp"]}, {"t": "About you", "s": "So I know who I am coaching.", "f": ["f-name", "f-phone", "f-gender", "f-dob"]}, {"t": "Your home", "s": "So I arrive ready.", "f": ["f-address", "f-area", "f-floor", "f-access", "p-parking", "p-distractions", "p-equipment", "f-space"]}, {"t": "Your schedule", "s": "When suits you best.", "f": ["day-grid", "p-time", "f-sessions-week"]}, {"t": "Your health", "s": "Be honest. It keeps your training safe.", "secs": ["Health & Medical"]}, {"t": "Last step", "s": "Almost done.", "f": ["p-referral", "f-other"]}], "more": ["f-goal-detail", "p-timeline", "f-focus", "p-train-type", "f-sport", "f-occupation", "p-sleep", "scale-stress", "p-nutrition", "p-water", "p-activity", "f-prev-exp"]});
+})({"time": "about 6 minutes", "painTaps": true, "painPlaceholder": "Where is it, since when, and what makes it worse?", "goalMap": {"fat": "Fat loss", "shape": "Recomposition", "muscle": "Muscle gain", "pain": "Rehab / pain management", "restart": "Fitness & endurance", "sport": "Sport performance"}, "steps": [{"t": "What are you booking?", "s": "Private coaching at your home in Alexandria.", "extra": [".payment-banner"], "secs": ["Service Type"]}, {"t": "What do you want to work on?", "s": "Pick what matters most right now.", "f": ["p-goal", "p-exp"]}, {"t": "About you", "s": "So I know who I am coaching.", "f": ["f-name", "f-phone", "f-gender", "f-dob"]}, {"t": "Your home", "s": "So I arrive ready.", "f": ["f-address", "f-area", "f-floor", "f-access", "p-parking", "p-distractions", "p-equipment", "f-space"]}, {"t": "Your schedule", "s": "When suits you best.", "f": ["day-grid", "p-time", "f-sessions-week"]}, {"t": "Your health", "s": "Be honest. It keeps your training safe.", "secs": ["Health & Medical"]}, {"t": "Last step", "s": "Almost done.", "f": ["p-referral", "f-other"]}], "more": ["f-goal-detail", "p-timeline", "f-focus", "p-train-type", "f-sport", "f-occupation", "p-sleep", "scale-stress", "p-nutrition", "p-water", "p-activity", "f-prev-exp"]});
 </script>
 
 <script src="https://ziadelfeky.com/t.js" defer></script>
