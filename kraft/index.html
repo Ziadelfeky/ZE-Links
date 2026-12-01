@@ -266,7 +266,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-away-duration"></div>
     </div>
     <div class="field" id="f-returning-reason-wrap" style="display:none">
-      <label class="lbl">Reason for the break?</label>
+      <label class="lbl" for="f-returning-reason">Reason for the break?</label>
       <textarea id="f-returning-reason" placeholder="e.g. Exams, travel, injury, life got busy…"></textarea>
     </div>
   </div>
@@ -276,20 +276,20 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     <div class="sec-hdr"><span class="sec-num">02</span><span class="sec-title">Personal Info</span></div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Full Name <span class="req">*</span></label>
-        <input type="text" id="f-name" placeholder="Your full name">
+        <label class="lbl" for="f-name">Full Name <span class="req">*</span></label>
+        <input type="text" id="f-name" aria-describedby="e-name" autocomplete="name" placeholder="Your full name">
         <span class="err-msg" id="e-name"></span>
       </div>
       <div class="field">
-        <label class="lbl">Date of Birth <span class="req">*</span></label>
-        <input type="date" id="f-dob">
+        <label class="lbl" for="f-dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="f-dob" aria-describedby="e-dob" autocomplete="bday">
         <span class="err-msg" id="e-dob"></span>
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Gender <span class="req">*</span></label>
-        <select id="f-gender" onchange="handleGender()">
+        <label class="lbl" for="f-gender">Gender <span class="req">*</span></label>
+        <select id="f-gender" aria-describedby="e-gender" onchange="handleGender()">
           <option value="">Select</option>
           <option>Male</option><option>Female</option>
           <option>Prefer not to say</option>
@@ -297,19 +297,19 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
         <span class="err-msg" id="e-gender"></span>
       </div>
       <div class="field">
-        <label class="lbl">Occupation</label>
-        <input type="text" id="f-occupation" placeholder="e.g. Student, engineer…">
+        <label class="lbl" for="f-occupation">Occupation</label>
+        <input type="text" id="f-occupation" autocomplete="organization-title" placeholder="e.g. Student, engineer…">
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label class="lbl">Phone Number <span class="req">*</span></label>
-        <input type="tel" id="f-phone" placeholder="e.g. 010 0000 0000">
+        <label class="lbl" for="f-phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="f-phone" aria-describedby="e-phone" autocomplete="tel" placeholder="e.g. 010 0000 0000">
         <span class="err-msg" id="e-phone"></span>
       </div>
       <div class="field">
-        <label class="lbl">Email</label>
-        <input type="email" id="f-email" placeholder="your@email.com">
+        <label class="lbl" for="f-email">Email</label>
+        <input type="email" id="f-email" autocomplete="email" placeholder="your@email.com">
       </div>
     </div>
   </div>
@@ -327,8 +327,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
 
     <div class="row">
       <div class="field">
-        <label class="lbl">Sessions per week <span class="req">*</span></label>
-        <select id="f-sessions-week">
+        <label class="lbl" for="f-sessions-week">Sessions per week <span class="req">*</span></label>
+        <select id="f-sessions-week" aria-describedby="e-sessions-week">
           <option value="">Select</option>
           <option>2 sessions</option><option>3 sessions</option>
           <option>4 sessions</option><option>5 sessions</option>
@@ -361,7 +361,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-train-type"></div>
     </div>
     <div class="field">
-      <label class="lbl">Any sport background?</label>
+      <label class="lbl" for="f-sport">Any sport background?</label>
       <input type="text" id="f-sport" placeholder="e.g. Football, swimming, martial arts — or None">
     </div>
   </div>
@@ -375,7 +375,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <span class="err-msg" id="e-goal"></span>
     </div>
     <div class="field">
-      <label class="lbl">Describe your goal in your own words</label>
+      <label class="lbl" for="f-goal-detail">Describe your goal in your own words</label>
       <textarea id="f-goal-detail" placeholder="e.g. Lose weight before summer, build upper body, feel more energetic day-to-day…"></textarea>
     </div>
     <div class="field">
@@ -383,7 +383,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-timeline"></div>
     </div>
     <div class="field">
-      <label class="lbl">Motivation <span class="hint">— why now?</span></label>
+      <label class="lbl" for="f-motivation">Motivation <span class="hint">— why now?</span></label>
       <textarea id="f-motivation" placeholder="e.g. Doctor's advice, upcoming event, lifestyle change…"></textarea>
     </div>
   </div>
@@ -398,8 +398,8 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
     </div>
 
     <div class="field">
-      <label class="lbl">Any current or recent pain, injuries, or surgeries? <span class="req">*</span></label>
-      <textarea id="f-pain" placeholder="e.g. Lower back pain, ACL surgery 2023, shoulder impingement — or write 'None'"></textarea>
+      <label class="lbl" for="f-pain">Any current or recent pain, injuries, or surgeries? <span class="req">*</span></label>
+      <textarea id="f-pain" aria-describedby="e-pain" placeholder="e.g. Lower back pain, ACL surgery 2023, shoulder impingement — or write 'None'"></textarea>
       <span class="err-msg" id="e-pain"></span>
     </div>
     <div class="field">
@@ -407,7 +407,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-conditions"></div>
     </div>
     <div class="field">
-      <label class="lbl">Any other conditions not listed above?</label>
+      <label class="lbl" for="f-other-condition">Any other conditions not listed above?</label>
       <input type="text" id="f-other-condition" placeholder="e.g. Asthma, scoliosis, herniated disc…">
     </div>
     <div class="field">
@@ -415,12 +415,12 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-meds"></div>
     </div>
     <div class="field">
-      <label class="lbl">Movements or exercises you must avoid</label>
+      <label class="lbl" for="f-avoid">Movements or exercises you must avoid</label>
       <input type="text" id="f-avoid" placeholder="e.g. No running, no overhead pressing — or None">
     </div>
 
     <div class="field" id="f-cycle-wrap" style="display:none">
-      <label class="lbl">Menstrual cycle status <span class="hint">— relevant for programming</span></label>
+      <label class="lbl" for="f-cycle">Menstrual cycle status <span class="hint">— relevant for programming</span></label>
       <select id="f-cycle">
         <option value="">Select</option>
         <option>Regular</option><option>Irregular</option>
@@ -430,7 +430,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       </select>
     </div>
     <div class="field">
-      <label class="lbl">Additional medical context</label>
+      <label class="lbl" for="f-health-notes">Additional medical context</label>
       <textarea id="f-health-notes" placeholder="Anything else your coach should know for your safety…"></textarea>
     </div>
   </div>
@@ -465,7 +465,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
   <div class="sec">
     <div class="sec-hdr"><span class="sec-num">08</span><span class="sec-title">Final Notes</span></div>
     <div class="field">
-      <label class="lbl">Previous gym or coaching experience</label>
+      <label class="lbl" for="f-prev-exp">Previous gym or coaching experience</label>
       <textarea id="f-prev-exp" placeholder="What worked, what didn't, what you want to do differently this time…"></textarea>
     </div>
     <div class="field">
@@ -473,7 +473,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <div class="pills" id="p-referral"></div>
     </div>
     <div class="field">
-      <label class="lbl">Anything else you want your coach to know?</label>
+      <label class="lbl" for="f-other">Anything else you want your coach to know?</label>
       <textarea id="f-other" placeholder="Concerns, expectations, personal context, upcoming events…"></textarea>
     </div>
   </div>
@@ -494,7 +494,7 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <svg width="28" height="28" fill="none" stroke="#86cfa6" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="success-title" id="success-title">Welcome to Kraft.</div>
-    <div class="success-body">Your intake is submitted. Coach Ziad will review it before your first session. Come ready to move — we'll take care of the rest.</div>
+    <div class="success-body">Your intake is submitted. Coach Ziad will review it before your first session. Come ready to move. We'll take care of the rest.</div>
     <a class="home-cta" href="https://ziadelfeky.com/">Visit ziadelfeky.com</a>
     <div class="next-steps">
       <div class="next-tag">What happens next</div>
@@ -1264,7 +1264,7 @@ window.addEventListener('hashchange', function() {
     Array.prototype.forEach.call(document.querySelectorAll('#p-goal .pill'), function (p) { if (p.textContent.trim() === want && !p.classList.contains('on')) p.click(); });
   });
   show(0);
-})({"time": "about 3 minutes", "painTaps": true, "painPlaceholder": "Where is it, since when, and what makes it worse?", "goalMap": {"fat": "Fat loss", "shape": "Recomposition", "muscle": "Muscle gain", "pain": "Rehab / pain management", "restart": "Fitness & endurance", "sport": "Sport performance"}, "steps": [{"t": "What do you want to work on?", "s": "Pick what matters most right now.", "f": ["p-goal", "p-member-type", "f-returning-wrap", "f-returning-reason-wrap"]}, {"t": "Your membership", "s": "How you want to train at Kraft.", "f": ["p-membership", "f-sessions-week", "p-session-time", "day-grid"]}, {"t": "About you", "s": "So we know who we are coaching.", "f": ["f-name", "f-phone", "f-gender", "f-dob", "f-email"]}, {"t": "Your training", "s": "Where you are today, not where you want to be.", "f": ["p-exp", "p-train-type", "f-sport"]}, {"t": "Your health", "s": "Be honest. It keeps your training safe.", "secs": ["Health & Medical"]}, {"t": "Last step", "s": "Almost done.", "f": ["p-referral", "f-other"]}], "more": ["f-goal-detail", "p-timeline", "f-motivation", "f-occupation", "p-sleep", "scale-stress", "p-nutrition", "p-water", "p-activity", "f-prev-exp"]});
+})({"time": "about 5 minutes", "painTaps": true, "painPlaceholder": "Where is it, since when, and what makes it worse?", "goalMap": {"fat": "Fat loss", "shape": "Recomposition", "muscle": "Muscle gain", "pain": "Rehab / pain management", "restart": "Fitness & endurance", "sport": "Sport performance"}, "steps": [{"t": "What do you want to work on?", "s": "Pick what matters most right now.", "f": ["p-goal", "p-member-type", "f-returning-wrap", "f-returning-reason-wrap"]}, {"t": "Your membership", "s": "How you want to train at Kraft.", "f": ["p-membership", "f-sessions-week", "p-session-time", "day-grid"]}, {"t": "About you", "s": "So we know who we are coaching.", "f": ["f-name", "f-phone", "f-gender", "f-dob", "f-email"]}, {"t": "Your training", "s": "Where you are today, not where you want to be.", "f": ["p-exp", "p-train-type", "f-sport"]}, {"t": "Your health", "s": "Be honest. It keeps your training safe.", "secs": ["Health & Medical"]}, {"t": "Last step", "s": "Almost done.", "f": ["p-referral", "f-other"]}], "more": ["f-goal-detail", "p-timeline", "f-motivation", "f-occupation", "p-sleep", "scale-stress", "p-nutrition", "p-water", "p-activity", "f-prev-exp"]});
 </script>
 
 <script src="https://ziadelfeky.com/t.js" defer></script>
