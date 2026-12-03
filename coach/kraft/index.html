@@ -122,6 +122,14 @@
   .pay button:hover{color:var(--warn)}
   .owed{color:var(--warn)} .paidok{color:var(--ok)}
   .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .daychips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+  .note{font-size:.84rem;line-height:1.55;color:var(--muted);margin:2px 0 14px;padding:10px 12px;border-radius:11px;border:1px solid var(--line2)}
+  .note.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+  .note b{color:var(--text);font-weight:600}
+  .sess{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
+  .sess span{font-size:.7rem;padding:3px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--muted)}
+  .sess span.qr{border-color:rgba(207,178,124,.35);color:var(--gold)}
+  .sess-key{font-size:.68rem;color:var(--soft);margin-top:4px}
   .fl{font-size:.7rem;color:var(--muted);letter-spacing:.06em;margin:2px 0 5px;display:block}
   .check{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);margin:2px 0 12px}
   .check input{width:auto;margin:0;accent-color:var(--gold)}
@@ -205,7 +213,10 @@
     <section id="daySec">
       <div class="sec-head">
         <h2 id="dayTitle">Today</h2>
-        <input type="date" id="attDate" style="max-width:170px;margin:0">
+        <div class="tools" style="display:flex;gap:8px;align-items:center">
+          <input type="date" id="attDate" style="max-width:170px;margin:0">
+          <button class="btn btn-sm btn-ghost" id="btnDayAdd" title="Log a session on this day">+ Session</button>
+        </div>
       </div>
       <div class="list" id="dayList"></div>
     </section>
@@ -302,12 +313,34 @@
   <p class="err" id="epErr"></p>
 </dialog>
 
+<!-- LOG A SESSION (any date) -->
+<dialog id="dlgLog">
+  <h3 id="logTitle">Log a session</h3>
+  <p class="dsub">Pick the day they actually trained.</p>
+  <label class="hidden" id="logWhoWrap" style="display:block"><span class="fl">Member</span><select id="logWho"></select></label>
+  <div class="daychips">
+    <button type="button" class="tab" data-back="0">Today</button>
+    <button type="button" class="tab" data-back="1">Yesterday</button>
+    <button type="button" class="tab" data-back="2">2 days ago</button>
+  </div>
+  <div class="grid2">
+    <label><span class="fl">Date</span><input id="logDate" type="date"></label>
+    <label><span class="fl">Time</span><input id="logTime" type="time"></label>
+    <label class="full"><span class="fl">Take it from</span><select id="logPkg"></select></label>
+  </div>
+  <p class="note" id="logNote"></p>
+  <button class="btn" id="btnSaveLog">Log session</button>
+  <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgLog.close()">Cancel</button>
+  <p class="err" id="logErr"></p>
+</dialog>
+
 <!-- MANAGE PACKAGES -->
 <dialog id="dlgManage">
   <h3 id="manageTitle">Packages</h3>
   <p class="dsub" id="manageSub"></p>
   <div id="manageList" style="max-height:52vh;overflow:auto"></div>
-  <button class="btn btn-ghost" style="margin-top:12px" onclick="dlgManage.close()">Close</button>
+  <button class="btn" style="margin-top:12px" onclick="openLog(manageId)">Log a session</button>
+  <button class="btn btn-ghost" style="margin-top:8px" onclick="dlgManage.close()">Close</button>
 </dialog>
 
 <script>
@@ -415,17 +448,25 @@ function infoFor(c){
 }
 
 /* ---------- WhatsApp ---------- */
+const PAY_NUMBER = '01501545118';
 function waLink(c, kind, info){
   const first = (c.full_name||'').split(' ')[0];
   const n = info.left;
   const leftAr = n===1 ? 'حصة واحدة' : n===2 ? 'حصتين' : n+' حصص';
+  const ref = (info.current && info.current.p) || (info.latest && info.latest.p) || null;   // the package they would renew
+  const price = ref && Number(ref.price_egp) > 0 ? egp(ref.price_egp) : '';
+  const pkgTxt = ref ? pkgName(ref) : '';
+  const howToPay = (price ? `للتجديد: ${price} جنيه${pkgTxt ? ' ('+pkgTxt+')' : ''}\n` : 'للتجديد:\n')
+    + `حوّل InstaPay على ${PAY_NUMBER} وابعت صورة التحويل هنا، أو ادفع كاش في KRAFT.`;
   const msg = kind==='almost'
-    ? `أهلاً ${first}، باقتك في KRAFT فاضل فيها ${leftAr}${info.ends ? ' وبتنتهي يوم '+niceAr(info.ends) : ''}. تحب أجهزلك التجديد؟`
+    ? (n===1
+        ? `أهلاً ${first}، الحصة الجاية آخر حصة في باقتك في KRAFT${info.ends ? ' (الباقة بتنتهي يوم '+niceAr(info.ends)+')' : ''}.\n${howToPay}\nجدد دلوقتي علشان متقفش.`
+        : `أهلاً ${first}، فاضل ${leftAr} في باقتك في KRAFT${info.ends ? ' والباقة بتنتهي يوم '+niceAr(info.ends) : ''}.\n${howToPay}\nجدد قبل آخر حصة علشان باقتك الجديدة تبدأ على طول.`)
     : kind==='away'
     ? `أهلاً ${first}، وحشتنا في KRAFT. آخر تمرين ليك كان من ${info.daysAway} يوم، كله تمام؟ مستنيينك.`
     : kind==='unpaid'
-    ? `أهلاً ${first}، فاضل ${egp(info.owed)} جنيه من باقتك في KRAFT. تقدر تحوّلهم InstaPay على 01501545118 أو كاش في الجيم. شكراً!`
-    : `أهلاً ${first}، باقتك في KRAFT انتهت يوم ${niceAr(info.lastEnd)}. تحب أجهزلك باقة جديدة؟`;
+    ? `أهلاً ${first}، فاضل ${egp(info.owed)} جنيه من باقتك في KRAFT. تقدر تحوّلهم InstaPay على ${PAY_NUMBER} وتبعت صورة التحويل هنا، أو كاش في الجيم. شكراً!`
+    : `أهلاً ${first}، باقتك في KRAFT خلصت يوم ${niceAr(info.lastEnd)}.\n${howToPay}\nوأول ما التحويل يوصل الباقة الجديدة هتتفعّل.`;
   const phone = String(c.phone||'').replace(/\D/g,'');
   return 'https://wa.me/20' + phone.replace(/^0/,'') + '?text=' + encodeURIComponent(msg);
 }
@@ -497,7 +538,7 @@ function render(){
   const pending = clients.filter(c=>c.status==='pending');
   show($('pendingWrap'), pending.length>0); $('nPending').textContent = pending.length;
   $('pendingList').innerHTML = pending.map(c=>`<div class="item"><div class="who"><div class="name">${esc(c.full_name)}</div>
-      <div class="meta">${esc(c.phone)} · registered ${nice(ymd(c.created_at))}</div></div>
+      <div class="meta">${esc(c.phone)} · registered ${nice(ymd(c.created_at))}${c.requested_package ? ' · <span style="color:var(--gold)">wants '+esc(c.requested_package)+'</span>' : ''}</div></div>
       <div class="actions"><button class="btn btn-sm" onclick="approveClient('${c.id}')">Approve</button>
       <button class="btn btn-sm btn-ghost" onclick="rejectClient('${c.id}')">Reject</button></div></div>`).join('');
 
@@ -525,6 +566,7 @@ function render(){
       i.almost ? `<span class="chip gold">almost finishing</span>` : '',
       i.away ? `<span class="chip">${i.daysAway}d away</span>` : '',
       i.ended ? `<span class="chip">ended ${nice(i.lastEnd)}</span>` : '',
+      c.requested_package && !i.current ? `<span class="chip gold">wants ${esc(c.requested_package)}</span>` : '',
       c.client_type==='home' ? '<span class="chip">home</span>' : '',
     ].join('');
     const pkgLine = i.current ? `${esc(pkgName(i.current.p))}${i.ends?' · ends '+nice(i.ends):''}` : 'No active package';
@@ -603,13 +645,18 @@ function openPkg(clientId){
   pkgClientId = clientId;
   const c = clients.find(x=>x.id===clientId);
   $('pkgTitle').textContent = 'New package' + (c ? ' · ' + (c.full_name||'').split(' ')[0] : '');
-  $('pkgErr').textContent=''; $('pDuo').checked = false; $('pMethod').value='cash'; $('pPartAmt').value=''; show($('pPartWrap'), false); show($('pPartMWrap'), false);
+  $('pkgErr').textContent=''; $('pkgSub').textContent = 'Prices fill in from your rate cards. You can still edit them.'; $('pDuo').checked = false; $('pMethod').value='cash'; $('pPartAmt').value=''; show($('pPartWrap'), false); show($('pPartMWrap'), false);
   const latest = c ? infoFor(c).latest : null;
   if (latest && latest.p.tier && PRESETS[latest.p.tier]) $('pTier').value = latest.p.tier;   // start from what they had
   fillPresets();
   if (latest && latest.p.package_name){
     const i = (PRESETS[$('pTier').value]||[]).findIndex(x=> latest.p.package_name.indexOf(x[0])===0);
     if (i>-1){ $('pPreset').value = i; $('pDuo').checked = /Duo/.test(latest.p.package_name); applyPreset(); }
+  }
+  const req = c && c.requested_package ? String(c.requested_package).replace(/ · [\d,]+ EGP$/, '') : '';
+  if (req) for (const tier in PRESETS) {
+    const i = PRESETS[tier].findIndex(x=> x[0]===req);
+    if (i>-1) { $('pTier').value = tier; fillPresets(); $('pPreset').value = i; $('pDuo').checked = false; applyPreset(); $('pkgSub').textContent = 'They chose ' + c.requested_package + ' on the check-in page.'; break; }
   }
   dlgPkg.showModal();
 }
@@ -634,17 +681,97 @@ $('btnSavePkg').onclick = async ()=>{
       await db.from('kraft_attendance').update({ package_id: pkg.id, is_debt: false }).in('id', debtRows.slice(0, n).map(a=>a.id));
     }
   }
+  const cl = clients.find(x=>x.id===pkgClientId);
+  if (cl && cl.requested_package) await db.from('kraft_clients').update({ requested_package: null }).eq('id', pkgClientId);
   dlgPkg.close(); loadAll();
 };
 
-/* ---------- manual session (home clients / QR fallback) ---------- */
-async function logSession(clientId){
-  const c = clients.find(x=>x.id===clientId);
-  if (!confirm('Log a session for ' + (c?c.full_name:'this member') + '? This deducts 1 from their package.')) return;
-  const open = c ? infoFor(c).active.slice().sort((a,b)=> (a.end||'9999').localeCompare(b.end||'9999'))[0] : null;   // use the package that ends first
-  await db.from('kraft_attendance').insert({ client_id: clientId, package_id: open?open.p.id:null, method:'coach', is_debt: !open });
-  loadAll();
+/* ---------- log a session on any date (forgot to check in, home clients, QR fallback) ---------- */
+let logClientId = null;
+const pkgStartDay = p => String(p.start_date || p.created_at || '').slice(0,10);
+const hhmmNow = () => new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'});
+/* Cairo wall time -> exact moment (handles summer time) */
+function cairoISO(day, time){
+  const guess = new Date(day+'T'+(time||'12:00')+':00Z');
+  const f = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(guess);
+  const g = t => +f.find(x=>x.type===t).value;
+  const shown = Date.UTC(g('year'), g('month')-1, g('day'), g('hour'), g('minute'));
+  return new Date(guess.getTime() - (shown - guess.getTime())).toISOString();
 }
+/* Which package a session on `day` should come out of */
+function pkgChoices(clientId, day){
+  const c = clients.find(x=>x.id===clientId); if (!c) return { list:[], best:null, why:'' };
+  const info = infoFor(c);
+  const open = info.pk.filter(x=>x.rem>0);
+  const covers = x => (!pkgStartDay(x.p) || pkgStartDay(x.p) <= day) && (!x.end || x.end >= day);
+  const byEnd = (a,b)=> (a.end||'9999').localeCompare(b.end||'9999');
+  const covering = open.filter(covers).sort(byEnd);
+  if (covering.length) return { list: open, best: covering[0], why:'covers' };
+  const running = info.active.slice().sort(byEnd);
+  if (running.length) return { list: open, best: running[0], why:'running' };
+  return { list: open, best: null, why:'none' };
+}
+function openLog(clientId, day){
+  logClientId = clientId || null;
+  const pickWho = !clientId;
+  show($('logWhoWrap'), pickWho);
+  if (pickWho){
+    const act = clients.filter(isActiveClient);
+    $('logWho').innerHTML = '<option value="">Choose a member</option>' + act.map(c=>`<option value="${c.id}">${esc(c.full_name)}${c.member_no?' · #'+c.member_no:''}</option>`).join('');
+  }
+  const c = clients.find(x=>x.id===clientId);
+  $('logTitle').textContent = 'Log a session' + (c ? ' · ' + (c.full_name||'').split(' ')[0] : '');
+  const d = day || todayStr();
+  $('logDate').max = todayStr(); $('logDate').value = d;
+  $('logTime').value = hhmmNow();
+  $('logErr').textContent = '';
+  refreshLog();
+  if (dlgManage.open) dlgManage.close();
+  dlgLog.showModal();
+}
+function refreshLog(){
+  if (!$('logWhoWrap').classList.contains('hidden')) logClientId = $('logWho').value || null;
+  const day = $('logDate').value || todayStr();
+  document.querySelectorAll('#dlgLog .daychips .tab').forEach(b=> b.classList.toggle('on', addDays(todayStr(), -(+b.dataset.back))===day));
+  const note = $('logNote'), btn = $('btnSaveLog');
+  if (!logClientId){ $('logPkg').innerHTML = ''; note.className='note'; note.textContent = 'Choose who trained.'; btn.disabled = true; btn.textContent='Log session'; return; }
+  btn.disabled = false;
+  const { list, best, why } = pkgChoices(logClientId, day);
+  $('logPkg').innerHTML = list.map(x=>`<option value="${x.p.id}">${esc(pkgName(x.p))} · ${x.rem} left${x.end?' · '+nice(x.end):''}</option>`).join('')
+    + `<option value="">Owed session (comes out of the next package)</option>`;
+  $('logPkg').value = best ? best.p.id : '';
+  const same = attendance.filter(a=>a.client_id===logClientId && ymd(a.checked_in_at)===day);
+  const lines = [];
+  if (day > todayStr()) lines.push('That date is in the future.');
+  if (same.length) lines.push(`Already has ${same.length===1?'a session':same.length+' sessions'} on ${nice(day,{weekday:'short',day:'numeric',month:'short'})} (${same.map(a=>timeFmt(a.checked_in_at)).join(', ')}). Logging again counts another one.`);
+  if (why==='running') lines.push(`No package covered ${nice(day)}. It will come out of the package running now. Change it above if needed.`);
+  if (why==='none') lines.push('No package with sessions left, so it will be saved as an owed session.');
+  note.className = 'note' + ((same.length || why==='none' || day > todayStr()) ? ' warn' : '');
+  note.innerHTML = lines.length ? lines.map(esc).join('<br>') : `Comes out of <b>${esc(best?pkgName(best.p):'')}</b>${best&&best.end?' ('+(best.end<todayStr()?'ended ':'ends ')+nice(best.end)+')':''}.`;
+  btn.textContent = same.length ? 'Log another session' : (day===todayStr() ? 'Log session' : 'Log session on ' + nice(day));
+}
+['logDate','logTime','logWho'].forEach(id=> $(id).addEventListener('change', refreshLog));
+$('logDate').addEventListener('input', refreshLog);
+$('logPkg').addEventListener('change', ()=>{
+  const id = $('logPkg').value, p = packages.find(x=>x.id===id), note = $('logNote');
+  if (!note.classList.contains('warn')) note.innerHTML = id ? `Comes out of <b>${esc(pkgName(p))}</b>.` : 'Saved as an owed session. It comes out of the next package when you add it.';
+});
+document.querySelectorAll('#dlgLog .daychips .tab').forEach(b=> b.onclick = ()=>{ $('logDate').value = addDays(todayStr(), -(+b.dataset.back)); refreshLog(); });
+$('btnSaveLog').onclick = async ()=>{
+  const day = $('logDate').value, time = $('logTime').value || '12:00';
+  if (!logClientId){ $('logErr').textContent = 'Choose who trained.'; return; }
+  if (!day || day > todayStr()){ $('logErr').textContent = 'Pick today or a past date.'; return; }
+  const pkgId = $('logPkg').value || null;
+  $('btnSaveLog').disabled = true;
+  const { error } = await db.from('kraft_attendance').insert({ client_id: logClientId, package_id: pkgId, method:'coach', is_debt: !pkgId, checked_in_at: cairoISO(day, time) });
+  $('btnSaveLog').disabled = false;
+  if (error){ $('logErr').textContent = 'Could not save: ' + error.message; return; }
+  dlgLog.close();
+  $('attDate').value = day;
+  await loadAll();
+};
+$('btnDayAdd').onclick = ()=> openLog(null, $('attDate').value || todayStr());
+function logSession(clientId){ openLog(clientId); }
 
 async function approveClient(id){
   await db.from('kraft_clients').update({ status:'active' }).eq('id', id);
@@ -671,7 +798,10 @@ function openManage(clientId){
   $('manageSub').textContent = c && c.member_no ? 'Member #' + c.member_no + ' · ' + c.phone : (c?c.phone:'');
   const today = todayStr();
   const pk = c ? infoFor(c).pk : [];
-  $('manageList').innerHTML = pk.length ? pk.map(pkgCard).join('') : '<p class="muted">No packages yet.</p>';
+  const owedRows = attendance.filter(a=>a.client_id===clientId && a.is_debt).sort((a,b)=> new Date(a.checked_in_at)-new Date(b.checked_in_at));
+  const owedHtml = owedRows.length ? `<div class="item" style="padding:12px 2px;flex-direction:column;align-items:stretch"><div class="who"><div class="name" style="font-size:1rem;color:var(--warn)">Owed sessions · ${owedRows.length}</div>
+      <div class="meta">Trained without a package. They come out of the next package.</div>${sessHtml(owedRows)}</div></div>` : '';
+  $('manageList').innerHTML = owedHtml + (pk.length ? pk.map(pkgCard).join('') : '<p class="muted">No packages yet.</p>');
   if (!dlgManage.open) dlgManage.showModal();
 }
 /* ---------- packages: payments (split or full) and editing ---------- */
@@ -686,11 +816,17 @@ function pkgCard(x){
     <div class="who"><div class="name" style="font-size:1rem">${esc(pkgName(x.p))}</div>
       <div class="meta">${x.used}/${x.p.sessions_total} used · ${state} · ${x.p.start_date?nice(String(x.p.start_date).slice(0,10)):''}${x.end?' → '+nice(x.end):''}</div>
       <div class="meta">${money}</div>
+      ${sessHtml(attendance.filter(a=>a.package_id===x.p.id).sort((a,b)=> new Date(a.checked_in_at)-new Date(b.checked_in_at)))}
       ${pays.length?`<div class="pays">${pays.map(y=>`<div class="pay"><b>${egp(y.amount_egp)} EGP</b> · ${y.method==='instapay'?'InstaPay':'Cash'} · ${nice(payDay(y))}<button title="Remove this payment" onclick="removePayment('${y.id}')">✕</button></div>`).join('')}</div>`:''}</div>
     <div class="row-btns">
       ${x.owed>0?`<button class="btn btn-sm" onclick="openPay('${x.p.id}')">Add payment</button>`:''}
       <button class="btn btn-sm btn-ghost" onclick="openEditPkg('${x.p.id}')">Edit package</button>
       <button class="btn btn-sm btn-ghost" onclick="deletePackage('${x.p.id}', ${x.used})">Delete</button></div></div>`;
+}
+function sessHtml(rows){
+  if (!rows.length) return '';
+  return `<div class="sess">${rows.map(a=>`<span class="${a.method==='qr'?'qr':''}" title="${a.method==='qr'?'Self check-in':'Logged by coach'} · ${timeFmt(a.checked_in_at)}">${nice(ymd(a.checked_in_at),{weekday:'short',day:'numeric',month:'short'})}</span>`).join('')}</div>
+    <div class="sess-key">Gold: they checked in · grey: you logged it</div>`;
 }
 let payPkgId = null, epPkgId = null;
 function openPay(pkgId){

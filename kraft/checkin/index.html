@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c0b0a">
-<title>KRAFT — Check-in</title>
+<title>KRAFT · Check-in</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lora:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -70,7 +70,7 @@
   .spinner{width:24px;height:24px;border:2.5px solid var(--line2);border-top-color:var(--gold);border-radius:50%;margin:16px auto 0;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion: reduce){.spinner{animation-duration:2s}}
-  .renew{margin-top:24px; padding:20px 18px 16px; border-radius:16px; background:var(--panel2); border:1px solid var(--gold-line); text-align:center}
+  .renew{margin-top:22px; padding:20px 18px 14px; border-radius:16px; background:var(--panel2); border:1px solid var(--gold-line); text-align:center}
   .renew-title{font-weight:600; font-size:1rem; margin-bottom:4px}
   .renew-body{color:var(--muted); font-size:.84rem; margin-bottom:14px; line-height:1.6}
   .renew-pay{display:flex; flex-direction:column; gap:3px; align-items:center; width:100%; padding:13px; border-radius:12px; cursor:pointer; background:var(--bg); border:1px solid var(--gold-line); font-family:inherit; color:inherit}
@@ -83,6 +83,49 @@
   .hist-row:last-child{border-bottom:none}
   .hist-row .n{color:var(--soft); font-size:.76rem; font-family:'Poppins',sans-serif}
   .hist-rule{color:var(--muted); font-size:.76rem; line-height:1.7; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+  .tier-badge{display:inline-block; margin:0 0 16px; padding:6px 14px; border-radius:20px; font-family:'Poppins',sans-serif; font-size:.64rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-line); background:var(--gold-soft); direction:ltr}
+  .card.vip{border-color:var(--gold-line); background:linear-gradient(180deg, rgba(207,178,124,.13), var(--panel) 42%)}
+  .card.vip::before{width:100%; left:0; transform:none; height:2px; border-radius:22px 22px 0 0}
+  .card.vip .tier-badge{background:var(--gold); color:#14110d; border-color:var(--gold)}
+  .done-mark{width:58px; height:58px; margin:0 auto 14px; display:block}
+  .done-mark circle{fill:none; stroke:var(--gold); stroke-width:2; stroke-dasharray:164; stroke-dashoffset:164; animation:draw .7s ease-out forwards}
+  .done-mark path{fill:none; stroke:var(--gold); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; animation:draw .35s .55s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion: reduce){.done-mark circle,.done-mark path{animation:none; stroke-dashoffset:0}}
+  .milestone{margin:14px auto 0; max-width:290px; font-family:var(--serif); font-style:italic; color:var(--gold); font-size:1.02rem; line-height:1.5}
+  html[lang=ar] .milestone{font-family:'Cairo',sans-serif; font-style:normal; font-weight:600; font-size:.98rem}
+  .notice{margin-top:20px; padding:14px 16px; border-radius:14px; background:var(--gold-soft); border:1px solid var(--gold-line); text-align:start}
+  .notice-title{font-weight:600; font-size:.95rem; margin-bottom:3px}
+  .notice-body{color:var(--muted); font-size:.84rem; line-height:1.6}
+  .renew-amount{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 14px; margin:4px 0 14px; border-radius:12px; border:1px solid var(--line2); text-align:start}
+  .renew-amount span{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .renew-amount small{color:var(--soft); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; font-family:'Poppins',sans-serif}
+  html[lang=ar] .renew-amount small{letter-spacing:0; font-family:'Cairo',sans-serif; font-size:.74rem}
+  .renew-amount bdi{color:var(--text); font-size:.86rem; unicode-bidi:isolate}
+  .renew-amount b{font-family:'Poppins',sans-serif; color:var(--gold); font-size:1.25rem; font-weight:600; white-space:nowrap}
+  .renew-steps{list-style:none; counter-reset:st; text-align:start; margin:0 0 6px}
+  .renew-steps li{counter-increment:st; position:relative; padding-inline-start:32px; margin-bottom:14px; font-size:.88rem; line-height:1.55}
+  .renew-steps li::before{content:counter(st); position:absolute; inset-inline-start:0; top:0; width:22px; height:22px; border-radius:50%; border:1px solid var(--gold-line); color:var(--gold); font-family:'Poppins',sans-serif; font-size:.72rem; display:grid; place-items:center}
+  .renew-steps .renew-pay{margin-top:8px}
+  .renew-steps .renew-hint{margin-top:6px; text-align:center}
+  .wa-btn{display:block; margin-top:8px; padding:12px; border-radius:12px; text-align:center; text-decoration:none; font-weight:600; font-size:.9rem; color:#14110d; background:var(--gold)}
+  .renew-cash{color:var(--soft); font-size:.8rem; margin-top:2px}
+  .pick-list{display:flex; flex-direction:column; gap:10px; margin:4px 0 6px; text-align:start}
+  .pick-tier{display:block; width:100%; text-align:start; padding:16px; border-radius:16px; border:1px solid var(--line2); background:var(--panel2); color:var(--text); font-family:inherit; cursor:pointer}
+  .pick-tier.vip{border-color:var(--gold-line); background:linear-gradient(180deg, rgba(207,178,124,.10), var(--panel2))}
+  .pick-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .pick-name{font-family:var(--serif); font-size:1.12rem; font-weight:500; direction:ltr; unicode-bidi:isolate}
+  .pick-tag{display:inline-block; margin-top:4px; padding:3px 9px; border-radius:20px; border:1px solid var(--gold-line); color:var(--gold); font:600 .58rem 'Poppins',sans-serif; letter-spacing:.18em; text-transform:uppercase}
+  .pick-from{color:var(--gold); font:600 .86rem 'Poppins',sans-serif; white-space:nowrap}
+  .pick-by{color:var(--gold); font-size:.8rem; margin-top:8px}
+  .pick-line{color:var(--muted); font-size:.82rem; margin-top:2px; line-height:1.5}
+  .pick-also{color:var(--soft); font:600 .62rem 'Poppins',sans-serif; letter-spacing:.2em; text-transform:uppercase; margin:8px 2px -2px}
+  .pick-row{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; padding:15px 16px; border-radius:14px; border:1px solid var(--line2); background:var(--panel2); color:var(--text); font-family:inherit; cursor:pointer; text-align:start}
+  .pick-row span{display:flex; flex-direction:column; gap:2px}
+  .pick-row small{color:var(--soft); font-size:.76rem}
+  .pick-row b{font:600 1rem 'Poppins',sans-serif; color:var(--gold); white-space:nowrap}
+  .pick-note{color:var(--muted); font-size:.86rem; line-height:1.6; text-align:start; margin:4px 0 14px}
+  .renew.nopkg .renew-steps, .renew.nopkg .renew-cash, .renew.nopkg #renewAmountWrap{display:none !important}
   .hidden{display:none !important}
   footer{margin-top:30px; color:var(--soft); font-size:.68rem; letter-spacing:.2em; font-family:'Poppins',sans-serif; text-transform:uppercase}
 </style>
@@ -113,10 +156,12 @@
 
   <!-- STEP 2: confirm -->
   <div id="stepConfirm" class="hidden">
+    <div class="tier-badge hidden" id="confirmBadge"></div>
     <p class="greet" id="confirmName"></p>
     <div class="member hidden" id="confirmMember"><span data-i18n="memberLabel"></span><b id="confirmMemberNo"></b></div>
     <p class="sub" id="confirmInfo"></p>
     <button class="action" id="btnCheckin" data-i18n="confirm"></button>
+    <button class="action register hidden" id="btnPickConfirm" data-i18n="choosePkg"></button>
     <button class="action ghost" id="btnHist1" data-i18n="histBtn"></button>
     <button class="action ghost" id="btnBack" data-i18n="notMe"></button>
     <p class="msg" id="msgConfirm"></p>
@@ -137,30 +182,53 @@
   <div id="stepRegDone" class="hidden">
     <p class="greet" data-i18n="regDone"></p>
     <p class="sub" data-i18n="regDoneSub" style="margin-top:10px"></p>
+    <button class="action" id="btnPickReg" data-i18n="choosePkg"></button>
+  </div>
+
+  <!-- STEP P: choose a package -->
+  <div id="stepPick" class="hidden">
+    <div class="eyebrow" id="pickEyebrow"></div>
+    <h1 id="pickTitle"></h1>
+    <p class="sub" id="pickSub"></p>
+    <div id="pickBody"></div>
+    <button class="action ghost" id="btnPickBack" data-i18n="histBack"></button>
   </div>
 
   <!-- STEP 3: done -->
   <div id="stepDone" class="hidden">
+    <div class="tier-badge hidden" id="doneBadge"></div>
+    <svg class="done-mark" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26"/><path d="M18 30l7.5 7.5L41 22"/></svg>
     <p class="greet" id="doneName"></p>
+    <p class="status-ok hidden" id="doneOk"></p>
+    <p class="milestone hidden" id="doneMilestone"></p>
     <div id="doneCounterWrap">
       <div class="counter" id="doneCounter">0</div>
       <div class="counter-label" data-i18n="remainingLabel"></div>
     </div>
-    <p class="status-ok hidden" id="doneOk"></p>
     <div class="status-debt hidden" id="doneDebt"></div>
+    <div class="notice hidden" id="doneNotice"><p class="notice-title" id="noticeTitle"></p><p class="notice-body" id="noticeBody"></p></div>
     <div class="tip hidden" id="doneTip"></div>
-
-    <button class="action ghost" id="btnHist2" data-i18n="histBtn" style="margin-top:22px"></button>
 
     <div class="renew hidden" id="renewCard">
       <p class="renew-title" id="renewTitle"></p>
       <p class="renew-body" id="renewBody"></p>
-      <button class="renew-pay" id="renewPay">
-        <span class="renew-pay-label">InstaPay</span>
-        <span class="renew-pay-number">01501545118</span>
-      </button>
-      <p class="renew-hint" id="renewHint"></p>
+      <div class="renew-amount hidden" id="renewAmountWrap"><span><small id="renewLbl"></small><bdi id="renewPkg"></bdi></span><b id="renewAmount"></b></div>
+      <ol class="renew-steps">
+        <li><span data-i18n="step1"></span>
+          <button class="renew-pay" id="renewPay" type="button">
+            <span class="renew-pay-label">InstaPay</span>
+            <span class="renew-pay-number">01501545118</span>
+          </button>
+          <p class="renew-hint" id="renewHint"></p></li>
+        <li><span data-i18n="step2"></span>
+          <a class="wa-btn" id="renewWa" href="https://wa.me/201501545118" target="_blank" rel="noopener" data-i18n="waBtn"></a></li>
+        <li><span data-i18n="step3"></span></li>
+      </ol>
+      <p class="renew-cash" data-i18n="orCash"></p>
+      <button class="action hidden" id="btnPickDone" data-i18n="choosePkg" style="margin-top:4px"></button>
     </div>
+
+    <button class="action ghost" id="btnHist2" data-i18n="histBtn" style="margin-top:22px"></button>
   </div>
 
   <!-- STEP H: my attendance -->
@@ -195,20 +263,20 @@ const T = {
     keyHint:'رقم العضوية 4 أرقام · الموبايل 11 رقم',
     continue:'متابعة',
     confirm:'تأكيد الحضور',
-    notMe:'مش أنا — رجوع',
+    notMe:'مش أنا؟ رجوع',
     memberLabel:'رقم العضوية',
     remainingLabel:'حصص متبقية في باقتك',
     hello:n=>'أهلاً، '+n,
     remainingInfo:r=>'باقتك فيها '+r+' حصص متبقية',
-    expiredInfo:'باقتك منتهية — هنسجّل حضورك النهارده وتقدر تجدد مع فريق KRAFT أو عن طريق InstaPay',
+    expiredInfo:'باقتك منتهية. هنسجّل حضورك النهارده، وتقدر تجدد بعد التسجيل.',
     alreadyToday:'إنت مسجّل حضورك النهارده بالفعل ✓',
-    checkedOk:'✓ تم تسجيل حضورك — تمرين موفق',
-    debtMsg:'باقتك اكتملت — حضور النهارده متسجّل. للتجديد: فريق KRAFT في الجيم أو InstaPay.',
+    checkedOk:'تم تسجيل حضورك. تمرين موفق.',
+    debtMsg:'باقتك اكتملت. حضور النهارده متسجّل.',
     invalidKey:'اكتب رقم العضوية (4 أرقام) أو موبايل من 11 رقم',
     phoneOnly:'استخدم رقم موبايلك حالياً',
     notFound:'الرقم ده مش مسجّل عندنا',
-    connErr:'حصلت مشكلة في الاتصال — جرّب تاني',
-    genErr:'حصلت مشكلة — كلّم فريق KRAFT',
+    connErr:'حصلت مشكلة في الاتصال. جرّب تاني',
+    genErr:'حصلت مشكلة. كلّم فريق KRAFT',
     registerBtn:'أول مرة؟ سجّل معانا',
     regNeedsPhone:'للتسجيل اكتب رقم موبايلك (11 رقم)',
     regTitle:'تسجيل جديد',
@@ -216,15 +284,15 @@ const T = {
     namePh:'الاسم بالكامل',
     regSend:'إرسال التسجيل',
     regDone:'تم استلام تسجيلك ✓',
-    regDoneSub:'فريق KRAFT هيفعّل حسابك ويظبط باقتك — أهلاً بيك في KRAFT',
+    regDoneSub:'فريق KRAFT هيفعّل حسابك ويظبط باقتك. أهلاً بيك في KRAFT',
     regExists:'الرقم ده مسجّل بالفعل',
     regInvalid:'اكتب الاسم بالكامل',
-    pendingMsg:'تسجيلك واصل ✓ — في انتظار التفعيل من فريق KRAFT',
+    pendingMsg:'تسجيلك واصل ✓ في انتظار التفعيل من فريق KRAFT',
     tip:n=>'المرة الجاية سجّل أسرع برقم العضوية: <b>'+n+'</b>',
     renewLast:'دي آخر حصة في باقتك',
     renewOne:'فاضل لك حصة واحدة',
-    renewDone:'باقتك اكتملت — حضور النهارده متسجّل',
-    renewExpired:'انتهت مدة باقتك (30 يوم) — حضور النهارده متسجّل',
+    renewDone:'باقتك اكتملت. حضور النهارده متسجّل',
+    renewExpired:'انتهت مدة باقتك (30 يوم). حضور النهارده متسجّل',
     renewBody:'جدد باقتك عن طريق InstaPay أو كاش في الاستقبال',
     renewCopy:'اضغط على الرقم للنسخ',
     renewCopied:'تم نسخ الرقم ✓',
@@ -234,8 +302,29 @@ const T = {
     histValidUntil:d=>'الباقة صالحة حتى '+d,
     histNoPkg:'لا توجد باقة نشطة حالياً',
     histEmpty:'لا يوجد حضور مسجّل بعد',
-    histRule:'الباقة صالحة لمدة 30 يوم من تاريخ الدفع أو حتى انتهاء الحصص — أيهما أقرب. الحصص غير المستخدمة لا تُرحَّل للباقة الجديدة.',
+    histRule:'الباقة صالحة لمدة 30 يوم من تاريخ الدفع أو حتى انتهاء الحصص، أيهما أقرب. الحصص غير المستخدمة لا تُرحَّل للباقة الجديدة.',
     histBack:'رجوع',
+    gMorning:n=>'صباح الخير يا '+n, gAfternoon:n=>'مساء الخير يا '+n, gEvening:n=>'مساء الخير يا '+n,
+    first:'أول حصة ليك في KRAFT. نورتنا.',
+    milestone:n=>'دي الحصة رقم '+n+' ليك من أول ما بدأت في KRAFT. شكراً على التزامك.',
+    twoLeft:'فاضل لك حصتين في باقتك', twoLeftBody:'جدد قبل آخر حصة علشان باقتك الجديدة تبدأ على طول.',
+    oneLeft:'فاضل لك حصة واحدة في باقتك', oneLeftBody:'الحصة الجاية آخر حصة. جدد دلوقتي علشان متقفش.',
+    lastDone:'دي كانت آخر حصة في باقتك', lastDoneBody:'جدد قبل الحصة الجاية.',
+    ended:'باقتك خلصت', endedDays:'مدة باقتك (30 يوم) خلصت',
+    endedBody:'حصة النهارده متسجّلة وهتتخصم من باقتك الجديدة. جدد علشان تكمل.',
+    renewFor:'التجديد', egp:'جنيه',
+    step1:'حوّل InstaPay على الرقم ده', step2:'ابعت صورة التحويل على واتساب', step3:'باقتك الجديدة هتتفعّل أول ما التحويل يتأكد.',
+    orCash:'أو ادفع كاش في KRAFT.', waBtn:'ابعت على واتساب',
+    endsOn:d=>'باقتك بتنتهي يوم '+d, endsBody:n=>'فاضل لك '+n+' حصص. الحصص اللي متستخدمتش مش بتترحل للباقة الجديدة.',
+    choosePkg:'اختار باقتك', pickSub:'كل الاختيارات تدريب خاص على برنامجك، من تصميم كوتش زياد.',
+    pickFrom:n=>'من '+n, monthTotal:'سعر الباقة للشهر',
+    sess:n=>n===1?'حصة واحدة':(n<=10?n+' حصص':n+' حصة'), perWeek:n=>n===1?'تجربة':n===2?'مرتين في الأسبوع':n+' مرات في الأسبوع',
+    yourPkg:'باقتك', activateStep:'كوتش زياد هيفعّل باقتك أول ما التحويل يتأكد.',
+    vipReq:'باقات VIP بالحجز المسبق ولعدد محدود من العملاء. ابعت على واتساب نأكد مكانك قبل الدفع.', vipWa:'اسأل عن VIP على واتساب',
+    noPkgInfo:'لسه معندكش باقة.', noPkgTitle:'اختار باقتك علشان تكمل', firstPkgBody:'حصة النهارده متسجّلة وهتتخصم من أول باقة ليك.',
+    waPick:(name,no,pkg,price)=>'أهلاً'+(name?'، أنا '+name:'')+(no?' (رقم العضوية '+no+')':'')+'. اخترت '+pkg+' ('+price+' جنيه). حوّلت InstaPay وده سكرين التحويل:',
+    waVip:(name,no,pkg,price)=>'أهلاً'+(name?'، أنا '+name:'')+(no?' (رقم العضوية '+no+')':'')+'. ممكن أشترك في '+pkg+' ('+price+' جنيه)؟ فيه مكان متاح؟',
+    waMsg:(name,no,price,pkg)=>'أهلاً، أنا '+name+(no?' (رقم العضوية '+no+')':'')+'. حوّلت '+(price?price+' جنيه ':'')+'InstaPay لتجديد باقتي'+(pkg?' ('+pkg+')':'')+'. ده سكرين التحويل:',
   },
   en: {
     eyebrow:'Check-in', eyebrowNew:'New member', eyebrowHist:'Your package',
@@ -245,36 +334,36 @@ const T = {
     keyHint:'Member ID: 4 digits · Phone: 11 digits',
     continue:'Continue',
     confirm:'Confirm check-in',
-    notMe:'Not me — back',
+    notMe:'Not me? Go back',
     memberLabel:'Member ID',
     remainingLabel:'Sessions left in your package',
     hello:n=>'Hello, '+n,
     remainingInfo:r=>'Your package has '+r+' sessions left',
-    expiredInfo:'Your package has ended — today will be logged. Renew with the KRAFT team or via InstaPay.',
+    expiredInfo:'Your package has ended. Today will still be logged, and you can renew after you check in.',
     alreadyToday:'You are already checked in today ✓',
-    checkedOk:'✓ Checked in — have a great session',
-    debtMsg:'Your package is complete — today is logged. To renew: the KRAFT team at the gym, or InstaPay.',
+    checkedOk:'Checked in. Have a great session.',
+    debtMsg:'Your package is complete. Today is logged.',
     invalidKey:'Enter your 4-digit member ID or 11-digit phone number',
     phoneOnly:'Please use your phone number for now',
     notFound:'This ID or number is not registered yet',
-    connErr:'Connection problem — try again',
-    genErr:'Something went wrong — please tell the KRAFT team',
+    connErr:'Connection problem. Try again.',
+    genErr:'Something went wrong. Please tell the KRAFT team.',
     registerBtn:'First time? Register',
     regNeedsPhone:'To register, enter your 11-digit phone number',
     regTitle:'New registration',
-    regSub:'Enter your full name — the KRAFT team will activate your account',
+    regSub:'Enter your full name. The KRAFT team will activate your account.',
     namePh:'Full name',
     regSend:'Send registration',
     regDone:'Registration received ✓',
-    regDoneSub:'The KRAFT team will activate your account and set up your package — welcome to KRAFT',
+    regDoneSub:'The KRAFT team will activate your account and set up your package. Welcome to KRAFT.',
     regExists:'This number is already registered',
     regInvalid:'Enter your full name',
-    pendingMsg:'Registration received ✓ — awaiting activation by the KRAFT team',
+    pendingMsg:'Registration received ✓ Waiting for the KRAFT team to activate it.',
     tip:n=>'Next time, check in faster with your member ID: <b>'+n+'</b>',
     renewLast:'This was the last session in your package',
     renewOne:'One session left in your package',
-    renewDone:'Your package is complete — today is logged',
-    renewExpired:'Your package period has ended (30 days) — today is logged',
+    renewDone:'Your package is complete. Today is logged.',
+    renewExpired:'Your package period has ended (30 days). Today is logged.',
     renewBody:'Renew via InstaPay, or cash at the front desk',
     renewCopy:'Tap the number to copy',
     renewCopied:'Number copied ✓',
@@ -286,6 +375,27 @@ const T = {
     histEmpty:'No attendance recorded yet',
     histRule:'Your package lasts 30 days from the payment date, or until all sessions are used, whichever comes first. Unused sessions don’t carry over to a new package.',
     histBack:'Back',
+    gMorning:n=>'Good morning, '+n, gAfternoon:n=>'Good afternoon, '+n, gEvening:n=>'Good evening, '+n,
+    first:'Your first session at KRAFT. Glad you’re here.',
+    milestone:n=>'Your '+n+'th session since you joined KRAFT. Thank you for showing up.',
+    twoLeft:'Two sessions left in your package', twoLeftBody:'Renew before your last session so your next package starts on time.',
+    oneLeft:'One session left in your package', oneLeftBody:'Your next session is the last one. Renew now so there’s no gap.',
+    lastDone:'That was the last session in your package', lastDoneBody:'Renew before your next session.',
+    ended:'Your package has ended', endedDays:'Your package period has ended (30 days)',
+    endedBody:'Today is logged and will come out of your next package. Renew to keep training.',
+    renewFor:'Renewal', egp:'EGP',
+    step1:'Transfer by InstaPay to this number', step2:'Send the screenshot on WhatsApp', step3:'Your new package starts as soon as the transfer is confirmed.',
+    orCash:'Or pay cash at KRAFT.', waBtn:'Send on WhatsApp',
+    endsOn:d=>'Your package ends on '+d, endsBody:n=>n+' sessions left. Unused sessions don’t carry over to the next package.',
+    choosePkg:'Choose your package', pickSub:'Every option is private training on your own program, designed by Coach Ziad.',
+    pickFrom:n=>'from '+n, monthTotal:'Package price for the month',
+    sess:n=>n===1?'1 session':n+' sessions', perWeek:n=>n===1?'trial':n+'× a week',
+    yourPkg:'Your package', activateStep:'Coach Ziad activates your package as soon as the transfer is confirmed.',
+    vipReq:'VIP is by request, for a small number of clients. Message us on WhatsApp to confirm your spot before you pay.', vipWa:'Ask about VIP on WhatsApp',
+    noPkgInfo:'You don’t have a package yet.', noPkgTitle:'Choose a package to continue', firstPkgBody:'Today is logged and will come out of your first package.',
+    waPick:(name,no,pkg,price)=>'Hi'+(name?', this is '+name:'')+(no?' (member #'+no+')':'')+'. I chose '+pkg+' ('+price+' EGP). I transferred by InstaPay, here is the screenshot:',
+    waVip:(name,no,pkg,price)=>'Hi'+(name?', this is '+name:'')+(no?' (member #'+no+')':'')+'. I’d like '+pkg+' ('+price+' EGP). Is there a spot available?',
+    waMsg:(name,no,price,pkg)=>'Hi, this is '+name+(no?' (member #'+no+')':'')+'. I transferred '+(price?price+' EGP ':'')+'by InstaPay to renew my package'+(pkg?' ('+pkg+')':'')+'. Here is the screenshot:',
   }
 };
 
@@ -299,8 +409,9 @@ function applyLang(){
   document.getElementById('langAr').classList.toggle('on', lang==='ar');
   document.getElementById('langEn').classList.toggle('on', lang==='en');
 }
-document.getElementById('langAr').onclick = ()=>{ lang='ar'; localStorage.setItem('kraft_lang','ar'); applyLang(); };
-document.getElementById('langEn').onclick = ()=>{ lang='en'; localStorage.setItem('kraft_lang','en'); applyLang(); };
+function rerender(){ if (typeof renderConfirm==='function' && !$('stepConfirm').classList.contains('hidden')) renderConfirm(); if (typeof renderDone==='function' && !$('stepDone').classList.contains('hidden')) renderDone(); if (typeof renderPick==='function' && !$('stepPick').classList.contains('hidden')) renderPick(); }
+document.getElementById('langAr').onclick = ()=>{ lang='ar'; localStorage.setItem('kraft_lang','ar'); applyLang(); rerender(); };
+document.getElementById('langEn').onclick = ()=>{ lang='en'; localStorage.setItem('kraft_lang','en'); applyLang(); rerender(); };
 applyLang();
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -331,40 +442,149 @@ function setMember(wrapId, noId, n){
   if (n){ $(noId).textContent = n; show($(wrapId), true); } else show($(wrapId), false);
 }
 
+/* ---------- member card: membership type, renewal price, milestones (optional database function) ---------- */
+let card = null, lookupData = null, doneData = null;
+async function getCard(key){
+  try {
+    const { data, error } = await db.rpc('kraft_member_card', { p_key: key });
+    if (error || !data || !data.found) return null;
+    return data;
+  } catch(e){ return null; }
+}
+const BADGE = { 'VIP 1-on-1':'VIP Member', 'Semi-Private':'Semi-Private Member', 'Associate Coaching':'KRAFT Member', 'Custom':'KRAFT Member' };
+function applyBadge(id){
+  const tier = card && card.tier, label = tier && BADGE[tier];
+  $(id).textContent = label || ''; show($(id), !!label);
+  document.querySelector('.card').classList.toggle('vip', tier === 'VIP 1-on-1');
+}
+function greeting(name){
+  const h = +new Date().toLocaleString('en-US', { hour:'numeric', hourCycle:'h23', timeZone:'Africa/Cairo' });
+  return (h >= 4 && h < 12) ? t('gMorning')(name) : (h >= 12 && h < 17) ? t('gAfternoon')(name) : t('gEvening')(name);
+}
+const MILESTONES = [10,25,50,75,100,150,200,250,300,400,500,750,1000];
+const money = n => Number(n).toLocaleString('en') + ' ' + t('egp');
+const niceDate = s => new Date(s+'T12:00:00Z').toLocaleDateString(lang==='ar'?'ar-EG':'en-GB', { weekday:'long', day:'numeric', month:'long', timeZone:'UTC' });
+
+/* ---------- chime + vibration on a confirmed check-in ---------- */
+let actx = null;
+function primeAudio(){
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch(e){ actx = null; }
+}
+function chime(){
+  try {
+    if (navigator.vibrate) navigator.vibrate([14, 70, 14]);
+    if (!actx) return;
+    const t0 = actx.currentTime + 0.03;
+    [[1046.5, 0], [1568, 0.11]].forEach(([f, dt]) => {
+      [[f, 0.13], [f*2, 0.025]].forEach(([freq, vol]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t0+dt);
+        g.gain.exponentialRampToValueAtTime(vol, t0+dt+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0+dt+1.25);
+        o.connect(g); g.connect(actx.destination); o.start(t0+dt); o.stop(t0+dt+1.3);
+      });
+    });
+  } catch(e){}
+}
+
+/* ---------- step 2: confirm ---------- */
+function renderConfirm(){
+  const data = lookupData; if (!data) return;
+  applyBadge('confirmBadge');
+  $('confirmName').textContent = greeting(data.first_name);
+  setMember('confirmMember', 'confirmMemberNo', data.member_no);
+  if (data.already_today) { $('confirmInfo').textContent = t('alreadyToday'); $('btnCheckin').classList.add('hidden'); }
+  else { $('confirmInfo').textContent = data.remaining > 0 ? t('remainingInfo')(data.remaining) : (noPackageYet() ? t('noPkgInfo') : t('expiredInfo')); $('btnCheckin').classList.remove('hidden'); }
+  show($('btnPickConfirm'), !(data.remaining > 0) && noPackageYet());
+}
+/* never had a package (needs the member card) */
+function noPackageYet(){ return !!(card && !card.renew_name && !card.left); }
+/* returns true when the confirm screen is showing */
+async function lookup(key, silent){
+  $('msgPhone').textContent = '';
+  try {
+    const [data, c] = await Promise.all([ call('kraft_lookup', key), getCard(key) ]);
+    if (data.__phoneOnly) { if (!silent) { $('msgPhone').textContent = t('phoneOnly'); $('msgPhone').className = 'msg err'; } return false; }
+    if (!data.found) { currentKey = key; if (!silent) { $('msgPhone').textContent = t('notFound'); $('msgPhone').className = 'msg err'; } return false; }
+    if (data.pending) { currentKey = key; localStorage.setItem('kraft_key', key); show($('stepPhone'), false); show($('stepRegDone'), true); return true; }
+    currentKey = key; card = c; lookupData = data;
+    localStorage.setItem('kraft_key', key);
+    renderConfirm();
+    show($('stepPhone'), false); show($('stepConfirm'), true);
+    return true;
+  } catch(e) {
+    $('msgPhone').textContent = t('connErr'); $('msgPhone').className = 'msg err';
+    return false;
+  }
+}
 $('btnLookup').onclick = async () => {
   const key = $('phone').value.replace(/\D/g,'');
   $('msgPhone').textContent = '';
   if (!isPhone(key) && !isId(key)) { $('msgPhone').textContent = t('invalidKey'); $('msgPhone').className = 'msg err'; return; }
   busy(true, 'btnLookup');
-  try {
-    const data = await call('kraft_lookup', key);
-    if (data.__phoneOnly) { $('msgPhone').textContent = t('phoneOnly'); $('msgPhone').className = 'msg err'; return; }
-    if (!data.found) { currentKey = key; $('msgPhone').textContent = t('notFound'); $('msgPhone').className = 'msg err'; return; }
-    if (data.pending) { $('msgPhone').textContent = t('pendingMsg'); $('msgPhone').className = 'msg'; return; }
-    currentKey = key;
-    localStorage.setItem('kraft_key', key);
-    $('confirmName').textContent = t('hello')(data.first_name);
-    setMember('confirmMember', 'confirmMemberNo', data.member_no);
-    if (data.already_today) {
-      $('confirmInfo').textContent = t('alreadyToday');
-      $('btnCheckin').classList.add('hidden');
-    } else {
-      $('confirmInfo').textContent = data.remaining > 0 ? t('remainingInfo')(data.remaining) : t('expiredInfo');
-      $('btnCheckin').classList.remove('hidden');
-    }
-    show($('stepPhone'), false); show($('stepConfirm'), true);
-  } catch(e) {
-    $('msgPhone').textContent = t('connErr'); $('msgPhone').className = 'msg err';
-  } finally { busy(false, 'btnLookup'); }
+  try { await lookup(key, false); } finally { busy(false, 'btnLookup'); }
 };
+/* One tap: a phone that checked in before opens straight on the confirm screen */
+(async function autoOpen(){
+  const k = (localStorage.getItem('kraft_key') || localStorage.getItem('kraft_phone') || '').replace(/\D/g,'');
+  if (!isPhone(k) && !isId(k)) return;
+  show($('stepPhone'), false); show($('spin'), true);
+  const ok = await lookup(k, true);
+  show($('spin'), false);
+  if (!ok) show($('stepPhone'), true);
+})();
 
 $('btnBack').onclick = () => {
   localStorage.removeItem('kraft_key'); localStorage.removeItem('kraft_phone');
-  $('phone').value = '';
+  $('phone').value = ''; card = null; lookupData = null;
+  document.querySelector('.card').classList.remove('vip');
   show($('stepConfirm'), false); show($('stepPhone'), true);
 };
 
+/* ---------- step 3: done ---------- */
+function renderDone(){
+  const data = doneData; if (!data) return;
+  applyBadge('doneBadge');
+  $('doneName').textContent = greeting(data.first_name);
+  // milestone (needs the member card)
+  const v = card && card.visits;
+  const ms = v === 1 ? t('first') : (v && MILESTONES.indexOf(v) > -1 ? t('milestone')(v) : '');
+  $('doneMilestone').textContent = ms; show($('doneMilestone'), !!ms);
+  // counter + what to say about the package
+  let renewKey = null, renewBodyKey = null, notice = null;
+  if (data.debt) {
+    show($('doneCounterWrap'), false); show($('doneOk'), false);
+    renewKey = data.expired ? 'endedDays' : 'ended'; renewBodyKey = 'endedBody';
+  } else {
+    show($('doneCounterWrap'), true);
+    $('doneCounter').textContent = data.remaining;
+    $('doneCounter').classList.toggle('low', data.remaining <= 2);
+    $('doneOk').textContent = t('checkedOk'); show($('doneOk'), true);
+    if (data.remaining === 0) { renewKey = 'lastDone'; renewBodyKey = 'lastDoneBody'; }
+    else if (data.remaining === 1) { renewKey = 'oneLeft'; renewBodyKey = 'oneLeftBody'; }
+    else if (data.remaining === 2) { renewKey = 'twoLeft'; renewBodyKey = 'twoLeftBody'; }
+    else if (card && card.ends && card.days_left !== null && card.days_left <= 3) notice = [t('endsOn')(niceDate(card.ends)), t('endsBody')(data.remaining)];
+  }
+  if (notice) { $('noticeTitle').textContent = notice[0]; $('noticeBody').textContent = notice[1]; }
+  show($('doneNotice'), !!notice);
+  if (data.member_no && isPhone(currentKey)) { $('doneTip').innerHTML = t('tip')(data.member_no); show($('doneTip'), true); } else show($('doneTip'), false);
+  const firstPkg = !!renewKey && noPackageYet();
+  $('renewCard').classList.toggle('nopkg', firstPkg); show($('btnPickDone'), firstPkg);
+  if (firstPkg) { renewKey = 'noPkgTitle'; renewBodyKey = 'firstPkgBody'; }
+  if (renewKey) {
+    $('renewTitle').textContent = t(renewKey); $('renewBody').textContent = t(renewBodyKey); $('renewHint').textContent = t('renewCopy');
+    const price = card && Number(card.renew_price) > 0 ? Number(card.renew_price) : 0;
+    $('renewLbl').textContent = t('renewFor'); $('renewPkg').textContent = (card && card.renew_name) || '';
+    $('renewAmount').textContent = price ? money(price) : '';
+    show($('renewAmountWrap'), !!price);
+    const msg = t('waMsg')(data.first_name, data.member_no, price ? Number(price).toLocaleString('en') : '', card && card.renew_name);
+    $('renewWa').href = 'https://wa.me/201501545118?text=' + encodeURIComponent(msg);
+  }
+  show($('renewCard'), !!renewKey);
+}
 $('btnCheckin').onclick = async () => {
+  primeAudio();
   busy(true, 'btnCheckin');
   try {
     const data = await call('kraft_checkin', currentKey);
@@ -373,28 +593,85 @@ $('btnCheckin').onclick = async () => {
       $('msgConfirm').className = 'msg err';
       return;
     }
-    $('doneName').textContent = t('hello')(data.first_name);
-    let renewKey = null;
-    if (data.debt) {
-      show($('doneCounterWrap'), false);
-      renewKey = data.expired ? 'renewExpired' : 'renewDone';
-    } else {
-      $('doneCounter').textContent = data.remaining;
-      $('doneCounter').classList.toggle('low', data.remaining <= 2);
-      $('doneOk').textContent = t('checkedOk'); show($('doneOk'), true);
-      if (data.remaining === 0) renewKey = 'renewLast';
-      else if (data.remaining === 1) renewKey = 'renewOne';
-    }
-    if (data.member_no && isPhone(currentKey)) { $('doneTip').innerHTML = t('tip')(data.member_no); show($('doneTip'), true); }
-    if (renewKey) {
-      $('renewTitle').textContent = t(renewKey); $('renewBody').textContent = t('renewBody'); $('renewHint').textContent = t('renewCopy');
-      show($('renewCard'), true);
-    }
+    doneData = data;
+    card = (await getCard(currentKey)) || card;
+    renderDone();
     show($('stepConfirm'), false); show($('stepDone'), true);
+    chime();
   } catch(e) {
     $('msgConfirm').textContent = t('connErr'); $('msgConfirm').className = 'msg err';
   } finally { busy(false, 'btnCheckin'); }
 };
+
+/* ---------- choose a package: level, then package, then how to pay ---------- */
+const PKGS = [
+  { tier:'VIP 1-on-1', name:'VIP 1-on-1', tag:{en:'By request',ar:'بالحجز'}, vip:true,
+    by:{en:'Coached by Coach Ziad · 1-on-1', ar:'مع كوتش زياد · 1-on-1'},
+    line:{en:'Only you in the session. Ziad’s full attention.', ar:'إنت بس في السيشن، وكل تركيز كوتش زياد ليك.'},
+    list:[['VIP 8',8,2,4800],['VIP 12',12,3,6900],['VIP 16',16,4,8800]] },
+  { tier:'Semi-Private', name:'Semi-Private Training', tag:{en:'Coach’s pick',ar:'اختيار الكوتش'},
+    by:{en:'Coached by Coach Ziad · your own program', ar:'مع كوتش زياد · برنامجك الخاص'},
+    line:{en:'Private training, never a class.', ar:'تدريب خاص، مش كلاس.'},
+    list:[['Semi-Private 8',8,2,2400],['Semi-Private 12',12,3,3600],['Semi-Private 16',16,4,4500],['Semi-Private 20',20,5,5400],['Semi-Private · Single session',1,1,400]] },
+  { tier:'Associate Coaching', name:'Associate Coaching', also:true,
+    by:{en:'Coached by Kraft’s associate coach · program by Coach Ziad', ar:'مع الكوتش المساعد في KRAFT · البرنامج من كوتش زياد'},
+    line:{en:'Semi-private training at a lower rate.', ar:'تدريب Semi-Private بسعر أقل.'},
+    list:[['Associate 8',8,2,1800],['Associate 12',12,3,2700],['Associate 16',16,4,3400],['Associate 20',20,5,4000]] }
+];
+let pick = { level:'tiers', t:null, p:null, from:'stepRegDone' };
+const L = o => o ? (o[lang] || o.en) : '';
+function pickWho(){ return { name: (lookupData && lookupData.first_name) || ($('regName').value.trim().split(' ')[0] || ''), no: lookupData && lookupData.member_no } }
+function openPick(fromStep){
+  pick = { level:'tiers', t:null, p:null, from:fromStep };
+  ['stepPhone','stepConfirm','stepDone','stepReg','stepRegDone','stepHist'].forEach(id=> show($(id), false));
+  show($('stepPick'), true); renderPick(); window.scrollTo({ top:0, behavior:'smooth' });
+}
+function renderPick(){
+  const body = $('pickBody'); $('pickEyebrow').textContent = t('choosePkg');
+  if (pick.level === 'tiers') {
+    $('pickTitle').textContent = t('choosePkg'); $('pickSub').textContent = t('pickSub');
+    body.innerHTML = '<div class="pick-list">' + PKGS.map((x,i)=>
+      (x.also ? '<p class="pick-also">' + (lang==='ar' ? 'متاح كمان' : 'Also available') + '</p>' : '') +
+      `<button type="button" class="pick-tier${x.vip?' vip':''}" data-i="${i}">
+        <span class="pick-top"><span><span class="pick-name">${x.name}</span>${x.tag ? '<br><span class="pick-tag">'+L(x.tag)+'</span>' : ''}</span>
+        <span class="pick-from">${t('pickFrom')(Number(x.list[0][3]).toLocaleString('en'))}</span></span>
+        <span class="pick-by" style="display:block">${L(x.by)}</span><span class="pick-line" style="display:block">${L(x.line)}</span></button>`).join('') + '</div>';
+    body.querySelectorAll('.pick-tier').forEach(b=> b.onclick = ()=>{ pick.t = PKGS[+b.dataset.i]; pick.level = 'pkgs'; renderPick(); });
+  } else if (pick.level === 'pkgs') {
+    $('pickTitle').textContent = pick.t.name; $('pickSub').textContent = L(pick.t.by);
+    body.innerHTML = '<div class="pick-list">' + pick.t.list.map((r,i)=>
+      `<button type="button" class="pick-row" data-i="${i}"><span>${t('sess')(r[1])}<small>${t('perWeek')(r[2])}</small></span><b>${money(r[3])}</b></button>`).join('')
+      + `</div><p class="pick-note" style="margin-top:12px">${t('monthTotal')}. ${esc(T[lang].histRule)}</p>`;
+    body.querySelectorAll('.pick-row').forEach(b=> b.onclick = ()=>{ pick.p = pick.t.list[+b.dataset.i]; pick.level = 'pay'; renderPick(); saveChoice(); });
+  } else {
+    const r = pick.p, who = pickWho(), price = Number(r[3]).toLocaleString('en');
+    $('pickTitle').textContent = r[0]; $('pickSub').textContent = t('sess')(r[1]) + ' · ' + t('perWeek')(r[2]);
+    const amount = `<div class="renew-amount"><span><small>${t('yourPkg')}</small><bdi>${r[0]}</bdi></span><b>${money(r[3])}</b></div>`;
+    if (pick.t.vip) {
+      body.innerHTML = amount + `<p class="pick-note">${t('vipReq')}</p>
+        <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/201501545118?text=${encodeURIComponent(t('waVip')(who.name, who.no, r[0], price))}">${t('vipWa')}</a>`;
+    } else {
+      body.innerHTML = amount + `<ol class="renew-steps">
+        <li>${t('step1')}<button class="renew-pay" id="pickPay" type="button"><span class="renew-pay-label">InstaPay</span><span class="renew-pay-number">01501545118</span></button><p class="renew-hint" id="pickHint">${t('renewCopy')}</p></li>
+        <li>${t('step2')}<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/201501545118?text=${encodeURIComponent(t('waPick')(who.name, who.no, r[0], price))}">${t('waBtn')}</a></li>
+        <li>${t('activateStep')}</li></ol><p class="renew-cash">${t('orCash')}</p>`;
+      $('pickPay').onclick = async ()=>{ try { await navigator.clipboard.writeText('01501545118'); $('pickHint').textContent = t('renewCopied'); setTimeout(()=>{ $('pickHint').textContent = t('renewCopy'); }, 2500); } catch(e){} };
+    }
+  }
+}
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function saveChoice(){
+  if (!currentKey || !pick.p) return;
+  try { await db.rpc('kraft_choose_package', { p_key: currentKey, p_choice: pick.p[0] + ' · ' + Number(pick.p[3]).toLocaleString('en') + ' EGP' }); } catch(e){}
+}
+$('btnPickBack').onclick = ()=>{
+  if (pick.level === 'pay') { pick.level = 'pkgs'; renderPick(); }
+  else if (pick.level === 'pkgs') { pick.level = 'tiers'; renderPick(); }
+  else { show($('stepPick'), false); show($(pick.from), true); }
+};
+$('btnPickReg').onclick = ()=> openPick('stepRegDone');
+$('btnPickConfirm').onclick = ()=> openPick('stepConfirm');
+$('btnPickDone').onclick = ()=> openPick('stepDone');
 
 $('btnRegister').onclick = () => {
   const phone = $('phone').value.replace(/\D/g,'');
