@@ -276,6 +276,11 @@ label.f textarea{min-height:76px;resize:vertical}
     <div id="bMsg"></div>
     <ul class="steps" id="bSteps"></ul>
   </div>
+  <div class="card" id="qCard" hidden>
+    <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="font-size:19px">Sent to Claude</h3><a class="btn main" href="https://claude.ai/artifact/Le1RZRQKFJwzbRt69Ry3Rs" target="_blank" rel="noopener">Open Builder</a></div>
+    <p class="note" style="margin:6px 0 0">Open the Builder in Claude and tap Build. The program shows up here when it's done.</p>
+    <ul class="steps" id="bQueue"></ul>
+  </div>
 </section>
 
 <!-- PROGRAM -->
@@ -346,6 +351,10 @@ ul.tight{margin:6px 0;padding-left:20px}
       <label class="f">Sprint space at Kraft (m)<input id="kSpace" type="number" min="0"></label>
       <label class="f">Outdoor running nearby<select id="kRun"><option value="yes">Yes</option><option value="no">No</option></select></label>
     </div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:8px">How programs are built</h3>
+    <label class="f"><select id="kEngine"><option value="claude">In Claude: free, uses your Claude plan</option><option value="api">Inside this app: needs an AI key (paid per program)</option></select></label>
   </div>
   <div class="card">
     <h3 style="font-size:19px;margin-bottom:8px">Assistant coaches</h3>
@@ -442,6 +451,8 @@ const GUARDS=[
 const SUPABASE_URL='https://gndbfxwjcumkftbultkt.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZGJmeHdqY3Vta2Z0YnVsdGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIwMzc5NTAsImV4cCI6MjA5NzYxMzk1MH0.LLk6yk3kgyH5INPE60hU1tyAaKNCWF6Sdkoywg3kRjo';
 const FN_URL=SUPABASE_URL+'/functions/v1/ze-program';
+const BUILDER_URL='https://claude.ai/artifact/Le1RZRQKFJwzbRt69Ry3Rs';
+const engine=()=>(S.settings&&S.settings.engine)||'claude';
 
 /* ---------- state ---------- */
 const S={db:null,sb:null,session:null,owner:false,forms:[],fmFilter:'all',clients:[],programs:[],evidence:[],settings:null,loaded:{c:false,p:false,e:false,s:false},
@@ -641,6 +652,7 @@ async function start(session){
   db.collection('clients').onSnapshot(s=>{S.clients=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.c=true;setStatus(`<b>● Live</b><span class="cnt"> · ${S.clients.filter(x=>!x.archived).length} clients</span>`);renderAll()},fail);
   db.collection('programs').onSnapshot(s=>{S.programs=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.p=true;renderAll()},fail);
   db.collection('evidence').onSnapshot(s=>{S.evidence=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.e=true;renderAll()},fail);
+  db.collection('requests').onSnapshot(s=>{S.requests=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='build')renderQueue();if(S.view==='program')renderProgram()},fail);
   db.doc('settings/main').onSnapshot(s=>{S.settings=s.exists?s.data():null;S.loaded.s=true;renderAll()},fail);
   loadForms();
   show(location.hash.slice(1)||'clients');
@@ -748,7 +760,8 @@ function renderBuild(){
   $('#bEquip').innerHTML=[['kraft','Kraft'],['full','Full gym'],['custom','Client list']].map(([k,l])=>`<button type="button" data-e="${k}" aria-pressed="${S.bEquip===k}">${l}</button>`).join('');
   const ids=allowedFor(S.bEquip,c);
   $('#bEquipTxt').textContent=`Allowed: ${ids.map(i=>ELABEL[i]).join(', ')||'bodyweight only'}.`;
-  $('#bGo').disabled=!c||S.busy;
+  $('#bGo').disabled=!c||S.busy;$('#bGo').textContent=engine()==='api'?'Build program':'Build in Claude';
+  renderQueue();
 }
 $('#bClient').addEventListener('change',()=>{S.bClient=$('#bClient').value;S.bEquipTouched=false;renderBuild()});
 $('#bWeeks').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){S.bWeeks=+b.dataset.w;renderBuild()}});
@@ -784,6 +797,7 @@ $('#bGo').onclick=async()=>{
   runBuild(c);
 };
 async function runBuild(c,opt={}){
+  if(engine()!=='api')return sendRequest(c,opt);
   S.busy=true;S.ctl=new AbortController();$('#bStop').hidden=false;$('#bGo').disabled=true;$('#bMsg').innerHTML='';
   const steps=[];const draw=()=>stepUI(steps);
   const weeks=opt.weeks||S.bWeeks;const n=weeks>4?weeks/4:1;const equipKey=opt.equipKey||S.bEquip;
@@ -799,7 +813,7 @@ async function runBuild(c,opt={}){
         await S.db.doc('programs/'+pid).set({clientId:c.id,clientName:c.name,coach:c.coach||'',created:Date.now(),weeks,phasesTotal:n,phaseMap:r.plan.phase_map||[],equipKey,allowed,blockNo,status:'draft',start:'',title:r.plan.title||''});
         ctx.phaseMap=r.plan.phase_map;
       }
-      await S.db.doc(`programs/${pid}/phases/${k}`).set({index:k,created:Date.now(),plan:r.plan,sessions:r.sessions,results:{},status:'draft',notes:ctx.notes||''});
+      await S.db.doc(`programs/${pid}/phases/${k}`).set({index:k,created:Date.now(),plan:r.plan,sessions:r.sessions,results:{},status:'draft',notes:ctx.notes||'',guarded:true});
       if(k<endK)ctx.prev=`Phase ${k} plan: ${JSON.stringify({title:r.plan.title,tests:r.plan.tests,progress:r.plan.progress})}\nNo retest results yet (Ziad chose to write all phases now).`;
     }
     steps.push({t:'Saved. Opening the program…',st:'done'});try{loadPdf()}catch(e){}draw();
@@ -811,6 +825,24 @@ async function runBuild(c,opt={}){
     if(e&&!e.code)console.error(e);
   }finally{S.busy=false;$('#bStop').hidden=true;$('#bGo').disabled=false}
 }
+
+/* ---------- free mode: send to the Builder in Claude ---------- */
+async function sendRequest(c,opt={}){
+  const weeks=opt.weeks||S.bWeeks;const n=weeks>4?weeks/4:1;const equipKey=opt.equipKey||S.bEquip;const allowed=allowedFor(equipKey,c);
+  const ctx={weeks,n,brief:brief(c),notes:opt.notes??$('#bNotes').value.trim(),equip:equipText(allowed,equipKey,c),ev:evidenceFor(c),phaseMap:opt.phaseMap||null,prev:opt.prev||null};
+  const body={type:opt.k?'phase':'build',status:'waiting',created:Date.now(),clientId:c.id,clientName:c.name,coach:c.coach||'',weeks,n,equipKey,allowed,
+    allPhases:!opt.k&&n>1&&$('#bAll').checked,k:opt.k||1,pid:opt.pid||null,blockNo:S.programs.filter(p=>p.clientId===c.id).length+1,ctx};
+  try{await S.db.doc('requests/r-'+uid()).set(body);$('#bMsg').innerHTML='<div class="banner ok" style="margin-top:10px">Sent. Open the Builder in Claude and tap Build.</div>';go('build')}
+  catch(e){$('#bMsg').innerHTML=`<div class="banner bad" style="margin-top:10px">${esc(e.message||'Not sent.')}</div>`}
+}
+function renderQueue(){
+  const q=(S.requests||[]).filter(r=>r.status!=='done'||Date.now()-(r.done||0)<36e5*12).sort((a,b)=>b.created-a.created).slice(0,10);
+  $('#qCard').hidden=!q.length;
+  $('#bQueue').innerHTML=q.map(r=>`<li class="${r.status==='done'?'done':r.status==='error'?'fail':'run'}"><span>${esc(r.clientName)} · ${esc(r.type==='fix'?'kit fix':r.type==='phase'?'phase '+r.k:r.weeks+' weeks')}</span>
+    <small class="note">${r.status==='done'&&r.result?`<a href="#program" data-openp="${esc(r.result.pid)}">open</a>`:esc(r.status)}${r.status==='waiting'?` · <a href="#build" data-cancel="${esc(r.id)}">cancel</a>`:''}</small></li>`).join('');
+}
+$('#bQueue').addEventListener('click',e=>{const o=e.target.closest('[data-openp]');if(o){e.preventDefault();S.progId=o.dataset.openp;S.phaseIdx=1;S.ptab='sessions';go('program')}
+  const c=e.target.closest('[data-cancel]');if(c){e.preventDefault();S.db.doc('requests/'+c.dataset.cancel).delete()}});
 
 /* ---------- PROGRAM ---------- */
 function openPhases(pid){
@@ -832,6 +864,7 @@ function renderProgram(){
   $('#pTitle').textContent=p.clientName;
   $('#pSub').textContent=`Block ${p.blockNo||1} · ${p.weeks} week${p.weeks>1?'s':''} · ${p.equipKey==='kraft'?'Kraft kit':p.equipKey==='full'?'Full gym':'Client kit'}${p.coach?' · '+p.coach:''} · ${p.status==='approved'?'Approved':'Draft'}`;
   if(!ph){$('#pBody').innerHTML='<p class="note">Loading sessions…</p>';return}
+  if(ph.sessions&&!ph.guarded&&!(S.guarding||{})[p.id+ph.id]){S.guarding=S.guarding||{};S.guarding[p.id+ph.id]=1;const g=clone(ph.sessions);guardSessions(g,p.allowed||[],p.equipKey==='kraft');S.db.doc(`programs/${p.id}/phases/${ph.id}`).update({sessions:g,guarded:true}).catch(()=>{})}
   const flagged=(ph.sessions||[]).reduce((n,s)=>n+(s.blocks||[]).reduce((m,b)=>m+(b.items||[]).filter(i=>i.flag).length,0),0);
   const phaseTabs=p.phasesTotal>1?`<div class="ptabs">${Array.from({length:p.phasesTotal},(_,i)=>i+1).map(i=>{const has=S.phases.some(x=>x.index===i);return`<button data-ph="${i}" aria-pressed="${ph.index===i}"${has?'':' disabled'}>Phase ${i}${has?'':' (later)'}</button>`}).join('')}</div>`:'';
   const nextK=ph.index+1;const canNext=p.phasesTotal>=nextK&&!S.phases.some(x=>x.index===nextK);
@@ -925,6 +958,9 @@ function editItem(key){
   });
 }
 async function fixFlagged(p,ph,btn){
+  if(engine()!=='api'){const list=[];(ph.sessions||[]).forEach((s,si)=>(s.blocks||[]).forEach((b,bi)=>(b.items||[]).forEach((it,ii)=>{if(it.flag)list.push({key:`${si}.${bi}.${ii}`,day:s.day,block:b.name,ex:it.ex,dose:it.dose,sub:it.sub,cue:it.cue,tag:it.tag,problem:it.flag})})));
+    const c=S.clients.find(x=>x.id===p.clientId)||{};await S.db.doc('requests/r-'+uid()).set({type:'fix',status:'waiting',created:Date.now(),clientId:p.clientId,clientName:p.clientName,weeks:p.weeks,k:ph.index,pid:p.id,equipKey:p.equipKey,allowed:p.allowed||[],equip:equipText(p.allowed||[],p.equipKey,c),list});
+    $('#pMsg').innerHTML=`<div class="banner">Sent to Claude. <a class="btn sm main" href="${BUILDER_URL}" target="_blank" rel="noopener">Open Builder</a></div>`;return}
   btn.disabled=true;btn.textContent='Fixing…';
   const list=[];(ph.sessions||[]).forEach((s,si)=>(s.blocks||[]).forEach((b,bi)=>(b.items||[]).forEach((it,ii)=>{if(it.flag)list.push({key:`${si}.${bi}.${ii}`,day:s.day,block:b.name,ex:it.ex,dose:it.dose,sub:it.sub,cue:it.cue,tag:it.tag,problem:it.flag})})));
   const c=S.clients.find(x=>x.id===p.clientId)||{};
@@ -1099,11 +1135,11 @@ $('#evList').addEventListener('click',e=>{const b=e.target.closest('[data-st]');
 function renderKit(){
   const k=kit();const on=new Set(k.kraftEquip||KRAFT_CONFIRMED);
   $('#kraftEq').innerHTML=EQUIP.map(([id,l])=>`<label><input type="checkbox" value="${id}"${on.has(id)?' checked':''}>${esc(l)}</label>`).join('');
-  $('#kSpace').value=k.space||'';$('#kRun').value=k.run||'yes';$('#kCoaches').value=(k.coaches||[]).join('\n');
+  $('#kSpace').value=k.space||'';$('#kEngine').value=k.engine||'claude';$('#kRun').value=k.run||'yes';$('#kCoaches').value=(k.coaches||[]).join('\n');
 }
 $('#kSave').onclick=async()=>{
   if(!S.db){$('#kMsg').innerHTML='<div class="banner bad">Store not reachable.</div>';return}
-  const body={kraftEquip:$$('#kraftEq input:checked').map(i=>i.value),confirmed:true,space:$('#kSpace').value,run:$('#kRun').value,coaches:$('#kCoaches').value.split('\n').map(s=>s.trim()).filter(Boolean),updated:Date.now()};
+  const body={kraftEquip:$$('#kraftEq input:checked').map(i=>i.value),confirmed:true,space:$('#kSpace').value,run:$('#kRun').value,coaches:$('#kCoaches').value.split('\n').map(s=>s.trim()).filter(Boolean),engine:$('#kEngine').value,updated:Date.now()};
   await S.db.doc('settings/main').set(body);$('#kMsg').innerHTML='<div class="banner ok">Kit saved. New Kraft programs use this list.</div>';
 };
 $('#kBackup').onclick=async()=>{
