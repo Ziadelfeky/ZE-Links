@@ -397,8 +397,8 @@ const DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
 const normDay=d=>{const s=String(d||'').trim().slice(0,3).toLowerCase();return DAYS.find(x=>x.toLowerCase()===s)||String(d||'')};
 
 /* ---------- static data ---------- */
-const TYPES=[['youth_padel','Youth padel (U18)'],['youth_football','Youth football (U18)'],['shape_run_f','Shape + running (women)'],['shape_m','Shape (men)'],['rehab','Rehab / pain'],['general','General fitness']];
-const TYPE_TAGS={youth_padel:['youth','padel','speed','plyo','strength','concurrent','maturation','shoulder'],youth_football:['youth','football','speed','plyo','strength','injury','maturation','concurrent'],shape_run_f:['hypertrophy','running','concurrent','fatloss','strength'],shape_m:['hypertrophy','strength','fatloss','concurrent'],rehab:['lbp','shoulder','mobility','pain','strength','hypertrophy'],general:['strength','hypertrophy','concurrent','fatloss']};
+const TYPES=[['youth_padel','Youth padel (U18)'],['youth_football','Youth football (U18)'],['athlete','Athlete 18+ (padel, football)'],['shape_run_f','Shape + running (women)'],['shape_m','Shape (men)'],['rehab','Rehab / pain'],['general','General fitness']];
+const TYPE_TAGS={athlete:['padel','football','speed','plyo','strength','concurrent','shoulder','injury','decel'],youth_padel:['youth','padel','speed','plyo','strength','concurrent','maturation','shoulder'],youth_football:['youth','football','speed','plyo','strength','injury','maturation','concurrent'],shape_run_f:['hypertrophy','running','concurrent','fatloss','strength'],shape_m:['hypertrophy','strength','fatloss','concurrent'],rehab:['lbp','shoulder','mobility','pain','strength','hypertrophy'],general:['strength','hypertrophy','concurrent','fatloss']};
 const PAIN_AREAS=['Low back','Shoulder','Hip','Knee','Ankle','Neck','Wrist / elbow','Other'];
 const AREA_TAGS={'Low back':'lbp','Shoulder':'shoulder','Hip':'mobility'};
 const RED=['Swelling','Numbness / tingling','Night pain','Giving way','Fever / weight loss','Severe or fast-rising pain'];
@@ -1083,6 +1083,7 @@ function fromForm(r){
   let type='general';
   if(age!=null&&age<18&&/padel/.test(low))type='youth_padel';
   else if(age!=null&&age<18&&/(football|soccer)/.test(low))type='youth_football';
+  else if(/(padel|football|soccer|tennis)/.test(low))type='athlete';
   else if(/rehab|pain/.test(low))type='rehab';
   else if(sex==='F'&&/(run|10k|5k|marathon|endurance|shape|fat|recomp|muscle)/.test(low))type='shape_run_f';
   else if(/(muscle|recomp|fat|shape|physique|strength)/.test(low))type='shape_m';
