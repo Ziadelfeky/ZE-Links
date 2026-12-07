@@ -278,7 +278,7 @@ label.f textarea{min-height:76px;resize:vertical}
   </div>
   <div class="card" id="qCard" hidden>
     <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="font-size:19px">Sent to Claude</h3><a class="btn main" href="https://claude.ai/artifact/Le1RZRQKFJwzbRt69Ry3Rs" target="_blank" rel="noopener">Open Builder</a></div>
-    <p class="note" style="margin:6px 0 0">Open the Builder in Claude and tap Build. The program shows up here when it's done.</p>
+    <p class="note" style="margin:6px 0 0">Builds run in the cloud. Tap Start now in the Builder, or they start by itself within 3 hours. The program shows up here when it's done.</p>
     <ul class="steps" id="bQueue"></ul>
   </div>
 </section>
@@ -354,7 +354,7 @@ ul.tight{margin:6px 0;padding-left:20px}
   </div>
   <div class="card">
     <h3 style="font-size:19px;margin-bottom:8px">How programs are built</h3>
-    <label class="f"><select id="kEngine"><option value="claude">In Claude: free, uses your Claude plan</option><option value="api">Inside this app: needs an AI key (paid per program)</option></select></label>
+    <label class="f"><select id="kEngine"><option value="claude">In the cloud on your Claude plan (free)</option><option value="api">Inside this app: needs an AI key (paid per program)</option></select></label>
   </div>
   <div class="card">
     <h3 style="font-size:19px;margin-bottom:8px">Assistant coaches</h3>
@@ -832,7 +832,7 @@ async function sendRequest(c,opt={}){
   const ctx={weeks,n,brief:brief(c),notes:opt.notes??$('#bNotes').value.trim(),equip:equipText(allowed,equipKey,c),ev:evidenceFor(c),phaseMap:opt.phaseMap||null,prev:opt.prev||null};
   const body={type:opt.k?'phase':'build',status:'waiting',created:Date.now(),clientId:c.id,clientName:c.name,coach:c.coach||'',weeks,n,equipKey,allowed,
     allPhases:!opt.k&&n>1&&$('#bAll').checked,k:opt.k||1,pid:opt.pid||null,blockNo:S.programs.filter(p=>p.clientId===c.id).length+1,ctx};
-  try{await S.db.doc('requests/r-'+uid()).set(body);$('#bMsg').innerHTML='<div class="banner ok" style="margin-top:10px">Sent. Open the Builder in Claude and tap Build.</div>';go('build')}
+  try{await S.db.doc('requests/r-'+uid()).set(body);$('#bMsg').innerHTML='<div class="banner ok" style="margin-top:10px">Sent. Open the Builder and tap Start now to build it right away in the cloud, or it starts by itself within 3 hours.</div>';go('build')}
   catch(e){$('#bMsg').innerHTML=`<div class="banner bad" style="margin-top:10px">${esc(e.message||'Not sent.')}</div>`}
 }
 function renderQueue(){
