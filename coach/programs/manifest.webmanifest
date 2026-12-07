@@ -1,0 +1,13 @@
+{
+  "name": "Programs · Ziad Elfeky",
+  "short_name": "Programs",
+  "start_url": "/coach/programs/",
+  "scope": "/coach/programs/",
+  "display": "standalone",
+  "background_color": "#0f0e0c",
+  "theme_color": "#0f0e0c",
+  "icons": [
+    { "src": "/zf-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/zf-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

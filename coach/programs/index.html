@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0e0c">
+<meta name="apple-mobile-web-app-title" content="Programs">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/coach/programs/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/zf-apple-touch.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/zf-favicon-32.png">
+<title>Programs · Ziad Elfeky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a coach's private workbench. Calm, exact, fast on a phone.
+   IDEA: the printed session card on the Kraft clipboard: client file, block card, coach copy.
+   PICTURE: the working tool itself: client list, block builder, session cards.
+   COLOUR and TYPE: Kraft brand. Warm near-black band, gold accent, lime for "ready". Lora titles, Poppins text.
+   LAYOUT: one calm column up to 860px, dark top band with tabs, cards below. */
+:root{color-scheme:dark;
+--bg:light-dark(#f4f0e7,#12110e);--panel:light-dark(#fffdf8,#1b1a16);--ink:light-dark(#17150f,#f1ece1);
+--muted:light-dark(#686253,#a49d8e);--line:light-dark(#e1dacb,#2e2b25);--gold:light-dark(#8a6513,#d8b25a);
+--goldbg:light-dark(#f3e6c4,#3a3020);--lime:light-dark(#466200,#c4e04a);--limebg:light-dark(#e6efc9,#2b331a);
+--red:light-dark(#a4251c,#ff8a7a);--redbg:light-dark(#f7dcd8,#3d1f1b);--band:#14120e;--bandink:#f1ece1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+main a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.top{background:var(--band);color:var(--bandink);padding:calc(12px + env(safe-area-inset-top)) 0 0;position:sticky;top:0;z-index:5}
+.top .row{display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:860px;margin:0 auto;padding-inline:max(4vw,14px)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font-size:24px;color:#f1ece1}
+.zf{font-family:Lora,serif;font-weight:600;color:#14120e;background:#d8b25a;border-radius:8px;padding:2px 7px;font-size:17px;align-self:center}
+.brand span{font-size:13px;color:#a49d8e}
+#status{font-size:13px;color:#a49d8e;text-align:right}
+#status b{color:#c4e04a;font-weight:500}
+.tabs{display:flex;gap:2px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-inline:max(4vw,14px);scrollbar-width:none}
+.tabs a{flex:none;color:#cfc8b8;text-decoration:none;padding:11px 14px;border-radius:10px 10px 0 0;font-size:15px;min-height:44px}
+@media(max-width:600px){.brand h1{font-size:21px}.brand span{display:none}#status{font-size:12px}#status .cnt{display:none}.tabs a{padding:11px 7px;font-size:13.5px}.tabs{padding-inline:6px}}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:500}
+.lockb{background:none;border:1px solid #3a352c;color:#cfc8b8;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.tabs .n{display:inline-block;background:#d8b25a;color:#14120e;border-radius:9px;font-size:12px;padding:0 6px;margin-left:4px}
+</style>
+<header class="top">
+  <div class="row">
+    <div class="brand"><b class="zf">ZF</b><h1>Ziad Elfeky</h1><span>Program System</span></div>
+    <div style="display:flex;align-items:center;gap:10px"><div id="status">Connecting…</div><button id="lockBtn" class="lockb" hidden>Lock</button></div>
+  </div>
+  <nav class="tabs" id="tabs" hidden>
+    <a href="#clients" data-v="clients">Clients</a>
+    <a href="#forms" data-v="forms">Forms<span class="n" id="fmN" hidden></span></a>
+    <a href="#build" data-v="build">Build</a>
+    <a href="#program" data-v="program">Program</a>
+    <a href="#evidence" data-v="evidence">Evidence<span class="n" id="evN" hidden></span></a>
+    <a href="#kit" data-v="kit">Kit</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 80px}
+.view{display:none}.view.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:32px}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
+.btn.main{background:var(--gold);border-color:var(--gold);color:light-dark(#fffdf8,#14120e)}
+.btn.ok{background:var(--lime);border-color:var(--lime);color:light-dark(#fff,#14120e)}
+.btn.warn{color:var(--red);border-color:var(--red)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--goldbg);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--limebg)}.chip.bad{background:var(--redbg);color:var(--red)}
+.empty{text-align:left;padding:22px}
+.empty ol{margin:8px 0 0;padding-left:20px}
+.note{font-size:14px;color:var(--muted)}
+.banner{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;background:var(--goldbg)}
+.banner.bad{background:var(--redbg);color:var(--red)}
+.banner.ok{background:var(--limebg)}
+</style>
+<main>
+<section class="view" id="v-login">
+  <div class="card" style="max-width:420px;margin:30px auto">
+    <h2 style="font-size:26px">Sign in</h2>
+    <p class="sub" style="margin-bottom:14px">Same sign-in as your Coach app.</p>
+    <form id="loginF">
+      <label class="f">Email<input id="lgE" type="email" autocomplete="username" required></label>
+      <label class="f" style="margin-top:8px">Password<input id="lgP" type="password" autocomplete="current-password" required></label>
+      <div id="lgMsg" class="note" style="color:var(--red);min-height:22px;margin-top:6px"></div>
+      <button class="btn main" type="submit" style="width:100%">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<style>
+.fm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.fm h3{font-size:18px;font-family:Poppins,sans-serif;font-weight:600}
+.fm .meta{color:var(--muted);font-size:14px}
+</style>
+<section class="view" id="v-forms">
+  <div class="head"><div><h2>Forms</h2><p class="sub">New Kraft and online applications. Turn one into a client, add your assessment, build.</p></div>
+    <button class="btn" id="fmReload">Refresh</button></div>
+  <div class="ptabs" id="fmFilter"></div>
+  <div id="fmList"><p class="note">Loading…</p></div>
+</section>
+
+<!-- CLIENTS -->
+<style>
+.search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);font-size:16px;margin-bottom:12px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;cursor:pointer}
+.cl h3{font-size:20px}
+.cl .meta{color:var(--muted);font-size:14px}
+.cl .side{text-align:right;font-size:13px;color:var(--muted)}
+.cl .flags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="view" id="v-clients">
+  <div class="head">
+    <div><h2>Clients</h2><p class="sub">Every Kraft client and the block he or she is on.</p></div>
+    <button class="btn main" id="newClient">+ New client</button>
+  </div>
+  <div id="kitBanner"></div>
+  <input class="search" id="q" type="search" placeholder="Search name, sport, coach" aria-label="Search clients">
+  <div id="clientList"></div>
+  <label class="note"><input type="checkbox" id="showArch"> Show archived</label>
+</section>
+
+<!-- CLIENT FORM -->
+<style>
+form fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:var(--panel)}
+legend{font-family:Lora,serif;font-weight:600;font-size:19px;padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.grid .w{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+label.f input,label.f select,label.f textarea,.inl input,.inl select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;color:var(--ink)}
+label.f textarea{min-height:76px;resize:vertical}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:44px;font-size:15px;cursor:pointer}
+.days input{width:18px;height:18px}
+.rows .r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:8px}
+.inl{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.calc{font-size:15px;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--goldbg)}
+.formbar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.rows .r{grid-template-columns:repeat(2,minmax(0,1fr))}.head h2{font-size:28px}}
+</style>
+<section class="view" id="v-client">
+  <div class="head"><div><h2 id="cfTitle">New client</h2><p class="sub">Fill what you know. Missing data becomes an assumption or a week-1 test.</p></div></div>
+  <div id="cfSrc"></div>
+  <form id="cf" autocomplete="off">
+    <fieldset><legend>Basics</legend><div class="grid">
+      <label class="f">Name<input name="name" required></label>
+      <label class="f">Date of birth<input name="dob" type="date"></label>
+      <label class="f">Sex<select name="sex"><option value="M">Male</option><option value="F">Female</option></select></label>
+      <label class="f">Client type<select name="type" id="ctype"></select></label>
+      <label class="f">Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>High-level youth athlete</option></select></label>
+      <label class="f">Training age (years of real gym training)<input name="tAge" type="number" step="0.5" min="0"></label>
+      <label class="f">Sport<input name="sport" placeholder="Padel, football, running…"></label>
+      <label class="f">Position / side<input name="position" placeholder="Right side, winger…"></label>
+      <label class="f">Assistant coach<select name="coach" id="coachSel"></select></label>
+      <label class="f">Package due date<input name="due" type="date"></label>
+    </div></fieldset>
+
+    <fieldset><legend>Goals</legend><div class="grid">
+      <label class="f w">Main goal (client's words)<input name="g1" placeholder="Faster on court and stronger legs"></label>
+      <label class="f w">Other goals (max 2)<input name="g2" placeholder="Shape, first 10K…"></label>
+      <label class="f">Deadline or event<input name="deadline" placeholder="Tournament 15 Feb"></label>
+      <label class="f">Last 3 months of training<input name="last3" placeholder="Padel 4x/week, no gym"></label>
+      <label class="f w">Client's own words (from the form)<textarea name="cnotes" placeholder="Motivation, what worked before, anything else"></textarea></label>
+    </div></fieldset>
+
+    <fieldset><legend>Week</legend>
+      <div class="days" id="daysBox"></div>
+      <div class="grid" style="margin-top:10px">
+        <label class="f">Session length (min, most clients 50 to 70)<input name="sessMin" type="number" min="30" max="120" value="60"></label>
+        <label class="f">Sport practice (hours a week)<input name="sportH" type="number" step="0.5" min="0"></label>
+        <label class="f">Matches a week<input name="matchN" type="number" min="0"></label>
+        <label class="f">Season and competitions<input name="season" placeholder="In season, matches on Fri"></label>
+      </div>
+    </fieldset>
+
+    <fieldset id="growthSet"><legend>Growth (under 18)</legend>
+      <p class="note" style="margin:0 0 8px">Measure every 4 to 12 weeks, morning, no shoes. Sitting height = box sit minus box height.</p>
+      <div class="rows" id="growthRows"></div>
+      <button type="button" class="btn sm" id="addGrowth">+ Add measure</button>
+      <div class="calc" id="matCalc">Add date of birth and a measure to see the growth stage.</div>
+    </fieldset>
+
+    <fieldset><legend>Pain and health</legend>
+      <div class="rows" id="painRows"></div>
+      <button type="button" class="btn sm" id="addPain">+ Add pain area</button>
+      <div class="grid" style="margin-top:10px">
+        <label class="f w">Injury history<textarea name="injuries" placeholder="L ankle sprain 2025, fully back"></textarea></label>
+        <label class="f w">Medical conditions and tools the client has<textarea name="medical" placeholder="None"></textarea></label>
+        <label class="f w">Can't do or doesn't tolerate<input name="avoid" placeholder="Overhead pressing, deep knee flexion…"></label>
+      </div>
+      <div class="days" style="margin-top:10px" id="flagBox"></div>
+    </fieldset>
+
+    <fieldset><legend>Assessment</legend><div class="grid">
+      <label class="f w">Movement and assessment findings<textarea name="findings" placeholder="Knee caves in on L single-leg squat. Hip IR L 20°, R 35°. Ankle knee-to-wall L 6 cm, R 10 cm."></textarea></label>
+      <label class="f w">Baseline numbers you already have<textarea name="numbers" placeholder="Goblet squat 24 kg x 8 @ RPE 8. 10 m sprint 1.92 s."></textarea></label>
+    </div></fieldset>
+
+    <fieldset><legend>Setup and recovery</legend><div class="grid">
+      <label class="f">Equipment<select name="equip"><option value="kraft">Kraft</option><option value="full">Full gym</option><option value="custom">Custom list</option></select></label>
+      <label class="f">Sprint space (m)<input name="space" type="number" min="0" placeholder="From Kit tab"></label>
+      <label class="f w" id="customWrap">Custom equipment (comma list)<input name="customEquip" placeholder="dumbbells, bands, bench"></label>
+      <label class="f">Sleep (hours)<input name="sleep" type="number" step="0.5"></label>
+      <label class="f">Stress 1 to 10<input name="stress" type="number" min="1" max="10"></label>
+      <label class="f w">Food and recovery notes<input name="food" placeholder="Skips breakfast, school till 3 pm"></label>
+    </div></fieldset>
+
+    <div class="formbar">
+      <button class="btn main" type="submit">Save client</button>
+      <button class="btn" type="button" id="cfCancel">Cancel</button>
+      <button class="btn warn" type="button" id="cfArchive" hidden>Archive</button>
+    </div>
+  </form>
+</section>
+
+<!-- BUILD -->
+<style>
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{min-height:58px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-weight:600;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg button small{font-size:11px;font-weight:400;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fffdf8,#14120e)}
+.seg button[aria-pressed=true] small{color:inherit}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg3 button{font-size:15px;min-height:48px}
+.explain{margin:10px 0 0;font-size:15px}
+.steps{list-style:none;padding:0;margin:10px 0 0}
+.steps li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.steps li.done span::before{content:"✓ ";color:var(--lime)}
+.steps li.run span::before{content:"… ";color:var(--gold)}
+.steps li.fail span::before{content:"✕ ";color:var(--red)}
+.brief{font-size:14px;color:var(--muted);white-space:pre-wrap;margin:8px 0 0}
+</style>
+<section class="view" id="v-build">
+  <div class="head"><div><h2>Build a block</h2><p class="sub">Pick the client, the length and the kit. The program follows your method and your evidence.</p></div></div>
+  <div class="card">
+    <label class="f">Client<select id="bClient"></select></label>
+    <div class="brief" id="bBrief"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:10px">Block length</h3>
+    <div class="seg" id="bWeeks"></div>
+    <p class="explain" id="bWeeksTxt"></p>
+    <label class="note" id="allWrap" style="display:block;margin-top:8px"><input type="checkbox" id="bAll"> Write all phases now (skip the retest step between phases)</label>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:10px">Equipment for this block</h3>
+    <div class="seg seg3" id="bEquip"></div>
+    <p class="explain note" id="bEquipTxt"></p>
+  </div>
+  <div class="card">
+    <label class="f">Notes for this block (optional)<textarea id="bNotes" placeholder="Tournament in week 3. Keep legs fresh on Thursday."></textarea></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn main" id="bGo">Build program</button>
+      <button class="btn" id="bStop" hidden>Stop</button>
+    </div>
+    <div id="bMsg"></div>
+    <ul class="steps" id="bSteps"></ul>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<style>
+.ptabs{display:flex;gap:6px;margin:10px 0 12px;overflow-x:auto}
+.ptabs button{flex:none;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--panel);padding:0 14px;cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--goldbg)}
+.day>header h3{font-size:20px}
+.blk{padding:10px 16px;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.blk h4{margin:0 0 6px;font-size:13px;letter-spacing:.02em;color:var(--gold);font-weight:600}
+.it{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:2px 8px;padding:6px 0}
+.it .code{font-weight:600;color:var(--muted)}
+.it .ex{font-weight:500}
+.it .dose{font-size:14px}
+.it .cue{grid-column:2/3;font-size:14px;color:var(--muted)}
+.it .subx{grid-column:2/3;font-size:13px;color:var(--muted)}
+.it .ed{grid-row:1/3;grid-column:3}
+.it.flag{background:var(--redbg);border-radius:8px;padding:6px}
+.after{font-size:13px;color:var(--muted);margin-top:4px}
+.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+td input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);font-size:16px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+ul.tight{margin:6px 0;padding-left:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-program">
+  <div class="head"><div><h2 id="pTitle">Program</h2><p class="sub" id="pSub">Pick a program to see it.</p></div>
+    <select id="pPick" class="search" style="max-width:340px;margin:0" aria-label="Pick a program"></select></div>
+  <div id="pBody"></div>
+</section>
+
+<!-- EVIDENCE -->
+<style>
+.ev h3{font-size:17px;font-family:Poppins,sans-serif;font-weight:600}
+.ev .top2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.ev p{margin:6px 0;font-size:15px}
+.ev .src{font-size:13px;color:var(--muted)}
+.ev a{color:var(--gold);overflow-wrap:anywhere}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+</style>
+<section class="view" id="v-evidence">
+  <div class="head"><div><h2>Evidence</h2><p class="sub">Updated every Friday. New findings wait here. Only "In use" rules go into programs, after you approve them.</p></div></div>
+  <div class="filters ptabs" id="evFilters"></div>
+  <div id="evList"></div>
+</section>
+
+<!-- KIT -->
+<style>
+.eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.eq label{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px;cursor:pointer}
+.eq input{width:18px;height:18px}
+@media(max-width:600px){.eq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-kit">
+  <div class="head"><div><h2>Kit and setup</h2><p class="sub">What Kraft really has. Programs on "Kraft" use only these.</p></div></div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:8px">Kraft equipment</h3>
+    <p class="note" style="margin:0 0 10px">Bodyweight, floor and wall are always allowed. Ball slams are never used at Kraft.</p>
+    <div class="eq" id="kraftEq"></div>
+    <div class="grid" style="margin-top:12px">
+      <label class="f">Sprint space at Kraft (m)<input id="kSpace" type="number" min="0"></label>
+      <label class="f">Outdoor running nearby<select id="kRun"><option value="yes">Yes</option><option value="no">No</option></select></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:8px">Assistant coaches</h3>
+    <p class="note" style="margin:0 0 10px">One name per line. Their name goes on the PDF.</p>
+    <label class="f"><textarea id="kCoaches" placeholder="Coach name"></textarea></label>
+  </div>
+  <div class="acts"><button class="btn main" id="kSave">Save kit</button><button class="btn" id="kBackup">Backup (.json)</button></div>
+  <div id="kMsg"></div>
+  <div class="card note">
+    <b>Full gym</b> includes everything: machines, cables, sled, treadmill, bike and more.<br>
+    <b>Privacy:</b> client data is saved in your own Supabase, locked to your account only. Get a parent's OK before saving data of a client under 18.
+  </div>
+</section>
+</main>
+
+<!-- dialog -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,9,7,.55);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:10px}
+.ov.on{display:flex}
+.dlg{background:var(--panel);border-radius:16px;max-width:560px;width:100%;padding:16px;max-height:88vh;overflow:auto}
+.dlg h3{font-size:20px;margin-bottom:10px}
+@media(min-width:700px){.ov{align-items:center}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const pDate=s=>{if(!s)return null;const[y,m,d]=String(s).split('-').map(Number);return y?new Date(y,(m||1)-1,d||1):null};
+const fmtD=s=>{const d=pDate(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''};
+const ageAt=(dob,at)=>{const d=pDate(dob);if(!d)return null;return ((at||new Date())-d)/(365.25*864e5)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+const DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+const normDay=d=>{const s=String(d||'').trim().slice(0,3).toLowerCase();return DAYS.find(x=>x.toLowerCase()===s)||String(d||'')};
+
+/* ---------- static data ---------- */
+const TYPES=[['youth_padel','Youth padel (U18)'],['youth_football','Youth football (U18)'],['shape_run_f','Shape + running (women)'],['shape_m','Shape (men)'],['rehab','Rehab / pain'],['general','General fitness']];
+const TYPE_TAGS={youth_padel:['youth','padel','speed','plyo','strength','concurrent','maturation','shoulder'],youth_football:['youth','football','speed','plyo','strength','injury','maturation','concurrent'],shape_run_f:['hypertrophy','running','concurrent','fatloss','strength'],shape_m:['hypertrophy','strength','fatloss','concurrent'],rehab:['lbp','shoulder','mobility','pain','strength','hypertrophy'],general:['strength','hypertrophy','concurrent','fatloss']};
+const PAIN_AREAS=['Low back','Shoulder','Hip','Knee','Ankle','Neck','Wrist / elbow','Other'];
+const AREA_TAGS={'Low back':'lbp','Shoulder':'shoulder','Hip':'mobility'};
+const RED=['Swelling','Numbness / tingling','Night pain','Giving way','Fever / weight loss','Severe or fast-rising pain'];
+
+const EQUIP=[['dumbbells','Dumbbells'],['barbell','Barbell + plates'],['rack','Squat rack'],['bench','Bench'],['pullup','Pull-up bar'],['dips','Dip bars'],['medball','Med balls'],['rower','Rowing erg'],['kettlebells','Kettlebells'],['bands','Long bands'],['miniband','Mini bands'],['box','Plyo box / step'],['cones','Cones'],['hurdles','Mini hurdles'],['ladder','Agility ladder'],['mats','Mats'],['foamroller','Foam roller'],['landmine','Landmine'],['trx','TRX / rings'],['sliders','Sliders'],['ezbar','EZ bar'],['trapbar','Trap bar'],['ssb','Safety bar'],['cable','Cable machine'],['machines','Machines (leg press, pulldown…)'],['smith','Smith machine'],['treadmill','Treadmill'],['bike','Bike / air bike'],['skierg','SkiErg'],['sled','Sled'],['ghd','GHD'],['swissball','Swiss ball'],['battlerope','Battle rope'],['sandbag','Sandbag'],['vest','Weight vest'],['hrstrap','HR chest strap']];
+const ELABEL=Object.fromEntries(EQUIP);
+const KRAFT_CONFIRMED=['dumbbells','barbell','pullup','dips','medball','rower'];
+const GUARDS=[
+ {need:['barbell'],kw:/\b(barbell|bb)\b/},
+ {need:['barbell'],kw:/\b(back squat|front squat|zercher|good morning|power clean|hang clean|snatch|push press|thruster)\b/,unless:/\b(db|dumbbells?|kb|kettlebells?|landmine|sandbag|med ?ball|goblet)\b/},
+ {need:['rack'],kw:/\b(back squat|front squat|rack|pin press)\b/,unless:/\b(db|dumbbells?|kb|kettlebells?|goblet)\b/},
+ {need:['bench','box'],kw:/\b(bench|step[- ]?ups?|bulgarian|rear[- ]foot elevated|rfe|seated|box squat)\b/},
+ {need:['box'],kw:/\b(box jumps?|depth jumps?|drop jumps?)\b/},
+ {need:['kettlebells'],kw:/\b(kettlebells?|kb)\b/},
+ {need:['bands','miniband'],kw:/\b(bands?|banded)\b/},
+ {need:['miniband'],kw:/\bmini[- ]?bands?\b/},
+ {need:['cones'],kw:/\bcones?\b/},
+ {need:['hurdles'],kw:/\bhurdles?\b/},
+ {need:['ladder'],kw:/\bladder\b/},
+ {need:['foamroller'],kw:/\bfoam roll(er|ing)?\b/},
+ {need:['landmine'],kw:/\blandmine\b/},
+ {need:['trx'],kw:/\b(trx|suspension|ring rows?|rings)\b/},
+ {need:['sliders'],kw:/\bsliders?\b/},
+ {need:['ezbar'],kw:/\bez[- ]?bar\b/},
+ {need:['trapbar'],kw:/\b(trap bar|hex bar)\b/},
+ {need:['ssb'],kw:/\b(safety (squat )?bar|ssb)\b/},
+ {need:['cable'],kw:/\b(cable|pulley)\b/},
+ {need:['machines'],kw:/\b(machine|leg press|leg extensions?|leg curls?|lat pull ?downs?|pulldowns?|pec deck|chest press|hip abduction|adductor)\b/,unless:/\b(rowing machine|row machine)\b/},
+ {need:['smith'],kw:/\bsmith\b/},
+ {need:['treadmill'],kw:/\btreadmill\b/},
+ {need:['bike'],kw:/\b(bike|cycling|assault|air ?bike|echo)\b/},
+ {need:['skierg'],kw:/\bski ?erg\b/},
+ {need:['sled'],kw:/\b(sled|prowler)\b/},
+ {need:['ghd'],kw:/\b(ghd|glute[- ]ham)\b/},
+ {need:['swissball'],kw:/\b(swiss ball|stability ball|physio ball|bosu)\b/},
+ {need:['battlerope'],kw:/\bbattle ropes?\b/},
+ {need:['sandbag'],kw:/\bsandbag\b/},
+ {need:['vest'],kw:/\b(weight(ed)? vest)\b/},
+ {need:['rower'],kw:/\b(row erg|rowing erg|rower|rowing machine|row machine|erg row)\b/},
+ {need:['medball'],kw:/\b(med ?ball|medicine ball)\b/},
+ {need:['pullup'],kw:/\b(pull[- ]?ups?|chin[- ]?ups?|hanging|dead hang)\b/},
+ {need:['dips'],kw:/\bdips?\b/},
+ {need:['dumbbells'],kw:/\b(db|dumbbells?)\b/},
+ {need:['__never'],kw:/\b(ball slams?|slam ?balls?)\b/,kraft:true}
+];
+
+
+
+/* ---------- config ---------- */
+const SUPABASE_URL='https://gndbfxwjcumkftbultkt.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZGJmeHdqY3Vta2Z0YnVsdGt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIwMzc5NTAsImV4cCI6MjA5NzYxMzk1MH0.LLk6yk3kgyH5INPE60hU1tyAaKNCWF6Sdkoywg3kRjo';
+const FN_URL=SUPABASE_URL+'/functions/v1/ze-program';
+
+/* ---------- state ---------- */
+const S={db:null,sb:null,session:null,owner:false,forms:[],fmFilter:'all',clients:[],programs:[],evidence:[],settings:null,loaded:{c:false,p:false,e:false,s:false},
+ view:'clients',editId:null,bWeeks:4,bEquip:'kraft',progId:null,phases:[],phaseUnsub:null,ptab:'sessions',phaseIdx:1,ctl:null,busy:false,evFilter:'NEW'};
+
+/* ---------- status + routing ---------- */
+const setStatus=h=>{$('#status').innerHTML=h};
+function go(v){if(location.hash!=='#'+v)location.hash=v;else show(v)}
+function show(v){
+  if(!S.owner){showLogin();return}
+  const views=['clients','client','forms','build','program','evidence','kit'];
+  if(!views.includes(v))v='clients';
+  S.view=v;
+  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='client'&&a.dataset.v==='clients')));
+  if(v==='clients')renderClients();
+  if(v==='build')renderBuild();
+  if(v==='program')renderProgram();
+  if(v==='evidence')renderEvidence();
+  if(v==='kit')renderKit();
+  if(v==='forms')renderForms();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- dialog ---------- */
+function dialog(html,onReady){const ov=$('#ov');$('#dlg').innerHTML=html;ov.classList.add('on');onReady&&onReady($('#dlg'));}
+function closeDlg(){$('#ov').classList.remove('on');$('#dlg').innerHTML=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeDlg()});
+function confirmDlg(msg,yes,label='Yes'){dialog(`<h3>${esc(msg)}</h3><div class="acts"><button class="btn warn" id="dY">${esc(label)}</button><button class="btn" id="dN">Cancel</button></div>`,d=>{$('#dY',d).onclick=()=>{closeDlg();yes()};$('#dN',d).onclick=closeDlg})}
+
+/* ---------- settings helpers ---------- */
+const kit=()=>S.settings||{kraftEquip:KRAFT_CONFIRMED,confirmed:false,space:null,run:'yes',coaches:[]};
+function allowedFor(key,client){
+  if(key==='full')return EQUIP.map(e=>e[0]);
+  if(key==='custom'){const t=(client&&client.customEquip||'').toLowerCase();const ids=new Set(EQUIP.filter(([id,l])=>t.includes(id)||t.includes(l.toLowerCase().split(' ')[0].replace(/s$/,''))).map(e=>e[0]));
+    if(/home gym/.test(t))['dumbbells','bench','bands'].forEach(i=>ids.add(i));if(/resistance band/.test(t))ids.add('bands');if(/full gym/.test(t))return EQUIP.map(e=>e[0]);return [...ids]}
+  return kit().kraftEquip||KRAFT_CONFIRMED;
+}
+
+/* ---------- maturity ---------- */
+function maturity(c){
+  const age=ageAt(c.dob);if(age==null||age>=18.5)return null;
+  const g=(c.growth||[]).filter(m=>m.date&&+m.h>0).sort((a,b)=>a.date<b.date?-1:1);
+  const out={age};const last=g[g.length-1];if(!last)return out;
+  const a=ageAt(c.dob,pDate(last.date));let off=null;
+  if(c.sex==='F')off=-7.709133+0.0042232*(a*+last.h);
+  else if(+last.sh>0)off=-8.128741+0.0070346*(a*+last.sh);
+  if(off!=null){out.off=off;out.band=off<-1?'Before the growth spurt (pre-PHV)':off<=1?'Around the growth spurt (circa-PHV)':'After the growth spurt (post-PHV)';out.aphv=a-off}
+  const ref=[...g].reverse().find(m=>(pDate(last.date)-pDate(m.date))/(365.25*864e5)>=0.2);
+  if(ref){const yrs=(pDate(last.date)-pDate(ref.date))/(365.25*864e5);out.rate=(+last.h-+ref.h)/yrs;out.fast=out.rate>=7}
+  out.last=last;return out;
+}
+function matText(m){
+  if(!m)return'';
+  const p=[`Age ${m.age.toFixed(1)}`];
+  if(m.off!=null)p.push(`maturity offset ${m.off>=0?'+':''}${m.off.toFixed(1)} y → ${m.band}`);
+  else p.push('growth stage unknown (add height and, for boys, sitting height)');
+  if(m.rate!=null)p.push(`growth ${m.rate.toFixed(1)} cm/year${m.fast?' → GROWING FAST':''}`);
+  return p.join(' · ');
+}
+
+/* ---------- client brief (for prompt + build screen) ---------- */
+function brief(c,{forPrompt=false}={}){
+  const age=ageAt(c.dob);const m=maturity(c);const T=Object.fromEntries(TYPES);
+  const L=[];
+  L.push(`Name: ${c.name||'-'} | Sex: ${c.sex==='F'?'female':'male'} | Age: ${age!=null?age.toFixed(1):'unknown'} | Type: ${T[c.type]||c.type||'-'} | Level: ${c.level||'-'} | Training age: ${c.tAge!==''&&c.tAge!=null?c.tAge+' y':'unknown'}`);
+  if(c.sport||c.position)L.push(`Sport: ${c.sport||'-'}${c.position?' | Position: '+c.position:''}`);
+  L.push(`Main goal: ${c.g1||'-'}${c.g2?' | Other goals: '+c.g2:''}${c.deadline?' | Deadline: '+c.deadline:''}`);
+  if(c.last3)L.push(`Last 3 months: ${c.last3}`);
+  if(c.cnotes)L.push(`Client's own words: ${c.cnotes}`);
+  L.push(`Training days: ${(c.days||[]).join(', ')||'unknown'} | Session length: ${c.sessMin||60} min`);
+  if(c.sportH||c.matches||c.season)L.push(`Sport load: ${c.sportH||0} h/week practice, ${c.matches||0} matches/week${c.season?' | '+c.season:''}`);
+  if(m)L.push(`Growth: ${matText(m)}${m.last?` (last: ${m.last.h} cm, sitting ${m.last.sh||'-'} cm, ${m.last.w||'-'} kg on ${m.last.date})`:''}`);
+  const pains=(c.pain||[]).filter(p=>p.area);
+  L.push(pains.length?'Pain: '+pains.map(p=>`${p.area} ${p.score||'?'}/10${p.task?' on '+p.task:''}${p.settle?', settles in '+p.settle:''}`).join('; '):'Pain: none reported');
+  if(c.injuries)L.push(`Injury history: ${c.injuries}`);
+  if(c.medical)L.push(`Medical: ${c.medical}`);
+  if(c.avoid)L.push(`Can't do / doesn't tolerate: ${c.avoid}`);
+  L.push(`Red flags: ${(c.red||[]).length?c.red.join(', '):'none ticked'}`);
+  if(c.findings)L.push(`Assessment findings: ${c.findings}`);
+  if(c.numbers)L.push(`Baseline numbers: ${c.numbers}`);
+  if(c.sleep||c.stress||c.food)L.push(`Recovery: sleep ${c.sleep||'?'} h, stress ${c.stress||'?'}/10${c.food?' | '+c.food:''}`);
+  return L.join('\n');
+}
+
+/* ---------- prompts ---------- */
+function equipText(ids,key,client){
+  const s=new Set(ids);const no=EQUIP.filter(([id])=>!s.has(id)).map(e=>e[1]);
+  const space=(client&&+client.space)||(key==='kraft'?+kit().space:0)||0;
+  const run=key==='kraft'?kit().run!=='no':true;
+  return `EQUIPMENT (${key==='kraft'?'Kraft Fitness':key==='full'?'fully equipped gym':'client custom list'})
+Use ONLY: ${ids.map(i=>ELABEL[i]).join(', ')}. Bodyweight, floor and wall are always OK.
+NOT AVAILABLE, never use, not even as a sub: ${no.join(', ')||'nothing'}.
+Sprint space: ${space?space+' m (longest sprint = space minus 5 m to slow down)':'unknown, keep sprints to 10 m and flag it'}. Outdoor running: ${run?'yes':'no'}.${key==='kraft'?'\nAt Kraft: no ball slams, ever.':''}`;
+}
+function evidenceFor(c){
+  const tags=new Set(TYPE_TAGS[c.type]||TYPE_TAGS.general);
+  (c.pain||[]).forEach(p=>{if(AREA_TAGS[p.area])tags.add(AREA_TAGS[p.area]);tags.add('pain')});
+  const live=S.evidence.filter(e=>e.status==='IN USE'||e.status==='WATCH');
+  let pick=live.filter(e=>(e.tags||[]).some(t=>tags.has(t)));
+  if(pick.length<6)pick=live;
+  return pick.map(e=>`${e.id} [${e.status}, ${e.strength}] ${e.rule}`).join('\n')||'(no evidence entries loaded: use the method only and say so in flags)';
+}
+/* ---------- equipment guard ---------- */
+function guardItem(it,allowed,kraft){
+  const txt=(' '+(it.ex||'')+' | '+(it.sub||'')+' ').toLowerCase();
+  const miss=[];
+  for(const g of GUARDS){
+    if(g.kraft){if(kraft&&g.kw.test(txt))miss.push('Ball slams (never at Kraft)');continue}
+    if(!g.kw.test(txt))continue;
+    if(g.unless&&g.unless.test(txt))continue;
+    if(g.need.some(n=>allowed.has(n)))continue;
+    miss.push(g.need.map(n=>ELABEL[n]).join(' or '));
+  }
+  return [...new Set(miss)];
+}
+function guardSessions(sessions,allowedIds,kraft){
+  const a=new Set(allowedIds);let n=0;
+  (sessions||[]).forEach(s=>(s.blocks||[]).forEach(b=>(b.items||[]).forEach(it=>{const m=guardItem(it,a,kraft);if(m.length){it.flag='Needs: '+m.join(', ');n++}else delete it.flag})));
+  return n;
+}
+
+/* ---------- Claude calls ---------- */
+const errCopy=e=>({no_key:'The AI key is not set in Supabase yet.',not_allowed:'This account has no access.',signed_out:'Sign in again.',rate_limited:'Too many requests or the AI budget ran out. Try again later.',invalid_json:'The answer could not be read. Try again.',upstream:'The AI did not answer. Try again.',bad_request:'Request problem. Try again.',forbidden:'Open the app from ziadelfeky.com.',network:'No connection. Check the internet and try again.'}[e&&e.code]||'Something went wrong. Try again.');
+async function ask(task,ctx,onTick){
+  const {data}=await S.sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;
+  if(!tok)throw{code:'signed_out'};
+  const t0=Date.now();const iv=setInterval(()=>onTick&&onTick(Math.round((Date.now()-t0)/1000)),1000);
+  try{
+    let r;try{r=await fetch(FN_URL,{method:'POST',headers:{'content-type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({task,ctx}),signal:S.ctl.signal})}
+    catch(e){throw e&&e.name==='AbortError'?{code:'cancelled'}:{code:'network'}}
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw{code:j.error||'upstream',message:j.detail||''};
+    return j.data;
+  }finally{clearInterval(iv)}
+}
+
+/* ---------- private document store (Supabase, owner only) ---------- */
+function makeDb(sb){
+  const subs=[];const parentOf=p=>p.split('/').slice(0,-1).join('/');const idOf=p=>p.split('/').pop();
+  const snap=(p,row)=>({id:idOf(p),exists:!!row,data:()=>row?clone(row.data):undefined,metadata:{fromCache:false,hasPendingWrites:false}});
+  const listRows=async col=>{const {data,error}=await sb.from('ze_docs').select('path,data').eq('parent',col);if(error)throw error;return data||[]};
+  const getRow=async p=>{const {data,error}=await sb.from('ze_docs').select('path,data').eq('path',p).maybeSingle();if(error)throw error;return data};
+  async function emit(x){try{if(x.kind==='col'){const rows=(await listRows(x.path)).sort((a,b)=>a.path<b.path?-1:1);const docs=rows.map(r=>snap(r.path,r));x.cb({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})}else x.cb(snap(x.path,await getRow(x.path)))}catch(e){x.err&&x.err(e)}}
+  const touched=p=>subs.forEach(x=>{if((x.kind==='doc'&&x.path===p)||(x.kind==='col'&&x.path===parentOf(p)))emit(x)});
+  const sub=(kind,path,cb,err)=>{const x={kind,path,cb,err};subs.push(x);emit(x);return()=>{const i=subs.indexOf(x);if(i>=0)subs.splice(i,1)}};
+  const now=()=>new Date().toISOString();
+  const doc=p=>({id:idOf(p),path:p,
+    get:async()=>snap(p,await getRow(p)),
+    set:async d=>{const {error}=await sb.from('ze_docs').upsert({path:p,parent:parentOf(p),data:d,updated_at:now()});if(error)throw error;touched(p)},
+    update:async d=>{const row=await getRow(p);if(!row)throw{code:'invalid_argument',message:'missing document'};const {error}=await sb.from('ze_docs').update({data:{...row.data,...d},updated_at:now()}).eq('path',p);if(error)throw error;touched(p)},
+    delete:async()=>{const {error}=await sb.from('ze_docs').delete().eq('path',p);if(error)throw error;touched(p)},
+    onSnapshot:(cb,err)=>sub('doc',p,cb,err),
+    collection:c=>col(p+'/'+c)});
+  const col=p=>({path:p,doc:id=>doc(p+'/'+(id||uid())),
+    get:async()=>{const docs=(await listRows(p)).map(r=>snap(r.path,r));return{docs,size:docs.length,empty:!docs.length}},
+    onSnapshot:(cb,err)=>sub('col',p,cb,err)});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')subs.forEach(emit)});
+  return {doc,collection:col};
+}
+
+/* ---------- files: share on phone, download on computer ---------- */
+async function saveFile(name,blob){
+  const file=new File([blob],name,{type:blob.type||'application/octet-stream'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:name});return 'shared'}
+    catch(e){if(e&&e.name==='AbortError')return 'cancelled';if(e&&e.name==='NotAllowedError'){S.pending=file;return 'needtap'}}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);return 'saved';
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  if(!window.supabase){setStatus('Offline');show('login');$('#lgMsg').textContent='Could not load. Check the internet.';return}
+  S.sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data}=await S.sb.auth.getSession();
+  if(!data||!data.session){showLogin();return}
+  start(data.session);
+}
+function showLogin(){$('#tabs').hidden=true;$('#lockBtn').hidden=true;setStatus('');['clients','client','forms','build','program','evidence','kit'].forEach(x=>$('#v-'+x).classList.remove('on'));$('#v-login').classList.add('on')}
+$('#loginF').addEventListener('submit',async e=>{e.preventDefault();$('#lgMsg').textContent='';const b=$('#loginF button');b.disabled=true;b.textContent='Signing in…';
+  const r=await S.sb.auth.signInWithPassword({email:$('#lgE').value.trim(),password:$('#lgP').value});b.disabled=false;b.textContent='Sign in';
+  if(r.error||!r.data.session){$('#lgMsg').textContent='Sign-in failed. Check email and password.';return}
+  $('#lgP').value='';start(r.data.session)});
+$('#lockBtn').onclick=async()=>{await S.sb.auth.signOut();location.reload()};
+async function start(session){
+  S.session=session;$('#v-login').classList.remove('on');
+  setStatus('Checking access…');
+  const own=await S.sb.rpc('ze_is_owner');
+  if(own.error){setStatus('Setup not finished');$('#tabs').hidden=true;$('#v-login').classList.add('on');$('#lgMsg').textContent='The private database is not set up yet.';return}
+  if(own.data!==true){setStatus('No access');await S.sb.auth.signOut();showLogin();$('#lgMsg').textContent='This account has no access to Programs.';return}
+  S.owner=true;$('#tabs').hidden=false;$('#lockBtn').hidden=false;
+  const db=makeDb(S.sb);S.db=db;
+  setStatus('Loading…');
+  const fail=e=>{setStatus('Data error');console.warn(e)};
+  db.collection('clients').onSnapshot(s=>{S.clients=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.c=true;setStatus(`<b>● Live</b><span class="cnt"> · ${S.clients.filter(x=>!x.archived).length} clients</span>`);renderAll()},fail);
+  db.collection('programs').onSnapshot(s=>{S.programs=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.p=true;renderAll()},fail);
+  db.collection('evidence').onSnapshot(s=>{S.evidence=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.e=true;renderAll()},fail);
+  db.doc('settings/main').onSnapshot(s=>{S.settings=s.exists?s.data():null;S.loaded.s=true;renderAll()},fail);
+  loadForms();
+  show(location.hash.slice(1)||'clients');
+}
+function renderAll(){
+  const n=S.evidence.filter(e=>e.status==='NEW').length;const b=$('#evN');b.hidden=!n;b.textContent=n;
+  if(S.busy)return;
+  if(S.view==='clients')renderClients();
+  else if(S.view==='build')renderBuild();
+  else if(S.view==='program')renderProgram();
+  else if(S.view==='evidence')renderEvidence();
+  else if(S.view==='forms')renderForms();
+}
+
+/* ---------- CLIENTS ---------- */
+function daysLeft(d){const x=pDate(d);if(!x)return null;const t=pDate(today());return Math.round((x-t)/864e5)}
+function clientFlags(c){
+  const f=[];const progs=S.programs.filter(p=>p.clientId===c.id).sort((a,b)=>b.created-a.created);
+  const dl=daysLeft(c.due);
+  if(dl!=null&&dl<=7)f.push(dl<0?['bad','Package ended']:['', `Renewal in ${dl} d`]);
+  if((c.red||[]).length)f.push(['bad','Red flag: refer first']);
+  const m=maturity(c);if(m&&m.fast)f.push(['bad','Growing fast']);
+  if(m&&m.band&&m.band.includes('circa'))f.push(['','Growth spurt']);
+  if(m&&!m.last)f.push(['','No growth measure']);
+  if(!progs.length)f.push(['','No program yet']);
+  else{const p=progs[0];f.push([p.status==='approved'?'ok':'',`Block ${p.blockNo||1}: ${p.status==='approved'?'approved':'draft'}`]);
+    if(p.start){const wk=Math.floor((pDate(today())-pDate(p.start))/864e5/7)+1;if(wk>=4&&wk<=5)f.push(['','Retest week']);}}
+  return f;
+}
+function renderClients(){
+  const k=kit();
+  $('#kitBanner').innerHTML=S.db&&!k.confirmed?`<div class="banner">First, open <a href="#kit">Kit</a> and tick what Kraft has. Until then, Kraft programs use only: ${KRAFT_CONFIRMED.map(i=>ELABEL[i]).join(', ')}.</div>`:'';
+  const q=$('#q').value.trim().toLowerCase();const arch=$('#showArch').checked;
+  const list=S.clients.filter(c=>arch||!c.archived).filter(c=>!q||[c.name,c.sport,c.coach,c.type].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const T=Object.fromEntries(TYPES);
+  if(!S.clients.length){
+    $('#clientList').innerHTML=`<div class="card empty"><h3 style="font-size:20px">Start here</h3><ol><li>Tick Kraft's equipment in <a href="#kit">Kit</a>.</li><li>Add a client with <b>+ New client</b>.</li><li>Open <a href="#build">Build</a>, pick 1, 2, 4, 8 or 12 weeks, and build.</li><li>Check it in <a href="#program">Program</a>, then send the PDF to your assistant.</li></ol></div>`;return}
+  $('#clientList').innerHTML=list.map(c=>{const age=ageAt(c.dob);return`<div class="card cl" data-id="${esc(c.id)}" tabindex="0" role="button">
+    <div><h3>${esc(c.name)}${c.archived?' <span class="chip">archived</span>':''}</h3><div class="meta">${esc(T[c.type]||'')}${age!=null?' · '+Math.floor(age)+' y':''}${c.sport?' · '+esc(c.sport):''}</div></div>
+    <div class="side">${c.coach?esc(c.coach)+'<br>':''}${(c.days||[]).map(esc).join(' ')}</div>
+    <div class="flags">${clientFlags(c).map(([k,t])=>`<span class="chip ${k}">${esc(t)}</span>`).join('')}</div></div>`}).join('')||'<p class="note">No match.</p>';
+}
+$('#clientList').addEventListener('click',e=>{const el=e.target.closest('.cl');if(el)openClient(el.dataset.id)});
+$('#clientList').addEventListener('keydown',e=>{if(e.key==='Enter'){const el=e.target.closest('.cl');if(el)openClient(el.dataset.id)}});
+$('#q').addEventListener('input',renderClients);$('#showArch').addEventListener('change',renderClients);
+$('#newClient').onclick=()=>openClient(null);
+
+/* ---------- CLIENT FORM ---------- */
+$('#ctype').innerHTML=TYPES.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+$('#daysBox').innerHTML=DAYS.map(d=>`<label><input type="checkbox" name="days" value="${d}">${d}</label>`).join('');
+$('#flagBox').innerHTML='<span class="note" style="width:100%">Red flags now (any = refer to a doctor first):</span>'+RED.map(r=>`<label><input type="checkbox" name="red" value="${esc(r)}">${esc(r)}</label>`).join('');
+const painRow=(p={})=>`<div class="r"><label class="inl">Area<select name="pArea">${PAIN_AREAS.map(a=>`<option${a===p.area?' selected':''}>${a}</option>`).join('')}</select></label><label class="inl">Pain 0-10<input name="pScore" type="number" min="0" max="10" value="${esc(p.score??'')}"></label><label class="inl">On which task<input name="pTask" value="${esc(p.task||'')}" placeholder="10 BW squats"></label><label class="inl">Settles in<input name="pSettle" value="${esc(p.settle||'')}" placeholder="2 h"></label><button type="button" class="btn sm" data-del aria-label="Remove">✕</button></div>`;
+const growRow=(g={})=>`<div class="r"><label class="inl">Date<input name="gDate" type="date" value="${esc(g.date||today())}"></label><label class="inl">Height cm<input name="gH" type="number" step="0.1" value="${esc(g.h||'')}"></label><label class="inl">Sitting cm<input name="gSH" type="number" step="0.1" value="${esc(g.sh||'')}"></label><label class="inl">Weight kg<input name="gW" type="number" step="0.1" value="${esc(g.w||'')}"></label><button type="button" class="btn sm" data-del aria-label="Remove">✕</button></div>`;
+$('#addPain').onclick=()=>$('#painRows').insertAdjacentHTML('beforeend',painRow());
+$('#addGrowth').onclick=()=>{$('#growthRows').insertAdjacentHTML('beforeend',growRow());updMat()};
+$('#cf').addEventListener('click',e=>{if(e.target.matches('[data-del]')){e.target.closest('.r').remove();updMat()}});
+$('#cf').addEventListener('input',e=>{if(/^(g|dob|sex)/.test(e.target.name||''))updMat();if(e.target.name==='equip')$('#customWrap').style.display=e.target.value==='custom'?'':'none'});
+function readForm(){
+  const f=$('#cf');const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+  const c={name:v('name'),dob:v('dob'),sex:v('sex'),type:v('type'),level:v('level'),tAge:v('tAge'),sport:v('sport'),position:v('position'),coach:v('coach'),due:v('due'),g1:v('g1'),g2:v('g2'),deadline:v('deadline'),last3:v('last3'),cnotes:v('cnotes'),sessMin:+v('sessMin')||60,sportH:v('sportH'),matches:v('matchN'),season:v('season'),injuries:v('injuries'),medical:v('medical'),avoid:v('avoid'),findings:v('findings'),numbers:v('numbers'),equip:v('equip'),space:v('space'),customEquip:v('customEquip'),sleep:v('sleep'),stress:v('stress'),food:v('food')};
+  c.days=$$('input[name=days]:checked',f).map(i=>i.value);
+  c.red=$$('input[name=red]:checked',f).map(i=>i.value);
+  c.pain=$$('#painRows .r').map(r=>({area:$('[name=pArea]',r).value,score:$('[name=pScore]',r).value,task:$('[name=pTask]',r).value.trim(),settle:$('[name=pSettle]',r).value.trim()}));
+  c.growth=$$('#growthRows .r').map(r=>({date:$('[name=gDate]',r).value,h:$('[name=gH]',r).value,sh:$('[name=gSH]',r).value,w:$('[name=gW]',r).value})).filter(g=>g.h);
+  return c;
+}
+function updMat(){const c=readForm();const m=maturity(c);$('#growthSet').style.display=(ageAt(c.dob)==null||ageAt(c.dob)<18.5)?'':'none';$('#matCalc').textContent=m?(matText(m)+(m.off!=null?' · estimate ±1 year, least accurate in early or late developers. Height every 3 months is the better guide.':'')):'Add date of birth and a measure to see the growth stage.'}
+function openClient(id,prefill){
+  S.editId=id;S.prefillSrc=prefill?prefill.source:null;const c=id?S.clients.find(x=>x.id===id)||{}:(prefill||{});
+  const src=c.source;$('#cfSrc').innerHTML=src?`<div class="banner">From the ${src.table==='kraft_gym_intake'?'Kraft':'online'} form, sent ${esc(fmtD(String(src.at||'').slice(0,10)))}. ${id?'':'Check it, add your assessment and pain areas, then save.'}</div>`:'';
+  const f=$('#cf');f.reset();
+  $('#coachSel').innerHTML='<option value="">-</option>'+(kit().coaches||[]).map(n=>`<option>${esc(n)}</option>`).join('');
+  $('#cfTitle').textContent=id?c.name:'New client';
+  ['name','dob','sex','type','level','tAge','sport','position','coach','due','g1','g2','deadline','last3','cnotes','sessMin','sportH','matchN','season','injuries','medical','avoid','findings','numbers','equip','space','customEquip','sleep','stress','food'].forEach(n=>{const key=n==='matchN'?'matches':n;if(c[key]!=null&&f.elements[n]){if(n==='coach'&&c.coach&&!(kit().coaches||[]).includes(c.coach))$('#coachSel').insertAdjacentHTML('beforeend',`<option>${esc(c.coach)}</option>`);f.elements[n].value=c[key]}});
+  $$('input[name=days]',f).forEach(i=>i.checked=(c.days||[]).includes(i.value));
+  $$('input[name=red]',f).forEach(i=>i.checked=(c.red||[]).includes(i.value));
+  $('#painRows').innerHTML=(c.pain||[]).map(painRow).join('');
+  $('#growthRows').innerHTML=(c.growth||[]).map(growRow).join('');
+  $('#customWrap').style.display=(c.equip==='custom')?'':'none';
+  $('#cfArchive').hidden=!id;$('#cfArchive').textContent=c.archived?'Restore':'Archive';
+  updMat();go('client');
+}
+$('#cfCancel').onclick=()=>go('clients');
+$('#cf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!S.db){dialog('<h3>Not saved</h3><p>The client store isn\'t reachable here.</p><button class="btn" id="dN">OK</button>',d=>$('#dN',d).onclick=closeDlg);return}
+  const c=readForm();if(!c.name)return;
+  const id=S.editId||('c-'+uid());const old=S.editId?S.clients.find(x=>x.id===S.editId):null;
+  const body={...(old?clone(old):{}),...c,updated:Date.now()};delete body.id;if(!old){body.created=Date.now();if(S.prefillSrc)body.source=S.prefillSrc}
+  try{await S.db.doc('clients/'+id).set(body);S.editId=id;S.bClient=id;go('clients')}catch(err){dialog(`<h3>Not saved</h3><p>${esc(err.message||err.code)}</p><button class="btn" id="dN">OK</button>`,d=>$('#dN',d).onclick=closeDlg)}
+});
+$('#cfArchive').onclick=()=>{const c=S.clients.find(x=>x.id===S.editId);if(!c)return;confirmDlg(c.archived?'Restore this client?':'Archive this client? Data is kept.',async()=>{await S.db.doc('clients/'+c.id).update({archived:!c.archived});go('clients')},c.archived?'Restore':'Archive')};
+
+/* ---------- BUILD ---------- */
+const WEEK_TXT={1:'One standalone week. Use it for a holiday, a tournament week or a first week. No retest.',2:'Two weeks: tests + learning, then build. Retest at the start of the next block.',4:'Best default. Week 1 tests, weeks 2-3 build, week 4 retest + deload. The numbers decide the next block.',8:'Two 4-week phases. Phase 1 now, phase 2 after the week-4 retest so the results shape it.',12:'Three 4-week phases. Phase 1 now, each next phase after its retest.'};
+function renderBuild(){
+  const cs=S.clients.filter(c=>!c.archived).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const sel=$('#bClient');const cur=S.bClient||sel.value;
+  sel.innerHTML=cs.length?cs.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.name)}</option>`).join(''):'<option value="">Add a client first</option>';
+  const c=cs.find(x=>x.id===sel.value);
+  $('#bBrief').textContent=c?brief(c):'';
+  if(c&&!S.bEquipTouched)S.bEquip=c.equip||'kraft';
+  $('#bWeeks').innerHTML=[1,2,4,8,12].map(w=>`<button type="button" data-w="${w}" aria-pressed="${S.bWeeks===w}">${w}<small>${w===4?'best default':w===1?'week':'weeks'}</small></button>`).join('');
+  $('#bWeeksTxt').textContent=WEEK_TXT[S.bWeeks];
+  $('#allWrap').style.display=S.bWeeks>4?'':'none';
+  $('#bEquip').innerHTML=[['kraft','Kraft'],['full','Full gym'],['custom','Client list']].map(([k,l])=>`<button type="button" data-e="${k}" aria-pressed="${S.bEquip===k}">${l}</button>`).join('');
+  const ids=allowedFor(S.bEquip,c);
+  $('#bEquipTxt').textContent=`Allowed: ${ids.map(i=>ELABEL[i]).join(', ')||'bodyweight only'}.`;
+  $('#bGo').disabled=!c||S.busy;
+}
+$('#bClient').addEventListener('change',()=>{S.bClient=$('#bClient').value;S.bEquipTouched=false;renderBuild()});
+$('#bWeeks').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){S.bWeeks=+b.dataset.w;renderBuild()}});
+$('#bEquip').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){S.bEquip=b.dataset.e;S.bEquipTouched=true;renderBuild()}});
+$('#bStop').onclick=()=>S.ctl&&S.ctl.abort();
+
+function stepUI(list){$('#bSteps').innerHTML=list.map(s=>`<li class="${s.st}"><span>${esc(s.t)}</span><small class="note">${esc(s.n||'')}</small></li>`).join('')}
+
+async function buildPhase(ctx,k,steps,draw){
+  const x={...ctx,k};
+  const st1={t:`Phase ${k}: plan, goal targets and tests`,st:'run',n:'0 s'};steps.push(st1);draw();
+  const base={weeks:x.weeks,k,n:x.n,brief:x.brief,notes:x.notes,equip:x.equip,ev:x.ev,phaseMap:x.phaseMap||null,prev:x.prev||null};
+  const plan=await ask('plan',base,t=>{st1.n=`${t} s`;draw()});
+  if(!plan||!Array.isArray(plan.week))throw{code:'invalid_json'};
+  plan.week.forEach(d=>d.day=normDay(d.day));
+  if(k>1&&ctx.phaseMap)plan.phase_map=ctx.phaseMap;
+  st1.st='done';st1.n='';draw();
+  const tdays=plan.week.filter(d=>d.load&&!/rest/i.test(d.load)).map(d=>d.day);
+  const chunks=[];for(let i=0;i<tdays.length;i+=2)chunks.push(tdays.slice(i,i+2));
+  const stS=chunks.map(ch=>({t:`Phase ${k}: sessions ${ch.join(' + ')}`,st:'run',n:'waiting…'}));steps.push(...stS);draw();
+  const res=await Promise.all(chunks.map((ch,i)=>ask('sessions',{...base,plan,days:ch},t=>{stS[i].n=`${t} s`;draw()}).then(r=>{stS[i].st='done';stS[i].n='';draw();return r})));
+  let sessions=res.flatMap(r=>r&&r.sessions||[]);
+  sessions.forEach(s=>s.day=normDay(s.day));
+  sessions.sort((a,b)=>DAYS.indexOf(a.day)-DAYS.indexOf(b.day));
+  const flagged=guardSessions(sessions,ctx.allowed,ctx.equipKey==='kraft');
+  steps.push({t:`Phase ${k}: equipment check`,st:flagged?'fail':'done',n:flagged?`${flagged} to fix`:'all clear'});draw();
+  return {plan,sessions,flagged};
+}
+
+$('#bGo').onclick=async()=>{
+  const c=S.clients.find(x=>x.id===$('#bClient').value);if(!c||S.busy)return;
+  if((c.red||[]).length){confirmDlg('This client has a red flag ticked. Your rule: refer to a doctor first. Build a very light plan anyway?',()=>runBuild(c),'Build light plan');return}
+  runBuild(c);
+};
+async function runBuild(c,opt={}){
+  S.busy=true;S.ctl=new AbortController();$('#bStop').hidden=false;$('#bGo').disabled=true;$('#bMsg').innerHTML='';
+  const steps=[];const draw=()=>stepUI(steps);
+  const weeks=opt.weeks||S.bWeeks;const n=weeks>4?weeks/4:1;const equipKey=opt.equipKey||S.bEquip;
+  const allowed=allowedFor(equipKey,c);
+  const ctx={weeks,n,equipKey,allowed,brief:brief(c,{forPrompt:true}),notes:opt.notes??$('#bNotes').value.trim(),equip:equipText(allowed,equipKey,c),ev:evidenceFor(c),phaseMap:opt.phaseMap,prev:opt.prev};
+  const pid=opt.pid||('p-'+uid());
+  try{
+    const startK=opt.k||1;const endK=opt.k?opt.k:(n>1&&$('#bAll').checked?n:1);
+    for(let k=startK;k<=endK;k++){
+      const r=await buildPhase(ctx,k,steps,draw);
+      if(k===1&&!opt.pid){
+        const blockNo=S.programs.filter(p=>p.clientId===c.id).length+1;
+        await S.db.doc('programs/'+pid).set({clientId:c.id,clientName:c.name,coach:c.coach||'',created:Date.now(),weeks,phasesTotal:n,phaseMap:r.plan.phase_map||[],equipKey,allowed,blockNo,status:'draft',start:'',title:r.plan.title||''});
+        ctx.phaseMap=r.plan.phase_map;
+      }
+      await S.db.doc(`programs/${pid}/phases/${k}`).set({index:k,created:Date.now(),plan:r.plan,sessions:r.sessions,results:{},status:'draft',notes:ctx.notes||''});
+      if(k<endK)ctx.prev=`Phase ${k} plan: ${JSON.stringify({title:r.plan.title,tests:r.plan.tests,progress:r.plan.progress})}\nNo retest results yet (Ziad chose to write all phases now).`;
+    }
+    steps.push({t:'Saved. Opening the program…',st:'done'});try{loadPdf()}catch(e){}draw();
+    S.progId=pid;S.phaseIdx=opt.k||1;S.ptab='sessions';
+    setTimeout(()=>go('program'),400);
+  }catch(e){
+    steps.forEach(s=>{if(s.st==='run'){s.st='fail';s.n=''}});draw();
+    if(e&&e.code!=='cancelled')$('#bMsg').innerHTML=`<div class="banner bad" style="margin-top:10px">${esc(errCopy(e))}</div>`;
+    if(e&&!e.code)console.error(e);
+  }finally{S.busy=false;$('#bStop').hidden=true;$('#bGo').disabled=false}
+}
+
+/* ---------- PROGRAM ---------- */
+function openPhases(pid){
+  if(S.phaseUnsub){S.phaseUnsub();S.phaseUnsub=null}
+  S.phases=[];if(!pid||!S.db)return;
+  S.phaseUnsub=S.db.collection(`programs/${pid}/phases`).onSnapshot(s=>{S.phases=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.index-b.index);if(S.view==='program'&&!S.editing)renderProgram()},e=>console.warn(e));
+  S.phasesFor=pid;
+}
+function renderProgram(){
+  const progs=[...S.programs].sort((a,b)=>b.created-a.created);
+  const pick=$('#pPick');
+  if(!S.progId&&progs.length)S.progId=progs[0].id;
+  pick.innerHTML=progs.length?progs.map(p=>`<option value="${esc(p.id)}"${p.id===S.progId?' selected':''}>${esc(p.clientName)} · Block ${p.blockNo||1} · ${p.weeks} wk${p.status==='approved'?' ✓':''}</option>`).join(''):'<option>No programs yet</option>';
+  const p=progs.find(x=>x.id===S.progId);
+  if(!p){$('#pTitle').textContent='Program';$('#pSub').textContent='Build one in the Build tab.';$('#pBody').innerHTML='';return}
+  if(S.phasesFor!==p.id)openPhases(p.id);
+  loadPdf().catch(()=>{});
+  const ph=S.phases.find(x=>x.index===S.phaseIdx)||S.phases[0];
+  $('#pTitle').textContent=p.clientName;
+  $('#pSub').textContent=`Block ${p.blockNo||1} · ${p.weeks} week${p.weeks>1?'s':''} · ${p.equipKey==='kraft'?'Kraft kit':p.equipKey==='full'?'Full gym':'Client kit'}${p.coach?' · '+p.coach:''} · ${p.status==='approved'?'Approved':'Draft'}`;
+  if(!ph){$('#pBody').innerHTML='<p class="note">Loading sessions…</p>';return}
+  const flagged=(ph.sessions||[]).reduce((n,s)=>n+(s.blocks||[]).reduce((m,b)=>m+(b.items||[]).filter(i=>i.flag).length,0),0);
+  const phaseTabs=p.phasesTotal>1?`<div class="ptabs">${Array.from({length:p.phasesTotal},(_,i)=>i+1).map(i=>{const has=S.phases.some(x=>x.index===i);return`<button data-ph="${i}" aria-pressed="${ph.index===i}"${has?'':' disabled'}>Phase ${i}${has?'':' (later)'}</button>`}).join('')}</div>`:'';
+  const nextK=ph.index+1;const canNext=p.phasesTotal>=nextK&&!S.phases.some(x=>x.index===nextK);
+  $('#pBody').innerHTML=`${phaseTabs}
+  ${(ph.plan.flags||[]).some(f=>/REFER FIRST/i.test(f))?'<div class="banner bad">Red flag: refer to a doctor before this plan is used.</div>':''}
+  ${flagged?`<div class="banner bad">${flagged} exercise${flagged>1?'s need':' needs'} kit that isn't allowed. <button class="btn sm" id="fixBtn">Fix them</button></div>`:''}
+  <div class="card"><div class="kv"><dt>Start date</dt><dd><input type="date" id="pStart" value="${esc(p.start||'')}" class="search" style="margin:0;max-width:220px"></dd><dt>Block</dt><dd>${esc(ph.plan.title||'')}</dd><dt>Primary</dt><dd>${esc(ph.plan.goals&&ph.plan.goals.primary||'')}</dd>${(ph.plan.targets||[]).map(t=>`<dt>${esc(t.test)}</dt><dd>now ${esc(t.now)} → ${esc(t.target)}</dd>`).join('')}</div></div>
+  <div class="acts">
+    <button class="btn main" id="pdfBtn">Share PDF</button>
+    <button class="btn" id="copyBtn">Copy as text</button>
+    ${p.status==='approved'?'<button class="btn" id="unapBtn">Back to draft</button>':'<button class="btn ok" id="apBtn">Approve</button>'}
+    ${canNext?`<button class="btn" id="nextBtn">Build phase ${nextK}</button>`:''}
+    <button class="btn warn" id="delBtn">Delete</button>
+  </div>
+  <div id="pMsg"></div>
+  <div class="ptabs" id="ptabs">${[['sessions','Sessions'],['plan','Plan + tests'],['ziad','Your notes']].map(([k,l])=>`<button data-pt="${k}" aria-pressed="${S.ptab===k}">${l}</button>`).join('')}</div>
+  <div id="ptBody">${S.ptab==='sessions'?sessionsHTML(ph):S.ptab==='plan'?planHTML(ph,p):ziadHTML(ph)}</div>`;
+}
+const L='ABCDEFGHIJKLMNOP';
+function sessionsHTML(ph){
+  return (ph.sessions||[]).map((s,si)=>`<article class="day"><header><h3>${esc(s.day)} · ${esc(s.title)}</h3><span class="note">${esc(s.minutes||'')} min</span></header>
+  ${(s.blocks||[]).map((b,bi)=>`<div class="blk"><h4>${L[bi]}) ${esc(b.name)}</h4>
+    ${(b.items||[]).map((it,ii)=>`<div class="it${it.flag?' flag':''}"><span class="code">${L[bi]}${(b.items.length>1)?ii+1:''}</span>
+      <div><span class="ex">${esc(it.ex)}</span> <span class="dose">| ${esc([it.dose,it.rpe,it.tempo&&('Tempo '+it.tempo),it.rest&&('Rest '+it.rest)].filter(Boolean).join(' | '))}</span></div>
+      <button class="btn sm ed" data-ed="${si}.${bi}.${ii}" aria-label="Edit">Edit</button>
+      ${it.cue?`<div class="cue">${esc(it.cue)}</div>`:''}
+      ${it.sub?`<div class="subx">Sub: ${esc(it.sub)}</div>`:''}
+      ${it.flag?`<div class="subx" style="color:var(--red)">${esc(it.flag)}</div>`:''}
+    </div>`).join('')}
+    ${b.after?`<div class="after">${esc(b.after)}</div>`:''}</div>`).join('')}
+  </article>`).join('')||'<p class="note">No sessions.</p>';
+}
+function planHTML(ph,p){
+  const pl=ph.plan||{};const R=ph.results||{};
+  return `${(pl.phase_map||[]).length>1?`<div class="card"><h3 style="font-size:18px">Phase map</h3><ul class="tight">${pl.phase_map.map(m=>`<li><b>Phase ${esc(m.phase)} (wk ${esc(m.weeks)})</b>: ${esc(m.goal)}${m.focus?' · '+esc(m.focus):''}</li>`).join('')}</ul></div>`:''}
+  <div class="card"><h3 style="font-size:18px">Week</h3><table class="stack"><thead><tr><th>Day</th><th>Focus</th><th>Load</th></tr></thead><tbody>${(pl.week||[]).map(d=>`<tr><td>${esc(d.day)}</td><td>${esc(d.focus)}</td><td>${esc(d.load)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3 style="font-size:18px">Weeks</h3><table class="stack"><thead><tr><th>Week</th><th>What</th><th>Rule</th></tr></thead><tbody>${(pl.weeks||[]).map(w=>`<tr><td>${esc(w.week)}</td><td>${esc(w.label)}</td><td>${esc(w.rule)}</td></tr>`).join('')}</tbody></table>
+  <p><b>Progress when</b></p><ul class="tight">${(pl.progress||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p><b>Go back when</b></p><ul class="tight">${(pl.regress||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p><b>Pain rules</b></p><ul class="tight">${(pl.pain_rules||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3 style="font-size:18px">Tests</h3><p class="note">Write results here. They feed the next phase.</p>
+  <table class="stack"><thead><tr><th>Test</th><th>Baseline</th><th>Retest</th><th>Clear change</th><th>Decision</th></tr></thead><tbody>
+  ${(pl.tests||[]).map((t,i)=>{const r=R[i]||{};return`<tr><td><b>${esc(t.name)}</b><br><span class="note">${esc(t.when||'')}</span></td><td><input data-res="${i}.base" value="${esc(r.base||'')}" placeholder="result"></td><td><input data-res="${i}.re" value="${esc(r.re||'')}" placeholder="result"></td><td>${esc(t.clear||'')}</td><td class="note">${t.decide?esc(`Better: ${t.decide.better||''} · Maybe: ${t.decide.maybe||''} · No change: ${t.decide.none||''} · Worse: ${t.decide.worse||''}`):''}</td></tr>`}).join('')}
+  </tbody></table><div class="acts"><button class="btn" id="saveRes">Save results</button></div></div>`;
+}
+function ziadHTML(ph){
+  const pl=ph.plan||{};
+  const evMap=Object.fromEntries(S.evidence.map(e=>[e.id,e]));
+  const rv=pl.review||{};
+  return `<div class="card"><h3 style="font-size:18px">Key decisions</h3><p style="white-space:pre-wrap">${esc(pl.notes_for_ziad||'')}</p></div>
+  ${(rv.worked||[]).length+(rv.didnt||[]).length+(rv.changes||[]).length?`<div class="card"><h3 style="font-size:18px">Retest review</h3><p><b>Worked</b></p><ul class="tight">${(rv.worked||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Didn't</b></p><ul class="tight">${(rv.didnt||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Changes</b></p><ul class="tight">${(rv.changes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="card"><h3 style="font-size:18px">Findings</h3><table class="stack"><thead><tr><th>ID</th><th>Found</th><th>Source</th><th>Means</th></tr></thead><tbody>${(pl.findings||[]).map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.what)}</td><td>${esc(f.source)}</td><td>${esc(f.means)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3 style="font-size:18px">Goals</h3><p>${esc(pl.goals&&pl.goals.primary||'')}</p><ul class="tight">${((pl.goals&&pl.goals.secondary)||[]).map(x=>`<li>${esc(x)}</li>`).join('')}${((pl.goals&&pl.goals.maintenance)||[]).map(x=>`<li>Maintain: ${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3 style="font-size:18px">Assumptions and flags</h3><ul class="tight">${[...(pl.assumptions||[]),...(pl.flags||[])].map(x=>`<li>${esc(x)}</li>`).join('')||'<li>None</li>'}</ul></div>
+  <div class="card"><h3 style="font-size:18px">Evidence used</h3><ul class="tight">${(pl.evidence_used||[]).map(u=>{const e=evMap[u.id];const link=e&&/^https:\/\//.test(e.link||'')?` <a href="${esc(e.link)}" target="_blank" rel="noopener">source</a>`:'';return`<li><b>${esc(u.id)}</b> ${esc(u.how||'')}${e?` <span class="note">(${esc(e.strength)})</span>`:''}${link}</li>`}).join('')||'<li>None listed</li>'}</ul></div>`;
+}
+$('#pPick').addEventListener('change',()=>{S.progId=$('#pPick').value;S.phaseIdx=1;renderProgram()});
+$('#pBody').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.pt){S.ptab=t.dataset.pt;renderProgram();return}
+  if(t.dataset.ph){S.phaseIdx=+t.dataset.ph;renderProgram();return}
+  if(t.dataset.ed){editItem(t.dataset.ed);return}
+  const p=S.programs.find(x=>x.id===S.progId);const ph=S.phases.find(x=>x.index===S.phaseIdx)||S.phases[0];if(!p||!ph)return;
+  if(t.id==='apBtn')S.db.doc('programs/'+p.id).update({status:'approved',approved:Date.now()});
+  if(t.id==='unapBtn')S.db.doc('programs/'+p.id).update({status:'draft'});
+  if(t.id==='delBtn')confirmDlg('Delete this program? This can\'t be undone.',async()=>{for(const x of S.phases)await S.db.doc(`programs/${p.id}/phases/${x.id}`).delete();await S.db.doc('programs/'+p.id).delete();S.progId=null;S.phasesFor=null;renderProgram()},'Delete');
+  if(t.id==='saveRes')saveResults(p,ph);
+  if(t.id==='pdfBtn')makePdf(p,ph);
+  if(t.id==='copyBtn')copyText(p,ph,t);
+  if(t.id==='fixBtn')fixFlagged(p,ph,t);
+  if(t.id==='nextBtn')nextPhase(p,ph);
+});
+$('#pBody').addEventListener('change',e=>{if(e.target.id==='pStart'){const p=S.programs.find(x=>x.id===S.progId);p&&S.db.doc('programs/'+p.id).update({start:e.target.value})}});
+async function saveResults(p,ph){
+  const res=clone(ph.results||{});
+  $$('[data-res]').forEach(i=>{const[ix,k]=i.dataset.res.split('.');res[ix]=res[ix]||{};res[ix][k]=i.value.trim()});
+  await S.db.doc(`programs/${p.id}/phases/${ph.id}`).update({results:res});
+  $('#pMsg').innerHTML='<div class="banner ok">Results saved.</div>';
+}
+function editItem(key){
+  const[si,bi,ii]=key.split('.').map(Number);const ph=S.phases.find(x=>x.index===S.phaseIdx)||S.phases[0];const p=S.programs.find(x=>x.id===S.progId);
+  const it=ph.sessions[si].blocks[bi].items[ii];
+  const F=[['ex','Exercise'],['dose','Sets x reps'],['rpe','RPE'],['tempo','Tempo'],['rest','Rest'],['cue','Cue'],['sub','Sub']];
+  S.editing=true;
+  dialog(`<h3>Edit ${L[bi]}${ii+1}</h3>${F.map(([k,l])=>`<label class="f" style="margin-bottom:8px">${l}<input data-k="${k}" value="${esc(it[k]||'')}"></label>`).join('')}
+  <div class="acts"><button class="btn main" id="dS">Save</button><button class="btn" id="dN">Cancel</button><button class="btn warn" id="dD">Remove</button></div>`,d=>{
+    const done=()=>{S.editing=false;closeDlg();renderProgram()};
+    $('#dN',d).onclick=done;
+    $('#dS',d).onclick=async()=>{const s=clone(ph.sessions);const x=s[si].blocks[bi].items[ii];$$('[data-k]',d).forEach(i=>x[i.dataset.k]=i.value.trim());guardSessions(s,p.allowed||[],p.equipKey==='kraft');await S.db.doc(`programs/${p.id}/phases/${ph.id}`).update({sessions:s});done()};
+    $('#dD',d).onclick=async()=>{const s=clone(ph.sessions);s[si].blocks[bi].items.splice(ii,1);if(!s[si].blocks[bi].items.length)s[si].blocks.splice(bi,1);await S.db.doc(`programs/${p.id}/phases/${ph.id}`).update({sessions:s});done()};
+  });
+}
+async function fixFlagged(p,ph,btn){
+  btn.disabled=true;btn.textContent='Fixing…';
+  const list=[];(ph.sessions||[]).forEach((s,si)=>(s.blocks||[]).forEach((b,bi)=>(b.items||[]).forEach((it,ii)=>{if(it.flag)list.push({key:`${si}.${bi}.${ii}`,day:s.day,block:b.name,ex:it.ex,dose:it.dose,sub:it.sub,cue:it.cue,tag:it.tag,problem:it.flag})})));
+  const c=S.clients.find(x=>x.id===p.clientId)||{};
+  S.ctl=new AbortController();
+  try{
+    const out=await ask('fix',{equip:equipText(p.allowed||[],p.equipKey,c),list});
+    const s=clone(ph.sessions);(out.fixes||[]).forEach(f=>{const[si,bi,ii]=String(f.key).split('.').map(Number);const it=s[si]&&s[si].blocks[bi]&&s[si].blocks[bi].items[ii];if(it){['ex','dose','cue','sub'].forEach(k=>{if(f[k])it[k]=f[k]})}});
+    guardSessions(s,p.allowed||[],p.equipKey==='kraft');
+    await S.db.doc(`programs/${p.id}/phases/${ph.id}`).update({sessions:s});
+  }catch(e){$('#pMsg').innerHTML=`<div class="banner bad">${esc(errCopy(e))}</div>`;btn.disabled=false;btn.textContent='Fix them'}
+}
+function nextPhase(p,ph){
+  const c=S.clients.find(x=>x.id===p.clientId);if(!c)return;
+  const R=ph.results||{};const tests=(ph.plan.tests||[]).map((t,i)=>({name:t.name,clear:t.clear,decide:t.decide,baseline:(R[i]||{}).base||'',retest:(R[i]||{}).re||''}));
+  const missing=tests.filter(t=>!t.retest).length;
+  const goNext=()=>{S.bClient=c.id;go('build');setTimeout(()=>runBuild(c,{pid:p.id,k:ph.index+1,weeks:p.weeks,equipKey:p.equipKey,phaseMap:p.phaseMap,notes:'',prev:`Phase ${ph.index}: ${ph.plan.title}\nProgress rules: ${JSON.stringify(ph.plan.progress)}\nTests and results: ${JSON.stringify(tests)}\nZiad's notes: ${ph.notes||'-'}`}),300)};
+  if(missing)confirmDlg(`${missing} test${missing>1?'s have':' has'} no retest result. Build phase ${ph.index+1} anyway?`,goNext,'Build anyway');else goNext();
+}
+
+/* ---------- text + PDF ---------- */
+const ascii=s=>String(s??'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/×/g,'x').replace(/…/g,'...').replace(/·/g,'|').replace(/→/g,'->').replace(/°/g,' deg').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,'');
+function itemLine(it,code){return `${code}. ${it.ex} | ${[it.dose,it.rpe,it.tempo&&('Tempo '+it.tempo),it.rest&&('Rest '+it.rest)].filter(Boolean).join(' | ')}`}
+function phaseText(p,ph){
+  const out=[`${p.clientName} - Block ${p.blockNo||1}${p.phasesTotal>1?' phase '+ph.index:''}: ${ph.plan.title||''}`,''];
+  (ph.sessions||[]).forEach(s=>{out.push(`${String(s.day||"").toUpperCase()} - ${s.title} (${s.minutes||'?'} min)`);(s.blocks||[]).forEach((b,bi)=>{out.push(`${L[bi]}) ${b.name}`);(b.items||[]).forEach((it,ii)=>{out.push(itemLine(it,L[bi]+(b.items.length>1?ii+1:'')));if(it.cue)out.push('   '+it.cue);if(it.sub)out.push('   Sub: '+it.sub)});if(b.after)out.push('   '+b.after)});out.push('')});
+  out.push('Program Design and Performance System','Ziad Elfeky','Strength and Conditioning Coach','Sports Rehabilitation Specialist');
+  return out.join('\n');
+}
+async function copyText(p,ph,btn){try{await navigator.clipboard.writeText(phaseText(p,ph));btn.textContent='Copied'}catch{btn.textContent='Copy blocked here'}setTimeout(()=>btn.textContent='Copy as text',1800)}
+async function loadPdf(){
+  if(window.jspdf&&window.jspdf.jsPDF)return window.jspdf.jsPDF;
+  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=()=>rej(new Error('PDF tool did not load'));document.head.appendChild(s)});
+  return window.jspdf.jsPDF;
+}
+async function makePdf(p,ph){
+  const msg=$('#pMsg');msg.innerHTML='<div class="banner">Making the PDF…</div>';
+  try{
+    const J=await loadPdf();const doc=new J({unit:'mm',format:'a4'});
+    const W=210,H=297,M=14,MW=W-2*M;let y=M;
+    const need=h=>{if(y+h>H-M-6){doc.addPage();y=M}};
+    const T=(t,o={})=>{const sz=o.size||10;doc.setFont('helvetica',o.bold?'bold':'normal');doc.setFontSize(sz);doc.setTextColor(...(o.color||[25,22,15]));const lh=sz*0.42+(o.gap??1.3);doc.splitTextToSize(ascii(t),MW-(o.ind||0)).forEach(ln=>{need(lh);doc.text(ln,M+(o.ind||0),y+sz*0.36);y+=lh})};
+    const bar=(t)=>{need(10);doc.setFillColor(20,18,14);doc.rect(M,y,MW,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(216,178,90);doc.text(ascii(t),M+3,y+5.5);y+=11};
+    const box=(label)=>{need(9);doc.setDrawColor(160,150,130);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,85,75);doc.text(ascii(label),M,y+5);doc.line(M+30,y+6,M+MW,y+6);y+=9};
+    const c=S.clients.find(x=>x.id===p.clientId)||{};const pl=ph.plan||{};
+    // cover: Ziad Elfeky brand
+    doc.setFillColor(20,18,14);doc.rect(0,0,W,38,'F');
+    doc.setFillColor(216,178,90);doc.roundedRect(M,9,15,15,2,2,'F');doc.setFont('times','bold');doc.setFontSize(15);doc.setTextColor(20,18,14);doc.text('ZF',M+7.5,19.2,{align:'center'});
+    doc.setFont('times','bold');doc.setFontSize(20);doc.setTextColor(216,178,90);doc.text('ZIAD ELFEKY',M+20,16);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(230,225,212);doc.text('Strength and Conditioning Coach  |  Sports Rehabilitation Specialist',M+20,22);
+    doc.setFont('helvetica','italic');doc.setFontSize(8.5);doc.setTextColor(216,178,90);doc.text('Fix the root cause. Build the body. Perform for life.',M+20,28);
+    y=46;doc.setFont('times','bold');doc.setFontSize(18);doc.setTextColor(25,22,15);doc.text(ascii(p.clientName),M,y);y+=6;
+    T(`Block ${p.blockNo||1}${p.phasesTotal>1?' - phase '+ph.index+' of '+p.phasesTotal:''} | ${p.weeks} week${p.weeks>1?'s':''} | ${pl.title||''}`,{size:10});
+    T(`Coach: ${p.coach||c.coach||'-'}    Start: ${p.start?fmtD(p.start):'-'}    Kit: ${p.equipKey==='kraft'?'Kraft':p.equipKey==='full'?'Full gym':'Client kit'}`,{size:9.5,color:[90,85,75]});y+=2;
+    if((pl.targets||[]).length){bar('GOAL FOR THIS BLOCK');if(pl.goals&&pl.goals.primary)T(String(pl.goals.primary).replace(/^G1:\s*/,''),{size:10,bold:true});(pl.targets||[]).forEach(t=>T(`${t.test}: now ${t.now} -> target ${t.target}`,{size:9.5}));y+=2}
+    bar('HOW TO READ THIS');
+    ['RPE = how hard. RPE 7 = 3 more reps were possible. RPE 8 = 2. RPE 9 = 1.','Tempo 3-1-1-0 = 3 s down, 1 s pause, 1 s up, no pause at the top.','A1, A2 = do them back to back, then rest.','Sub = use this if the main exercise hurts or the kit is busy.','Write the weight on every line marked [write].'].forEach(x=>T(x,{size:9.5}));
+    T('PAIN RULE: 0-3/10 is OK if it is gone by the next morning. 4 or more, or rising every set: stop that exercise and use the sub.',{size:9.5,bold:true});
+    T('STOP AND CALL ZIAD: swelling, numbness or tingling, night pain, knee or ankle giving way, fever, very strong pain.',{size:9.5,bold:true,color:[160,37,28]});
+    (pl.pain_rules||[]).forEach(x=>T('- '+x,{size:9.5}));
+    y+=2;bar('THE WEEK');
+    (pl.week||[]).forEach(d=>T(`${d.day}: ${d.focus}${d.load&&!/rest/i.test(d.load)?'':' (rest)'}`,{size:9.5}));
+    y+=2;bar('WEEK BY WEEK');
+    (pl.weeks||[]).forEach(w=>T(`Week ${w.week} - ${w.label}: ${w.rule}`,{size:9.5}));
+    T('Go up when:',{size:9.5,bold:true});(pl.progress||[]).forEach(x=>T('- '+x,{size:9.5,ind:2}));
+    T('Go back when:',{size:9.5,bold:true});(pl.regress||[]).forEach(x=>T('- '+x,{size:9.5,ind:2}));
+    // sessions
+    (ph.sessions||[]).forEach(s=>{
+      doc.addPage();y=M;bar(`${String(s.day||"").toUpperCase()} - ${s.title} (${s.minutes||'?'} min)`);
+      box('Date:');
+      if((pl.weeks||[]).length>1)T(`This is week 1. Weeks 2 to ${pl.weeks.length}: same session, follow WEEK BY WEEK on page 1.`,{size:9,color:[110,104,92]});
+      (s.blocks||[]).forEach((b,bi)=>{
+        need(8);T(`${L[bi]}) ${b.name}`,{size:11,bold:true,color:[138,101,19]});
+        (b.items||[]).forEach((it,ii)=>{
+          const code=L[bi]+(b.items.length>1?ii+1:'');
+          T(itemLine(it,code)+(it.log?'   [write]':''),{size:10,bold:true});
+          if(it.cue)T(it.cue,{size:9.5,ind:6,color:[80,75,65]});
+          if(it.sub)T('Sub: '+it.sub,{size:9,ind:6,color:[110,104,92]});
+          if(it.log)box(`   ${code} weight / result:`);
+        });
+        if(b.after)T(b.after,{size:9.5,ind:6});
+        y+=1.5;
+      });
+      box('Notes:');
+    });
+    // tests
+    if((pl.tests||[]).length){doc.addPage();y=M;bar('TESTS');
+      (pl.tests||[]).forEach(t=>{T(t.name,{size:11,bold:true});if(t.when)T('When: '+t.when,{size:9.5});(t.protocol||[]).forEach(x=>T('- '+x,{size:9.5,ind:2}));box('Baseline:');box('Retest:');y+=2})}
+    need(34);y+=6;doc.setDrawColor(216,178,90);doc.setLineWidth(0.6);doc.line(M,y,M+70,y);y+=6;
+    T('Program Design and Performance System',{size:9.5,color:[90,85,75]});T('Ziad Elfeky',{size:13,bold:true});T('Strength and Conditioning Coach',{size:9.5});T('Sports Rehabilitation Specialist',{size:9.5});
+    const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,115,105);doc.text(ascii(`Ziad Elfeky  |  Fix the root cause. Build the body. Perform for life.`),M,H-8);doc.text(`${i} / ${n}`,W-M,H-8,{align:'right'})}
+    const blob=doc.output('blob');
+    const name=ascii(`${p.clientName} - Block ${p.blockNo||1}${p.phasesTotal>1?' P'+ph.index:''} - Ziad Elfeky.pdf`).replace(/[^A-Za-z0-9 ._-]/g,'');
+    const res=await saveFile(name,blob);
+    if(res==='needtap'){msg.innerHTML='<div class="banner">PDF ready. <button class="btn sm main" id="shareNow">Share PDF</button></div>';$('#shareNow').onclick=async()=>{try{await navigator.share({files:[S.pending],title:name});msg.innerHTML='<div class="banner ok">Shared.</div>'}catch(e){}}}
+    else msg.innerHTML=res==='cancelled'?'':`<div class="banner ok">${res==='shared'?'PDF shared.':'PDF saved.'} Send it to the coach.</div>`;
+  }catch(e){msg.innerHTML=`<div class="banner bad">${esc((e&&e.message)||'PDF failed.')}</div>`}
+}
+
+/* ---------- FORMS ---------- */
+const FORMS=[['kraft_gym_intake','Kraft'],['intake_submissions','Online']];
+const tx=v=>Array.isArray(v)?v.join(', '):(v==null?'':String(v)).trim();
+const num=v=>{const m=String(v||'').replace(',', '.').match(/\d+(\.\d+)?/);return m?+m[0]:null};
+async function loadForms(){
+  S.formErr=[];const all=[];
+  for(const [t,l] of FORMS){const {data,error}=await S.sb.from(t).select('*').order('submitted_at',{ascending:false}).limit(150);
+    if(error){S.formErr.push(l+' form: '+error.message);continue}(data||[]).forEach(r=>all.push({...r,_t:t,_l:l}))}
+  S.forms=all.sort((a,b)=>String(b.submitted_at||'').localeCompare(String(a.submitted_at||'')));
+  const n=S.forms.filter(r=>!importedClient(r)&&daysSince(r.submitted_at)<=14).length;const b=$('#fmN');b.hidden=!n;b.textContent=n;
+  if(S.view==='forms')renderForms();
+}
+const daysSince=s=>s?Math.floor((Date.now()-new Date(s))/864e5):999;
+const importedClient=r=>S.clients.find(c=>c.source&&c.source.table===r._t&&String(c.source.id)===String(r.id));
+function sleepH(v){const t=tx(v);if(/less than 5/i.test(t))return 4.5;if(/8h\+/.test(t))return 8.5;const m=t.match(/(\d+)\D+(\d+)/);return m?(+m[1]+ +m[2])/2:''}
+function expTo(v){const t=tx(v).toLowerCase();if(!t||/no exp/.test(t))return[0,'Beginner'];if(/less than 1/.test(t))return[0.5,'Beginner'];if(/1.2/.test(t))return[1.5,'Intermediate'];if(/2.4/.test(t))return[3,'Advanced'];if(/4\+/.test(t))return[5,'Advanced'];return['','Beginner']}
+function fromForm(r){
+  const kraft=r._t==='kraft_gym_intake';const sex=/^f/i.test(tx(r.gender))?'F':'M';const age=ageAt(tx(r.dob));
+  const goal=[r.primary_goal,r.goal_detail,r.physique_goal].map(tx).filter(Boolean).join(' - ');
+  const sportTxt=[r.sport_background,r.training_types].map(tx).filter(Boolean).join(' | ');
+  const low=(goal+' '+sportTxt+' '+tx(r.specific_focus)).toLowerCase();
+  let type='general';
+  if(age!=null&&age<18&&/padel/.test(low))type='youth_padel';
+  else if(age!=null&&age<18&&/(football|soccer)/.test(low))type='youth_football';
+  else if(/rehab|pain/.test(low))type='rehab';
+  else if(sex==='F'&&/(run|10k|5k|marathon|endurance|shape|fat|recomp|muscle)/.test(low))type='shape_run_f';
+  else if(/(muscle|recomp|fat|shape|physique|strength)/.test(low))type='shape_m';
+  const [tAge,level]=expTo(r.exp_years);
+  const c={name:tx(r.name),dob:tx(r.dob),sex,type,level,tAge,sport:tx(r.sport_background),position:'',coach:'',due:'',
+    g1:goal,g2:tx(r.specific_focus),deadline:tx(r.timeline),
+    last3:[kraft?tx(r.prev_exp):tx(r.break_activity),r.break_duration?'Break: '+tx(r.break_duration):'',r.away_duration?'Away: '+tx(r.away_duration):'',r.break_reason?'Reason: '+tx(r.break_reason):'',tx(r.training_types)?'Trains: '+tx(r.training_types):''].filter(Boolean).join(' | '),
+    cnotes:[tx(r.motivation),tx(r.what_worked)&&'Worked before: '+tx(r.what_worked),tx(r.physique_self),tx(r.other_notes)].filter(Boolean).join(' | '),
+    sessMin:num(r.session_duration)||60,days:tx(r.preferred_days).split(/[,\s/]+/).map(normDay).filter(d=>DAYS.includes(d)),
+    sportH:'',matches:'',season:'',
+    injuries:tx(r.pain_injuries)?'From form: '+tx(r.pain_injuries):'',
+    medical:[tx(r.medical_conditions).replace(/None of the above,?\s*/,''),tx(r.other_condition),tx(r.medications)&&!/^no$/i.test(tx(r.medications))?'Medication: '+tx(r.medications):'',tx(r.health_notes),tx(r.menstrual_cycle)?'Cycle: '+tx(r.menstrual_cycle):''].filter(Boolean).join(' | '),
+    avoid:tx(r.avoid_movements),findings:'',
+    numbers:[r.height_cm?'Height '+r.height_cm+' cm':'',r.weight_kg?'Weight '+r.weight_kg+' kg':'',r.waist_cm?'Waist '+r.waist_cm+' cm':'',r.days_per_week?'Wants '+tx(r.days_per_week)+' days/week':'',r.sessions_per_week?'Wants '+tx(r.sessions_per_week)+' sessions/week':''].filter(Boolean).join(', '),
+    equip:kraft?'kraft':(/full gym/i.test(tx(r.equipment))?'full':'custom'),customEquip:kraft?'':tx(r.equipment),space:'',
+    sleep:sleepH(r.sleep),stress:tx(r.stress_level),food:[tx(r.nutrition),r.water?'Water '+tx(r.water):'',tx(r.activity_level),r.steps?'Steps '+tx(r.steps):''].filter(Boolean).join(' | '),
+    pain:[],red:[],growth:(age!=null&&age<18&&r.height_cm)?[{date:String(r.submitted_at||today()).slice(0,10),h:r.height_cm,sh:'',w:r.weight_kg||''}]:[],
+    source:{table:r._t,id:r.id,at:r.submitted_at}};
+  return c;
+}
+function renderForms(){
+  const F=[['all','All'],['Kraft','Kraft'],['Online','Online'],['new','Not imported']];
+  $('#fmFilter').innerHTML=F.map(([k,l])=>`<button data-ff="${k}" aria-pressed="${S.fmFilter===k}">${l}</button>`).join('');
+  const list=S.forms.filter(r=>S.fmFilter==='all'||(S.fmFilter==='new'?!importedClient(r):r._l===S.fmFilter));
+  $('#fmList').innerHTML=(S.formErr||[]).map(e=>`<div class="banner bad">${esc(e)}</div>`).join('')+(list.map((r,i)=>{const c=importedClient(r);const age=ageAt(tx(r.dob));
+    return`<div class="card fm"><div><h3>${esc(tx(r.name)||'No name')}</h3><div class="meta">${esc(r._l)} form · ${esc(fmtD(String(r.submitted_at||'').slice(0,10)))}${age!=null?' · '+Math.floor(age)+' y':''} · ${esc(tx(r.primary_goal))}</div></div>
+    ${c?`<button class="btn sm" data-open="${esc(c.id)}">Open client</button>`:`<button class="btn sm main" data-imp="${esc(r._t)}|${esc(String(r.id))}">Make client</button>`}</div>`}).join('')||'<p class="note">No form answers.</p>');
+}
+$('#fmFilter').addEventListener('click',e=>{const b=e.target.closest('[data-ff]');if(b){S.fmFilter=b.dataset.ff;renderForms()}});
+$('#fmList').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openClient(o.dataset.open);return}
+  const b=e.target.closest('[data-imp]');if(!b)return;const [t,id]=b.dataset.imp.split('|');const r=S.forms.find(x=>x._t===t&&String(x.id)===id);if(r)openClient(null,fromForm(r))});
+$('#fmReload').onclick=()=>{$('#fmList').innerHTML='<p class="note">Loading…</p>';loadForms()};
+
+/* ---------- EVIDENCE ---------- */
+function renderEvidence(){
+  const counts={};S.evidence.forEach(e=>counts[e.status]=(counts[e.status]||0)+1);
+  const F=[['NEW','New'],['IN USE','In use'],['WATCH','Watch'],['REJECTED','Rejected'],['ALL','All']];
+  if(S.evFilter==='NEW'&&!counts.NEW)S.evFilter='IN USE';
+  $('#evFilters').innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.evFilter===k}">${l}${k!=='ALL'&&counts[k]?' '+counts[k]:''}</button>`).join('');
+  const list=S.evidence.filter(e=>S.evFilter==='ALL'||e.status===S.evFilter).sort((a,b)=>(b.checked||'').localeCompare(a.checked||'')||(a.id||'').localeCompare(b.id||''));
+  $('#evList').innerHTML=list.map(e=>`<div class="card ev"><div class="top2"><h3>${esc(e.id)} · ${esc(e.topic||'')}</h3><span class="chip ${e.status==='IN USE'?'ok':e.status==='REJECTED'?'bad':''}">${esc(e.status)}</span></div>
+   <p>${esc(e.finding)}</p><p><b>Rule:</b> ${esc(e.rule)}</p>
+   <p class="src">${esc(e.evidence||'')} · Strength: ${esc(e.strength||'')} · Checked ${esc(e.checked||'')}${/^https:\/\//.test(e.link||'')?` · <a href="${esc(e.link)}" target="_blank" rel="noopener">source</a>`:''}</p>
+   <div class="acts" style="margin:6px 0 0">${e.status!=='IN USE'?`<button class="btn sm ok" data-st="IN USE" data-id="${esc(e.id)}">Use it</button>`:''}${e.status!=='WATCH'?`<button class="btn sm" data-st="WATCH" data-id="${esc(e.id)}">Watch</button>`:''}${e.status!=='REJECTED'?`<button class="btn sm warn" data-st="REJECTED" data-id="${esc(e.id)}">Reject</button>`:''}</div></div>`).join('')||`<p class="note">${S.loaded.e?'Nothing here.':'Loading…'}</p>`;
+}
+$('#evFilters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.evFilter=b.dataset.f;renderEvidence()}});
+$('#evList').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b&&S.db)S.db.doc('evidence/'+b.dataset.id).update({status:b.dataset.st,decided:today()})});
+
+/* ---------- KIT ---------- */
+function renderKit(){
+  const k=kit();const on=new Set(k.kraftEquip||KRAFT_CONFIRMED);
+  $('#kraftEq').innerHTML=EQUIP.map(([id,l])=>`<label><input type="checkbox" value="${id}"${on.has(id)?' checked':''}>${esc(l)}</label>`).join('');
+  $('#kSpace').value=k.space||'';$('#kRun').value=k.run||'yes';$('#kCoaches').value=(k.coaches||[]).join('\n');
+}
+$('#kSave').onclick=async()=>{
+  if(!S.db){$('#kMsg').innerHTML='<div class="banner bad">Store not reachable.</div>';return}
+  const body={kraftEquip:$$('#kraftEq input:checked').map(i=>i.value),confirmed:true,space:$('#kSpace').value,run:$('#kRun').value,coaches:$('#kCoaches').value.split('\n').map(s=>s.trim()).filter(Boolean),updated:Date.now()};
+  await S.db.doc('settings/main').set(body);$('#kMsg').innerHTML='<div class="banner ok">Kit saved. New Kraft programs use this list.</div>';
+};
+$('#kBackup').onclick=async()=>{
+  try{const progs=[];for(const p of S.programs){const s=await S.db.collection(`programs/${p.id}/phases`).get();progs.push({...p,phases:s.docs.map(d=>d.data())})}
+    const data=JSON.stringify({exported:new Date().toISOString(),clients:S.clients,programs:progs,evidence:S.evidence,settings:S.settings},null,1);
+    await saveFile(`ze-programs-backup-${today()}.json`,new Blob([data],{type:'application/json'}));$('#kMsg').innerHTML='<div class="banner ok">Backup ready.</div>'}
+  catch(e){$('#kMsg').innerHTML=`<div class="banner bad">${esc(e&&e.code==='declined'?'Cancelled.':'Backup failed.')}</div>`}
+};
+
+/* ---------- start ---------- */
+boot();
+}
+</script>
+</body>
+</html>
