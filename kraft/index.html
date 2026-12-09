@@ -167,6 +167,18 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
 .tier-price .tier-pk{margin-top:2px;color:var(--gold-dark);font-weight:500;}
 .tier-price b{display:block;font-family:'Lora',Georgia,serif;font-size:21px;font-weight:500;color:var(--gold-dark);}
 .tier-detail{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);}
+.hours{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:2px 0 12px;background:var(--white);}
+.hours.ziad{border-color:var(--gold);background:var(--gold-faint);}
+.hours-title{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.hours-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--rule);}
+.hours-row:first-of-type{border-top:0;padding-top:0;}
+.hours-row b{font-size:14px;font-weight:600;color:var(--ink);}
+.hours-row span{display:block;font-size:12px;color:var(--soft);margin-top:2px;}
+.hours-row em{font-style:normal;font-size:14px;font-weight:600;color:var(--gold-dark);white-space:nowrap;}
+.hours-foot{font-size:12.5px;color:var(--mid);line-height:1.6;margin-top:10px;}
+.hours-empty{font-size:13px;color:var(--soft);}
+.time-warn{font-size:12.5px;color:var(--gold-dark);line-height:1.6;margin-top:10px;}
+.day-btn.off{opacity:.28;cursor:not-allowed;}
 .tier.on .tier-detail{display:block;}
 .tier-detail p{font-size:13px;color:var(--mid);line-height:1.75;}
 .pkgs{margin-top:10px;}
@@ -325,25 +337,26 @@ input::placeholder,textarea::placeholder{color:#6b665d;}
       <p class="tier-note">Prices are for the whole monthly package, not per session. Each package is valid for 30 days, and unused sessions don't carry over to the next one. Not sure which fits? Pick the closest, and Coach Ziad will confirm the right level with you.</p>
     </div>
 
-    <div class="row">
-      <div class="field">
-        <label class="lbl" for="f-sessions-week">Sessions per week <span class="req">*</span></label>
-        <select id="f-sessions-week" aria-describedby="e-sessions-week">
-          <option value="">Select</option>
-          <option>2 sessions</option><option>3 sessions</option>
-          <option>4 sessions</option><option>5 sessions</option>
-          <option>6 sessions</option>
-        </select>
-        <span class="err-msg" id="e-sessions-week"></span>
-      </div>
-      <div class="field">
-        <label class="lbl">Preferred session time</label>
-        <div class="pills" id="p-session-time"></div>
-      </div>
+    <div class="field">
+      <label class="lbl" for="f-sessions-week">Sessions per week <span class="req">*</span></label>
+      <select id="f-sessions-week" aria-describedby="e-sessions-week">
+        <option value="">Select</option>
+        <option>2 sessions</option><option>3 sessions</option>
+        <option>4 sessions</option><option>5 sessions</option>
+        <option>6 sessions</option>
+      </select>
+      <span class="err-msg" id="e-sessions-week"></span>
     </div>
     <div class="field">
-      <label class="lbl">Preferred training days <span class="hint">— select all that apply · Kraft is closed on Fridays</span></label>
+      <label class="lbl">Session time</label>
+      <div class="hours" id="hours-box" aria-live="polite"></div>
+      <div class="pills" id="p-session-time"></div>
+      <p class="time-warn" id="time-warn" hidden></p>
+    </div>
+    <div class="field">
+      <label class="lbl">Preferred training days <span class="hint">Select all that apply. Kraft is closed on Fridays.</span></label>
       <div class="day-grid" id="day-grid"></div>
+      <p class="time-warn" id="day-warn" hidden></p>
     </div>
 
   </div>
@@ -670,6 +683,7 @@ function initTiers() {
       card.classList.add('on');
       card.setAttribute('aria-checked', 'true');
       document.getElementById('e-membership').textContent = '';
+      renderHours();
     }
     card.addEventListener('click', pick);
     card.addEventListener('keydown', function(e) {
@@ -677,6 +691,50 @@ function initTiers() {
     });
     el.appendChild(card);
   });
+}
+
+// Session times depend on who coaches. Coach Ziad's own hours are fixed; outside them, the associate coach.
+var ZIAD_TIERS = ['VIP 1-on-1 (by request)', 'Private Training'];
+var ZIAD_TIMES = ['Morning · 7am–12pm', 'Evening · 7:30–9pm (Sat, Mon, Wed)'];
+var ASSOC_TIMES = ['Early morning · 6–9am', 'Morning · 9am–12pm', 'Afternoon · 12–5pm', 'Evening · 5–9pm'];
+var EVENING_DAYS = ['Sat', 'Mon', 'Wed'];
+function isZiadTier() { return ZIAD_TIERS.indexOf(getPill('p-membership')) > -1; }
+function renderHours() {
+  var box = document.getElementById('hours-box'), pills = document.getElementById('p-session-time');
+  if (!box || !pills) return;
+  var tier = getPill('p-membership');
+  box.className = 'hours';
+  if (!tier) {
+    box.innerHTML = '<p class="hours-empty">Choose a membership above to see the session times.</p>';
+    pills.innerHTML = ''; pillState['p-session-time'] = [];
+  } else if (isZiadTier()) {
+    box.className = 'hours ziad';
+    box.innerHTML = '<div class="hours-title">Coach Ziad’s hours</div>' +
+      '<div class="hours-row"><div><b>Mornings</b><span>Saturday to Thursday</span></div><em>7am to 12pm</em></div>' +
+      '<div class="hours-row"><div><b>Evenings</b><span>Saturday, Monday and Wednesday only</span></div><em>7:30 to 9pm</em></div>' +
+      '<p class="hours-foot">These are the only hours Coach Ziad coaches in person. Need another time? Associate Coaching runs outside these hours.</p>';
+    initPills('p-session-time', ZIAD_TIMES, true);
+  } else {
+    box.innerHTML = '<div class="hours-title">Associate Coaching hours</div>' +
+      '<p class="hours-foot" style="margin-top:0">Sessions run across Kraft’s opening hours, Saturday to Thursday, with Kraft’s associate coach.</p>';
+    initPills('p-session-time', ASSOC_TIMES, true);
+  }
+  pills.querySelectorAll('.pill').forEach(function(b) { b.addEventListener('click', checkTimes); });
+  checkTimes();
+}
+// Evenings with Coach Ziad are Sat, Mon and Wed only: block the other days and warn about too many sessions.
+function checkTimes() {
+  var times = getPill('p-session-time') || [];
+  var eveningOnly = isZiadTier() && times.length === 1 && times[0] === ZIAD_TIMES[1];
+  document.querySelectorAll('#day-grid .day-btn').forEach(function(btn) {
+    var d = btn.textContent, off = eveningOnly && EVENING_DAYS.indexOf(d) === -1;
+    btn.classList.toggle('off', off); btn.disabled = off;
+    if (off) { var i = dayState.indexOf(d); if (i > -1) { dayState.splice(i, 1); btn.classList.remove('on'); } }
+  });
+  var dw = document.getElementById('day-warn'), tw = document.getElementById('time-warn');
+  if (dw) { dw.hidden = !eveningOnly; dw.textContent = 'Evenings with Coach Ziad are on Saturday, Monday and Wednesday.'; }
+  var per = parseInt(document.getElementById('f-sessions-week').value, 10) || 0;
+  if (tw) { tw.hidden = !(eveningOnly && per > 3); tw.textContent = 'Evenings with Coach Ziad are 3 days a week. For ' + per + ' sessions a week, add mornings too.'; }
 }
 
 function initDayGrid() {
@@ -723,7 +781,8 @@ function initAllPills() {
   initPills('p-member-type', ['New member','Returning member'], false);
   initPills('p-away-duration', ['Less than 1 month','1–3 months','3–6 months','6+ months'], false);
   initTiers();
-  initPills('p-session-time', ['Early morning (6–9am)','Morning (9am–12pm)','Afternoon (12–5pm)','Evening (5–9pm)'], false);
+  renderHours();
+  var sw = document.getElementById('f-sessions-week'); if (sw && !sw._zeT) { sw._zeT = 1; sw.addEventListener('change', checkTimes); }
   initPills('p-exp', ['No experience','Less than 1 year','1–2 years','2–4 years','4+ years'], false);
   initPills('p-train-type', ['Strength / Weights','HIIT','Cardio','Yoga / Pilates','Sport','Calisthenics','CrossFit','None'], true);
   initPills('p-goal', ['Fat loss','Muscle gain','Recomposition','Strength','Fitness & endurance','Rehab / pain management','Sport performance'], false);
@@ -951,7 +1010,7 @@ function collectData() {
     email: document.getElementById('f-email').value.trim(),
     membership_type: getPill('p-membership'),
     sessions_per_week: document.getElementById('f-sessions-week').value,
-    session_time: getPill('p-session-time'),
+    session_time: (getPill('p-session-time') || []).join(', '),
     preferred_days: dayState.join(', '),
     exp_years: getPill('p-exp'),
     training_types: getPill('p-train-type').join(', '),
