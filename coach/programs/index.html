@@ -1438,7 +1438,7 @@ async function makePdf(p,ph){
     bar('HOW TO READ THIS');
     ['RPE = how hard. RPE 7 = 3 more reps were possible. RPE 8 = 2. RPE 9 = 1.','Tempo 3-1-1-0 = 3 s down, 1 s pause, 1 s up, no pause at the top.','A1, A2 = do them back to back, then rest.','Sub = use this if the main exercise hurts or the kit is busy.','Write the weight on every line marked [write].'].forEach(x=>T(x,{size:9.5}));
     T('PAIN RULE: 0-3/10 is OK if it is gone by the next morning. 4 or more, or rising every set: stop that exercise and use the sub.',{size:9.5,bold:true});
-    T('STOP AND CALL ZIAD: swelling, numbness or tingling, night pain, knee or ankle giving way, fever, very strong pain.',{size:9.5,bold:true,color:[160,37,28]});
+    T('STOP AND SEE A DOCTOR: chest pain or dizziness, swelling, numbness or tingling, night pain, knee or ankle giving way, fever, very strong pain.',{size:9.5,bold:true,color:[160,37,28]});
     (pl.pain_rules||[]).forEach(x=>T('- '+x,{size:9.5}));
     y+=2;bar('THE WEEK');
     (pl.week||[]).forEach(d=>T(`${d.day}: ${d.focus}${d.load&&!/rest/i.test(d.load)?'':' (rest)'}`,{size:9.5}));
