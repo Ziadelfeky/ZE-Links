@@ -1240,7 +1240,7 @@ function renderQueue(){
   const q=(S.requests||[]).filter(r=>r.status!=='done'||Date.now()-(r.done||0)<36e5*12).sort((a,b)=>b.created-a.created).slice(0,10);
   $('#qCard').hidden=!q.length;
   $('#bQueue').innerHTML=q.map(r=>`<li class="${r.status==='done'?'done':r.status==='error'?'fail':'run'}"><span>${esc(r.clientName)} · ${esc(r.type==='fix'?'kit fix':r.type==='phase'?'phase '+r.k:r.weeks+' weeks')}</span>
-    <small class="note">${r.status==='done'&&r.result?`<a href="#program" data-openp="${esc(r.result.pid)}">open</a>`:esc(r.status)}${r.status==='waiting'?` · <a href="#build" data-cancel="${esc(r.id)}">cancel</a>`:''}</small></li>`).join('');
+    <small class="note">${r.status==='done'&&r.result?`<a href="#program" data-openp="${esc(r.result.pid)}">open</a>`:esc(r.status)}${r.status==='waiting'||r.status==='error'?` · <a href="#build" data-cancel="${esc(r.id)}">${r.status==='error'?'remove':'cancel'}</a>`:''}</small></li>`).join('');
 }
 $('#bQueue').addEventListener('click',e=>{const o=e.target.closest('[data-openp]');if(o){e.preventDefault();S.progId=o.dataset.openp;S.phaseIdx=1;S.ptab='sessions';go('program')}
   const c=e.target.closest('[data-cancel]');if(c){e.preventDefault();S.db.doc('requests/'+c.dataset.cancel).delete()}});
