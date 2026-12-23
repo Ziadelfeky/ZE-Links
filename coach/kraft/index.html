@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0c0b0a">
 <meta name="robots" content="noindex, nofollow">
-<title>KRAFT — Coach</title>
+<title>KRAFT · Coach</title>
+<meta name="apple-mobile-web-app-title" content="KRAFT Coach">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/kraft-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/kraft-icon-192.png">
+<link rel="apple-touch-icon" href="/kraft-apple-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -43,7 +51,7 @@
   /* layout */
   .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,11,10,.92);backdrop-filter:blur(8px);z-index:5}
   .top .brand{display:flex;align-items:center;gap:12px}
-  .top img{height:18px}
+  .top img{height:20px}
   .top .date{font-size:.78rem;color:var(--muted)}
   main{max-width:980px;margin:0 auto;padding:22px 16px 80px;display:flex;flex-direction:column;gap:34px}
   .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -161,7 +169,7 @@
 
 <!-- LOGIN -->
 <div class="login" id="viewLogin">
-  <img src="/kraft/logo-gold.png" alt="KRAFT">
+  <img src="/kraft-ze-logo.png" alt="KRAFT | ZE">
   <div class="label">Coach</div>
   <div class="card">
     <input type="email" id="email" placeholder="Email" autocomplete="username">
@@ -174,7 +182,7 @@
 <!-- DASHBOARD -->
 <div id="viewDash" class="hidden">
   <header class="top">
-    <div class="brand"><img src="/kraft/logo-gold.png" alt="KRAFT"><span class="label">Coach</span></div>
+    <div class="brand"><img src="/kraft-ze-logo.png" alt="KRAFT | ZE"><span class="label">Coach</span></div>
     <div class="tools"><span class="date" id="topDate"></span><button class="btn btn-sm btn-ghost" id="btnLogout">Sign out</button></div>
   </header>
   <main>
