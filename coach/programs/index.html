@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/coach/programs/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/zf-apple-touch.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/zf-favicon-32.png">
+<link rel="apple-touch-icon" href="/ze-apple-touch.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/ze-favicon-32.png">
 <title>Programs · Ziad Elfeky</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -58,7 +58,7 @@ main a{color:var(--gold)}
 </style>
 <header class="top">
   <div class="row">
-    <div class="brand"><b class="zf">ZF</b><h1>Ziad Elfeky</h1><span>Program System</span></div>
+    <div class="brand"><b class="zf">ZE</b><h1>Ziad Elfeky</h1><span>Program System</span></div>
     <div style="display:flex;align-items:center;gap:10px"><div id="status">Connecting…</div><button id="lockBtn" class="lockb" hidden>Lock</button></div>
   </div>
   <nav class="tabs" id="tabs" hidden>
@@ -629,7 +629,7 @@ function equipText(ids,key,client){
   const s=new Set(ids);const no=EQUIP.filter(([id])=>!s.has(id)).map(e=>e[1]);
   const space=(client&&+client.space)||(key==='kraft'?+kit().space:0)||0;
   const run=key==='kraft'?kit().run!=='no':true;
-  return `EQUIPMENT (${key==='kraft'?'Kraft Fitness':key==='full'?'fully equipped gym':'client custom list'})
+  return `EQUIPMENT (${key==='kraft'?'KRAFT':key==='full'?'fully equipped gym':'client custom list'})
 Use ONLY: ${ids.map(i=>ELABEL[i]).join(', ')}. Bodyweight, floor and wall are always OK.
 NOT AVAILABLE, never use, not even as a sub: ${no.join(', ')||'nothing'}.
 Sprint space: ${space?space+' m (longest sprint = space minus 5 m to slow down)':'unknown, keep sprints to 10 m and flag it'}. Outdoor running: ${run?'yes':'no'}.${key==='kraft'?'\nAt Kraft: no ball slams, ever.':''}`;
@@ -1427,7 +1427,7 @@ async function makePdf(p,ph){
     const c=S.clients.find(x=>x.id===p.clientId)||{};const pl=ph.plan||{};
     // cover: Ziad Elfeky brand
     doc.setFillColor(20,18,14);doc.rect(0,0,W,38,'F');
-    doc.setFillColor(216,178,90);doc.roundedRect(M,9,15,15,2,2,'F');doc.setFont('times','bold');doc.setFontSize(15);doc.setTextColor(20,18,14);doc.text('ZF',M+7.5,19.2,{align:'center'});
+    doc.setFillColor(216,178,90);doc.roundedRect(M,9,15,15,2,2,'F');doc.setFont('times','bold');doc.setFontSize(15);doc.setTextColor(20,18,14);doc.text('ZE',M+7.5,19.2,{align:'center'});
     doc.setFont('times','bold');doc.setFontSize(20);doc.setTextColor(216,178,90);doc.text('ZIAD ELFEKY',M+20,16);
     doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(230,225,212);doc.text('Strength and Conditioning Coach  |  Sports Rehabilitation Specialist',M+20,22);
     doc.setFont('helvetica','italic');doc.setFontSize(8.5);doc.setTextColor(216,178,90);doc.text('Fix the root cause. Build the body. Perform for life.',M+20,28);
